@@ -226,6 +226,10 @@ if (isset($_SESSION["upRank"]) && $_SESSION["upRank"] === true) {
             showHayaiTable();
             showYabaiTable();
             setTimeout(refreshData, 60000)
+            checkGary();
+        }
+
+        function checkGary() {
             if (<?=$stolenShoe?> === true) {
                 $("#goose").css("display", "flex");
             }
