@@ -240,7 +240,7 @@ if (isset($_SESSION["upRank"]) && $_SESSION["upRank"] === 1) {
 
                 setTimeout(function() {
                     $("#goose").css("display", "none");
-                }, 1000);
+                }, 5000);
             }
         }
         //display overall rankings
