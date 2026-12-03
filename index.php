@@ -77,7 +77,6 @@ if (isset($_SESSION["upRank"]) && $_SESSION["upRank"] === true) {
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 </head>
 <body id="body">
-    <?php if ($stolenShoe === true) { ?>
     <div class="popup" id="goose">
         <div class="goose-wrapper slide-out-right">
             <div class="bubble-wrapper">
@@ -86,7 +85,6 @@ if (isset($_SESSION["upRank"]) && $_SESSION["upRank"] === true) {
             <img class="gary-the-goose" src="/images/Larry_Gary_the_Shoe_Stealing_Goose_Fairy_5.gif" alt="goose carrying a shoe in its mouth">
         </div>
     </div>
-    <?php } ?>
     <div class="popup-wrapper hide" id="editPopup">
         <div class="popup-container">
             <div class="close-wrapper">
@@ -228,6 +226,9 @@ if (isset($_SESSION["upRank"]) && $_SESSION["upRank"] === true) {
             showHayaiTable();
             showYabaiTable();
             setTimeout(refreshData, 60000)
+            if (<?=$stolenShoe?> === true) {
+                $("#goose").css("display", "flex");
+            }
         }
         //display overall rankings
         function showOverallTable() {
