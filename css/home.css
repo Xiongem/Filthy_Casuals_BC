@@ -66,6 +66,9 @@
         width: 10em;
         height: 10em;
     }
+    .goose-wrapper {
+        position: relative;
+    }
     .bubble-wrapper {
         position: absolute;
         top: 0;
