@@ -44,7 +44,7 @@ if ($now <= $ratEnd) {
 } else {
     $ratActive = false;
 }
-if (isset($_SESSION["upRank"]) && $_SESSION["upRank"] === true) {
+if (isset($_SESSION["upRank"]) && $_SESSION["upRank"] === 1) {
     $stolenShoe = $_SESSION["upRank"];
 
     $thiefName = $_SESSION["upRankName"];
