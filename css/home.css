@@ -68,7 +68,8 @@
     }
     .bubble-wrapper {
         position: absolute;
-        /* right: 4em; */
+        top: 0;
+        right: 0;
     }
     p.bubble {
         position: relative;
