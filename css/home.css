@@ -158,6 +158,12 @@
         text-decoration: underline;
         cursor: pointer;
     }
+    .dragon {
+        width: 1.5em;
+        height: 1.5em;
+        object-fit: cover;
+        margin-right: 0.5em;
+    }
 
     .wrapper {
         display: flex;

@@ -38,6 +38,12 @@ dbConnect();
     <div class="table-rows">
         <div class="tr"><?=$rankOverall?></div>
         <div class="tr userLink" onclick="goUser('<?=$idOverall?>')" style="color: <?=$color?>">
+            <?php if ($rankOverall === 1) { ?>
+                <?php if ($idOverall == 5) { ?>
+                    <img class="dragon" src="/images/Book_Hoarding_Panda_Even_Bigger_version_2.gif" alt="red panda sitting on a pile of gold">
+                <?php } else { ?>
+                    <img class="dragon" src="/images/Book_Hoarding_Dragon_Even_Bigger.gif" alt="dragon sitting on a pile of gold">
+                <?php }} ?>
             <img class="tablePfp" src="data:<?=$imageType?>;base64,<?=$imageData?>" alt="<?=$imageName?>">
             <?=$usernameOverall?>
         </div>
