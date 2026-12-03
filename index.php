@@ -44,7 +44,15 @@ if ($now <= $ratEnd) {
 } else {
     $ratActive = false;
 }
-$thiefName = "Gary the Goose";
+$stolenShoe = $_SESSION["upRank"];
+
+$thiefName = $_SESSION["upRankName"];
+
+sleep(10);
+
+$stolenShoe = false;
+
+$thiefName = "";
 ?>
 
 <!DOCTYPE html>
@@ -64,6 +72,7 @@ $thiefName = "Gary the Goose";
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 </head>
 <body id="body">
+    <?php if ($stolenShoe === true) { ?>
     <div class="popup" id="goose">
         <div class="goose-wrapper slide-out-right">
             <div class="bubble-wrapper">
@@ -72,6 +81,7 @@ $thiefName = "Gary the Goose";
             <img class="gary-the-goose" src="/images/Larry_Gary_the_Shoe_Stealing_Goose_Fairy_5.gif" alt="goose carrying a shoe in its mouth">
         </div>
     </div>
+    <?php } ?>
     <div class="popup-wrapper hide" id="editPopup">
         <div class="popup-container">
             <div class="close-wrapper">
