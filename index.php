@@ -54,6 +54,8 @@ if (isset($_SESSION["upRank"]) && $_SESSION["upRank"] === true) {
     $stolenShoe = false;
 
     $thiefName = "";
+} else {
+    $stolenShoe = false;
 }
 
 ?>
