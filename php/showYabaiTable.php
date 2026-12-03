@@ -24,9 +24,9 @@ if($rowYabai > 0) {
         $idYabai = $rowYabai["user_id"];
         $usernameYabai = $rowYabai["username"];
         $pointsYabai = $rowYabai["pointsYear"];
-        $imageName = htmlspecialchars($rowYabai["pfpName"]);
-        $imageType = $rowYabai["pfpType"];
-        $imageData = base64_encode($rowYabai["pfpData"]);
+        // $imageName = htmlspecialchars($rowYabai["pfpName"]);
+        // $imageType = $rowYabai["pfpType"];
+        // $imageData = base64_encode($rowYabai["pfpData"]);
         if (isset($rowYabai['color'])) {
             $color = $rowYabai['color'];
         } else {
@@ -37,7 +37,6 @@ if($rowYabai > 0) {
     <div class="table-rows">
         <div class="tr"><?=$rankYabai?></div>
         <div class="tr userLink" onclick="goUser('<?=$idYabai?>')" style="color: <?=$color?>">
-            <img class="tablePfp" src="data:<?=$imageType?>;base64,<?=$imageData?>" alt="<?=$imageName?>">
             <?=$usernameYabai?>
         </div>
         <div class="tr"><?=$pointsYabai?></div>

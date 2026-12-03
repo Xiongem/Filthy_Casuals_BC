@@ -24,9 +24,9 @@ dbConnect();
         $idOverall = $rowOverall["user_id"];
         $usernameOverall = $rowOverall["username"];
         $pointsOverall = $rowOverall["pointsYear"];
-        $imageName = htmlspecialchars($rowOverall['pfpName']);
-        $imageType = $rowOverall['pfpType'];
-        $imageData = base64_encode($rowOverall['pfpData']);
+        // $imageName = htmlspecialchars($rowOverall['pfpName']);
+        // $imageType = $rowOverall['pfpType'];
+        // $imageData = base64_encode($rowOverall['pfpData']);
         if (isset($rowOverall['color'])) {
             $color = $rowOverall['color'];
         } else {
@@ -44,7 +44,6 @@ dbConnect();
                 <?php } else { ?>
                     <img class="dragon" src="/images/Book_Hoarding_Dragon_Even_Bigger.gif" alt="dragon sitting on a pile of gold">
                 <?php }} ?>
-            <img class="tablePfp" src="data:<?=$imageType?>;base64,<?=$imageData?>" alt="<?=$imageName?>">
             <?=$usernameOverall?>
         </div>
         <div class="tr"><?=$pointsOverall?></div>

@@ -24,9 +24,9 @@ if($rowHayai > 0) {
         $idHayai = $rowHayai["user_id"];
         $usernameHayai = $rowHayai["username"];
         $pointsHayai = $rowHayai["pointsYear"];
-        $imageName = htmlspecialchars($rowHayai["pfpName"]);
-        $imageType = $rowHayai["pfpType"];
-        $imageData = base64_encode($rowHayai["pfpData"]);
+        // $imageName = htmlspecialchars($rowHayai["pfpName"]);
+        // $imageType = $rowHayai["pfpType"];
+        // $imageData = base64_encode($rowHayai["pfpData"]);
         if (isset($rowHayai['color'])) {
             $color = $rowHayai['color'];
         } else {
@@ -37,7 +37,6 @@ if($rowHayai > 0) {
     <div class="table-rows">
         <div class="tr"><?=$rankHayai?></div>
         <div class="tr userLink" onclick="goUser('<?=$idHayai?>')" style="color: <?=$color?>">
-            <img class="tablePfp" src="data:<?=$imageType?>;base64,<?=$imageData?>" alt="<?=$imageName?>">
             <?=$usernameHayai?>
         </div>
         <div class="tr"><?=$pointsHayai?></div>
