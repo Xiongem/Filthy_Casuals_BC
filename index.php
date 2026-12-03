@@ -45,8 +45,6 @@ if ($now <= $ratEnd) {
     $ratActive = false;
 }
 
-//! REMOVE PHP IF LOAD TIMES ARE STILL TOO SLOW
-
 ?>
 
 <!DOCTYPE html>
@@ -66,6 +64,9 @@ if ($now <= $ratEnd) {
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 </head>
 <body id="body">
+    <div class="popup" id="goose">
+        <img class="gary-the-goose slide-out-bck-left" src="/images/Larry_Gary_the_Shoe_Stealing_Goose_Fairy_5.gif" alt="goose carrying a shoe in its mouth">
+    </div>
     <div class="popup-wrapper hide" id="editPopup">
         <div class="popup-container">
             <div class="close-wrapper">
