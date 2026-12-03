@@ -44,15 +44,18 @@ if ($now <= $ratEnd) {
 } else {
     $ratActive = false;
 }
-$stolenShoe = $_SESSION["upRank"];
+if (isset($_SESSION["upRank"]) && $_SESSION["upRank"] === true) {
+    $stolenShoe = $_SESSION["upRank"];
 
-$thiefName = $_SESSION["upRankName"];
+    $thiefName = $_SESSION["upRankName"];
 
-sleep(10);
+    sleep(10);
 
-$stolenShoe = false;
+    $stolenShoe = false;
 
-$thiefName = "";
+    $thiefName = "";
+}
+
 ?>
 
 <!DOCTYPE html>
