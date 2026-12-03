@@ -240,6 +240,8 @@ if (isset($_SESSION["upRank"]) && $_SESSION["upRank"] === 1) {
 
                 setTimeout(function() {
                     $("#goose").css("display", "none");
+                    console.log("bye bye Gary");
+                    
                 }, 5000);
             }
         }
