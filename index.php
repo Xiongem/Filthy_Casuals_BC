@@ -212,6 +212,7 @@ if (isset($_SESSION["upRank"]) && $_SESSION["upRank"] === true) {
             showFutsuuTable();
             showHayaiTable();
             showYabaiTable();
+            checkGary();
             $("#refresh").removeClass("rotate-center");
             setTimeout(refreshData, 60000)
         });
@@ -225,8 +226,8 @@ if (isset($_SESSION["upRank"]) && $_SESSION["upRank"] === true) {
             showFutsuuTable();
             showHayaiTable();
             showYabaiTable();
-            setTimeout(refreshData, 60000)
             checkGary();
+            setTimeout(refreshData, 60000)
         }
 
         function checkGary() {
