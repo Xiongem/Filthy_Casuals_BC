@@ -44,6 +44,19 @@ if ($now <= $ratEnd) {
 } else {
     $ratActive = false;
 }
+if (isset($_SESSION["upRank"]) && $_SESSION["upRank"] === 1) {
+    $stolenShoe = $_SESSION["upRank"];
+
+    $thiefName = $_SESSION["upRankName"];
+
+    sleep(10);
+
+    $stolenShoe = 0;
+
+    $thiefName = "";
+} else {
+    $stolenShoe = 0;
+}
 
 ?>
 
@@ -64,6 +77,11 @@ if ($now <= $ratEnd) {
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 </head>
 <body id="body">
+    <div class="popup" id="goose">
+        <div class="goose-wrapper slide-out-right">
+            <img class="gary-the-goose" src="/images/Larry_Gary_the_Shoe_Stealing_Goose_Fairy_5.gif" alt="goose carrying a shoe in its mouth">
+        </div>
+    </div>
     <div class="popup-wrapper hide" id="editPopup">
         <div class="popup-container">
             <div class="close-wrapper">
@@ -191,6 +209,7 @@ if ($now <= $ratEnd) {
             showFutsuuTable();
             showHayaiTable();
             showYabaiTable();
+            checkGary();
             $("#refresh").removeClass("rotate-center");
             setTimeout(refreshData, 60000)
         });
@@ -204,9 +223,25 @@ if ($now <= $ratEnd) {
             showFutsuuTable();
             showHayaiTable();
             showYabaiTable();
+            checkGary();
             setTimeout(refreshData, 60000)
         }
 
+        function checkGary() {
+            console.log("Gary checked");
+            
+            if (<?=$stolenShoe?> == 1) {
+                console.log("Gary appeared!");
+                
+                $("#goose").css("display", "flex");
+
+                setTimeout(function() {
+                    $("#goose").css("display", "none");
+                    console.log("bye bye Gary");
+                    
+                }, 5000);
+            }
+        }
         //display overall rankings
         function showOverallTable() {
             $.ajax({
