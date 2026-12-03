@@ -37,6 +37,12 @@ if($rowHayai > 0) {
     <div class="table-rows">
         <div class="tr"><?=$rankHayai?></div>
         <div class="tr userLink" onclick="goUser('<?=$idHayai?>')" style="color: <?=$color?>">
+            <?php if ($rankHayai === 1) { ?>
+                <?php if ($idHayai == 5) { ?>
+                    <img class="dragon" src="/images/Book_Hoarding_Panda.gif" alt="red panda sitting on a pile of gold">
+                <?php } else { ?>
+                    <img class="dragon" src="/images/Book_Hoarding_Dragon.gif" alt="dragon sitting on a pile of gold">
+                <?php }} ?>
             <?=$usernameHayai?>
         </div>
         <div class="tr"><?=$pointsHayai?></div>

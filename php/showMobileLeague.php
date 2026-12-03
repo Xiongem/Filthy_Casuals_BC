@@ -40,6 +40,12 @@ $league = $_POST["league"];
     <div class="table-rows">
         <div class="tr"><?=$rankLeague?></div>
         <div class="tr userLink" onclick="goUser('<?=$idLeague?>')" style="color: <?=$color?>">
+            <?php if ($rankLeague === 1) { ?>
+                <?php if ($idLeague == 5) { ?>
+                    <img class="dragon" src="/images/Book_Hoarding_Panda.gif" alt="red panda sitting on a pile of gold">
+                <?php } else { ?>
+                    <img class="dragon" src="/images/Book_Hoarding_Dragon.gif" alt="dragon sitting on a pile of gold">
+                <?php }} ?>
             <?=$usernameLeague?>
         </div>
         <div class="tr"><?=$pointsLeague?></div>

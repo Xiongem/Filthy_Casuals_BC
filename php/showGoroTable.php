@@ -37,6 +37,12 @@ if($rowGoro > 0) {
     <div class="table-rows">
         <div class="tr"><?=$rankGoro?></div>
         <div class="tr userLink" onclick="goUser('<?=$idGoro?>')" style="color: <?=$color?>">
+            <?php if ($rankGoro === 1) { ?>
+                <?php if ($idGoro == 5) { ?>
+                    <img class="dragon" src="/images/Book_Hoarding_Panda.gif" alt="red panda sitting on a pile of gold">
+                <?php } else { ?>
+                    <img class="dragon" src="/images/Book_Hoarding_Dragon.gif" alt="dragon sitting on a pile of gold">
+                <?php }} ?>
             <?=$usernameGoro?>
         </div>
         <div class="tr"><?=$pointsGoro?></div>

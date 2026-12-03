@@ -37,6 +37,12 @@ if($rowFutsuu > 0) {
     <div class="table-rows">
         <div class="tr"><?=$rankFutsuu?></div>
         <div class="tr userLink" onclick="goUser('<?=$idFutsuu?>')" style="color: <?=$color?>">
+            <?php if ($rankFutsuu === 1) { ?>
+                <?php if ($idFutsuu == 5) { ?>
+                    <img class="dragon" src="/images/Book_Hoarding_Panda.gif" alt="red panda sitting on a pile of gold">
+                <?php } else { ?>
+                    <img class="dragon" src="/images/Book_Hoarding_Dragon.gif" alt="dragon sitting on a pile of gold">
+                <?php }} ?>
             <?=$usernameFutsuu?>
         </div>
         <div class="tr"><?=$pointsFutsuu?></div>
