@@ -49,7 +49,7 @@ dbConnect();
         <div class="tr"><?=$pointsOverall?></div>
     </div>
 <?php }} 
-$sql = "SELECT * FROM `leaderboard` WHERE `user_id` = $userID";
+$sql = "SELECT * FROM `leaderboard` WHERE `user_id` = $idOverall";
     $result = $_SESSION["conn"]->query($sql);
         $leaderboard = $result->fetch_assoc();
 
