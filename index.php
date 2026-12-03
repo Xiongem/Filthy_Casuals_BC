@@ -237,6 +237,10 @@ if (isset($_SESSION["upRank"]) && $_SESSION["upRank"] === 1) {
                 console.log("Gary appeared!");
                 
                 $("#goose").css("display", "flex");
+
+                setTimeout(function() {
+                    $("#goose").css("display", "none");
+                }, 1000);
             }
         }
         //display overall rankings
