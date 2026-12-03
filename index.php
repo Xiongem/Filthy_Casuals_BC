@@ -65,7 +65,10 @@ if ($now <= $ratEnd) {
 </head>
 <body id="body">
     <div class="popup" id="goose">
-        <img class="gary-the-goose slide-out-bck-tr" src="/images/Larry_Gary_the_Shoe_Stealing_Goose_Fairy_5.gif" alt="goose carrying a shoe in its mouth">
+        <div class="goose-wrapper">
+            <div class="bubble-purple"><?=$thiefName?> stole your shoe</div>
+            <img class="gary-the-goose" src="/images/Larry_Gary_the_Shoe_Stealing_Goose_Fairy_5.gif" alt="goose carrying a shoe in its mouth">
+        </div>
     </div>
     <div class="popup-wrapper hide" id="editPopup">
         <div class="popup-container">
