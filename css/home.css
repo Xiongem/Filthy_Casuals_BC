@@ -56,11 +56,11 @@
     .popup {
         position: absolute;
         z-index: 100;
-        width: 100%;
+        /* width: 100%; */
         display: flex;
         justify-content: center;
         align-items: center;
-        height: 50em;
+        /* height: 50em; */
     }
     .gary-the-goose {
         position: relative;
