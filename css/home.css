@@ -104,6 +104,8 @@ p.speech:after {
     }
     .gary-the-goose {
         position: relative;
+        width: 10em;
+        height: 10em;
     }
     .rat-wrapper{
         display: flex;
