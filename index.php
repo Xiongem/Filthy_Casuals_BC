@@ -66,7 +66,7 @@ $thiefName = "Gary the Goose";
 <body id="body">
     <div class="popup" id="goose">
         <div class="goose-wrapper">
-            <div class="bubble-purple"><?=$thiefName?> stole your shoe</div>
+            <p class="bubble speech"><?=$thiefName?> stole your shoe</p>
             <img class="gary-the-goose" src="/images/Larry_Gary_the_Shoe_Stealing_Goose_Fairy_5.gif" alt="goose carrying a shoe in its mouth">
         </div>
     </div>
