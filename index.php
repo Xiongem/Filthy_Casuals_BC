@@ -234,6 +234,8 @@ if (isset($_SESSION["upRank"]) && $_SESSION["upRank"] === true) {
             console.log("Gary checked");
             
             if (<?=$stolenShoe?> == 1) {
+                console.log("Gary appeared!");
+                
                 $("#goose").css("display", "flex");
             }
         }
