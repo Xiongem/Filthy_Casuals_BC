@@ -159,8 +159,8 @@
         cursor: pointer;
     }
     .dragon {
-        width: 2.5em;
-        height: 2.5em;
+        width: 1.5em;
+        height: 1.5em;
         object-fit: contain;
         margin-right: 0.5em;
     }
