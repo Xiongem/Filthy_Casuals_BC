@@ -161,7 +161,7 @@
     .dragon {
         width: 2.5em;
         height: 2.5em;
-        object-fit: cover;
+        object-fit: contain;
         margin-right: 0.5em;
     }
 
