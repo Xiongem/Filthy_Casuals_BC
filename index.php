@@ -44,7 +44,7 @@ if ($now <= $ratEnd) {
 } else {
     $ratActive = false;
 }
-
+$thiefName = "Gary the Goose";
 ?>
 
 <!DOCTYPE html>

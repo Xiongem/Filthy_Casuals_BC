@@ -1,3 +1,4 @@
+@import "compass/css3";
 :root,
     :root.option1 { 
         --marine-green: #636b3f;
@@ -51,7 +52,6 @@
     opacity: 0;
   }
 }
-@import "compass/css3";
 
 $green  : 'green',  #99B15B;
 $yellow : 'yellow', #ded42f;
