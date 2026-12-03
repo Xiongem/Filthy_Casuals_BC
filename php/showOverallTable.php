@@ -63,7 +63,7 @@ $sql = "SELECT * FROM `leaderboard` WHERE `user_id` = $idOverall";
 
     if (isset($leaderboard["rank"]) && isset($leaderboard["username"])) {
         if ($rank < $rankOverall) {
-            $_SESSION["upRank"] = true;
+            $_SESSION["upRank"] = 1;
             $_SESSION["upRankName"] = $username;
         }
     }

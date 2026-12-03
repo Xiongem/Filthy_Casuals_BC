@@ -51,11 +51,11 @@ if (isset($_SESSION["upRank"]) && $_SESSION["upRank"] === true) {
 
     sleep(10);
 
-    $stolenShoe = false;
+    $stolenShoe = 0;
 
     $thiefName = "";
 } else {
-    $stolenShoe = false;
+    $stolenShoe = 0;
 }
 
 ?>
@@ -233,7 +233,7 @@ if (isset($_SESSION["upRank"]) && $_SESSION["upRank"] === true) {
         function checkGary() {
             console.log("Gary checked");
             
-            if (<?=$stolenShoe?> === true) {
+            if (<?=$stolenShoe?> == 1) {
                 $("#goose").css("display", "flex");
             }
         }
