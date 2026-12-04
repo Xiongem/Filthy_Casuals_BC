@@ -12,15 +12,15 @@
     }
 /** Walk Right Animation */
 @-webkit-keyframes walkRight {
-  0% { transform: translateY(0); }
-  50% { transform: translateY(50%); }
-  100% { transform: translateY(100%); }
+  0% { transform: translateX(0); }
+  50% { transform: translateX(50vw); }
+  100% { transform: translateX(100vw); }
 }
 
 @keyframes walkRight {
-  0% { transform: translateY(0); }
-  50% { transform: translateY(50%); }
-  100% { transform: translateY(100%); }
+  0% { transform: translateX(0); }
+  50% { transform: translateX(50vw); }
+  100% { transform: translateX(100vw); }
 }
 
 .gary-walk-right {
@@ -62,15 +62,15 @@
 
 /** Walk Left Animation */
 @-webkit-keyframes walkLeft {
-  0% { transform: translateY(100vw); }
-  50% { transform: translateY(50vw); }
-  100% { transform: translateY(0); }
+  0% { transform: translateX(100vw); }
+  50% { transform: translateX(50vw); }
+  100% { transform: translateX(0); }
 }
 
 @keyframes walkLeft {
-  0% { transform: translateY(100vw); }
-  50% { transform: translateY(50vw); }
-  100% { transform: translateY(0); }
+  0% { transform: translateX(100vw); }
+  50% { transform: translateX(50vw); }
+  100% { transform: translateX(0); }
 }
 
 .gary-walk-left {
