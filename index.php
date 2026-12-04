@@ -65,7 +65,7 @@ if ($now <= $ratEnd) {
 </head>
 <body id="body">
     <div class="popup" id="goose">
-        <div class="goose-wrapper gary-walk-right gary-walk-left">
+        <div class="goose-wrapper gary-walk-right gary-walk">
             <div class="bubble-wrapper">
                 <p class="bubble speech">Someone stole your shoe!</p>
             </div>
@@ -239,8 +239,8 @@ if ($now <= $ratEnd) {
             // $(".gary-the-goose").toggleClass("flip-vertical-right");
             console.log("Flipping Gary!");
             $(".gary-the-goose").toggleClass("flip");
-            $(".goose-wrapper").toggleClass("gary-walk-right");
-            $(".goose-wrapper").toggleClass("gary-walk-left");
+            $(".goose-wrapper").toggleClass("gary-walk");
+            // $(".goose-wrapper").toggleClass("gary-walk-left");
         }
 
         function byeByeGary() {
