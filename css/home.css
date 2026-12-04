@@ -24,34 +24,6 @@
 }
 
 
-
-/** Flip Vertical Left Animation */
-@-webkit-keyframes flip-vertical-left {
-  0% {
-    -webkit-transform: rotateY(0);
-            transform: rotateY(0);
-  }
-  100% {
-    -webkit-transform: rotateY(-180deg);
-            transform: rotateY(-180deg);
-  }
-}
-@keyframes flip-vertical-left {
-  0% {
-    -webkit-transform: rotateY(0);
-            transform: rotateY(0);
-  }
-  100% {
-    -webkit-transform: rotateY(-180deg);
-            transform: rotateY(-180deg);
-  }
-}
-
-/* .flip-vertical-left {
-	-webkit-animation: flip-vertical-left 0.4s cubic-bezier(0.455, 0.030, 0.515, 0.955) 3s both;
-	        animation: flip-vertical-left 0.4s cubic-bezier(0.455, 0.030, 0.515, 0.955) 3s both;
-} */
-
 /** Walk Left Animation */
 @-webkit-keyframes walkLeft {
   0% { transform: translateX(90vw) }
@@ -65,7 +37,7 @@
   100% { transform: translateX(0) }
 }
 
-
+/** flip Gary to face left */
 @-webkit-keyframes FlipGary {
   0% { transform: scaleX(-1); }
   50% { transform: scaleX(-1); }
@@ -78,95 +50,22 @@
   100% { transform: scaleX(-1); }
 }
 
-
-
-/** Flip Vertical Right Animation */
-@-webkit-keyframes flip-vertical-right {
-  0% {
-    -webkit-transform: rotateY(0);
-            transform: rotateY(0);
-  }
-  100% {
-    -webkit-transform: rotateY(180deg);
-            transform: rotateY(180deg);
-  }
+@keyframes bounceAnimation {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(50vh); }
+  100% { transform: translateY(100vh); }
 }
-@keyframes flip-vertical-right {
-  0% {
-    -webkit-transform: rotateY(0);
-            transform: rotateY(0);
-  }
-  100% {
-    -webkit-transform: rotateY(180deg);
-            transform: rotateY(180deg);
-  }
-}
-
-.gary-walk-left {
-    animation-name: walkLeft;
-    animation-duration: 4s;
-    animation-timing-function: linear;
-    animation-iteration-count: 1;
-    animation-direction: normal;
-    animation-fill-mode: both;
-    /* animation-delay: 4.4s; */
-}
-
-.gary-walk-right {
-  animation-name: walkRight;
-  animation-duration: 4s;
-  animation-timing-function: linear;
-  animation-iteration-count: 1;
-  animation-direction: normal;
-  animation-fill-mode: both;
-  /* animation-delay: 0.4s; */
-}
-
-/* .gary-walk {
-    animation: walkRight 4s linear 0s 1,
-                walkLeft 4s linear 4.4s 1;
-} */
-
-/* .gary-walk {
-  animation-name: walkRight, walkLeft;
-  animation-duration: 4s, 4s;
-  animation-timing-function: linear, linear;
-  animation-iteration-count: 1, 1;
-  animation-direction: normal, normal;
-  animation-fill-mode: both, both;
-  animation-delay: 0s, 4.4s;
-} */
-
-/* .flip {
-  animation-name: flip-vertical-left, FlipGary;
-  animation-duration: 0.4s, 4s;
-  animation-timing-function: linear, linear;
-  animation-iteration-count: 1, 1;
-  animation-direction: normal, normal;
-  animation-fill-mode: both, both;
-  animation-delay: 4s, 4.4s;
-} */
-
-.flip {
-    animation: FlipGary 4s linear 1;
-}
-
-/* .flip {
-  animation-name: flip-vertical-left, FlipGary, flip-vertical-right;
-  animation-duration: 0.4s, 4s, 0.4s;
-  animation-timing-function: linear, linear, linear;
-  animation-iteration-count: 1, 1, 1;
-  animation-direction: normal, normal, normal;
-  animation-fill-mode: both, both, both;
-  animation-delay: 4s, 4.4s, 8s;
-} */
-
-/* .flip-vertical-right {
-	-webkit-animation: flip-vertical-right 0.4s cubic-bezier(0.455, 0.030, 0.515, 0.955) 6.4s both;
-	        animation: flip-vertical-right 0.4s cubic-bezier(0.455, 0.030, 0.515, 0.955) 6.4s both;
-} */
 
 @media only screen and (min-width: 200px) {
+    .gary-walk-left {
+        animation-name: bounceAnimation;
+        animation-duration: 5s;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+        animation-direction: alternate;
+        animation-fill-mode: both;
+    }
+
     .popup {
         position: absolute;
         z-index: 100;
@@ -480,6 +379,27 @@
 /** ####################### *//** ####################### *//** ####################### */
 
 @media only screen and (min-width: 1024px) {
+    .gary-walk-left {
+        animation-name: walkLeft;
+        animation-duration: 4s;
+        animation-timing-function: linear;
+        animation-iteration-count: 1;
+        animation-direction: normal;
+        animation-fill-mode: both;
+    }
+
+    .gary-walk-right {
+        animation-name: walkRight;
+        animation-duration: 4s;
+        animation-timing-function: linear;
+        animation-iteration-count: 1;
+        animation-direction: normal;
+        animation-fill-mode: both;
+    }
+
+    .flip {
+        animation: FlipGary 4s linear 1;
+    }
     .popup-content {
         display: flex;
         flex-direction: column;
