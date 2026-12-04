@@ -133,14 +133,24 @@
 } */
 
 .flip {
+  animation-name: flip-vertical-left;
+  animation-duration: 0.4s;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+  animation-direction: normal;
+  animation-fill-mode: both;
+  animation-delay: 4s;
+}
+
+/* .flip {
   animation-name: flip-vertical-left, FlipGary, flip-vertical-right;
   animation-duration: 0.4s, 4s, 0.4s;
   animation-timing-function: linear, linear, linear;
   animation-iteration-count: 1, 1, 1;
   animation-direction: normal, normal, normal;
   animation-fill-mode: both, both, both;
-  animation-delay: 1s, 4.4s, 8s;
-}
+  animation-delay: 4s, 4.4s, 8s;
+} */
 
 /* .flip-vertical-right {
 	-webkit-animation: flip-vertical-right 0.4s cubic-bezier(0.455, 0.030, 0.515, 0.955) 6.4s both;
