@@ -191,7 +191,6 @@ if ($now <= $ratEnd) {
         </div>
     </div>
     <script>
-        setTimeout(flipGary, 6000);
         // display league and overall ranking data through ajax
          $(document).ready(function() {
             showOverallTable();
@@ -228,7 +227,7 @@ if ($now <= $ratEnd) {
                         console.log("Gary appeared!");
                         
                         $("#goose").css("display", "flex");
-                        // setTimeout(flipGary, 4000);
+                        setTimeout(flipGary, 6000);
                     }
                 }
             })
