@@ -235,10 +235,10 @@ if ($now <= $ratEnd) {
         }
 
         function flipGary() {
-            $(".goose-wrapper").toggleClass("flip-vertical-left");
-            $(".goose-wrapper").toggleClass("flip-vertical-right");
-            $(".goose-wrapper").toggleClass("gary-walk-right");
-            $(".goose-wrapper").toggleClass("gary-walk-left");
+            $(".gary-the-goose").toggleClass("flip-vertical-left");
+            $(".gary-the-goose").toggleClass("flip-vertical-right");
+            $(".gary-the-goose").toggleClass("gary-walk-right");
+            $(".gary-the-goose").toggleClass("gary-walk-left");
         }
 
         function byeByeGary() {
