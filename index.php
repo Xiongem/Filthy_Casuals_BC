@@ -237,7 +237,6 @@ if ($now <= $ratEnd) {
         function flipGary() {
             $(".gary-the-goose").toggleClass("flip-vertical-left");
             $(".gary-the-goose").toggleClass("flip-vertical-right");
-            $(".gary-the-goose").toggleClass("flip");
             $(".goose-wrapper").toggleClass("gary-walk-right");
             $(".goose-wrapper").toggleClass("gary-walk-left");
         }
