@@ -193,7 +193,7 @@ if ($now <= $ratEnd) {
     <script>
         // display league and overall ranking data through ajax
          $(document).ready(function() {
-            setInterval(refreshGary, 8800);
+            // setInterval(refreshGary, 8800);
             showOverallTable();
             showMobileLeague();
             showGoroTable();
