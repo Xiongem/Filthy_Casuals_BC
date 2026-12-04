@@ -23,13 +23,14 @@
   100% { transform: translateX(90vw); }
 }
 
-.gary-walk-right {
-  animation-name: walkRight;
+.gary-walk {
+  animation-name: walkRight, walkLeft;
   animation-duration: 4s;
   animation-timing-function: linear;
   animation-iteration-count: 1;
   animation-direction: normal;
   animation-fill-mode: both;
+  animation-delay: 0, 4.4s;
 }
 
 /** Flip Vertical Left Animation */
@@ -72,15 +73,15 @@
   100% { transform: translateX(0) }
 }
 
-.gary-walk-left {
-  animation-name: walkLeft;
+/* .gary-walk-left {
+  animation-name: ;
   animation-duration: 4s;
   animation-timing-function: linear;
   animation-iteration-count: 1;
   animation-direction: normal;
   animation-fill-mode: both;
-  animation-delay: 4.4s;
-}
+  
+} */
 
 @-webkit-keyframes FlipGary {
   0% { transform: scaleX(-1); }
