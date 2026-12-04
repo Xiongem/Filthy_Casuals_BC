@@ -52,8 +52,8 @@
 
 @keyframes bounceAnimation {
   0% { transform: translateY(0); }
-  50% { transform: translateY(50vh); }
-  100% { transform: translateY(100vh); }
+  50% { transform: translateY(100vh); }
+  100% { transform: translateY(0vh); }
 }
 
 @media only screen and (min-width: 200px) {
@@ -71,8 +71,8 @@
         z-index: 100;
         width: 100vw;
         display: flex;
-        /* justify-content: center; */
-        align-items: center;
+        justify-content: center;
+        /* align-items: center; */
         height: 100vh;
         overflow: hidden;
     }
@@ -379,6 +379,16 @@
 /** ####################### *//** ####################### *//** ####################### */
 
 @media only screen and (min-width: 1024px) {
+    .popup {
+        position: absolute;
+        z-index: 100;
+        width: 100vw;
+        display: flex;
+        /* justify-content: center; */
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+    }
     .gary-walk-left {
         animation-name: walkLeft;
         animation-duration: 4s;
