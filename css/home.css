@@ -121,12 +121,12 @@
 
 .flip {
   animation-name: flip-vertical-left, FlipGary, flip-vertical-right;
-  animation-duration: 0.4s, 3s, 0.4s;
+  animation-duration: 0.4s, 4s, 0.4s;
   animation-timing-function: linear;
   animation-iteration-count: 1;
   animation-direction: normal;
   animation-fill-mode: both;
-  animation-delay: 3s, 3.4s, 6.4s;
+  animation-delay: 0, 4s, 8.4s;
 }
 
 /* .flip-vertical-right {

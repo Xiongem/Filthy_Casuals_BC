@@ -69,7 +69,7 @@ if ($now <= $ratEnd) {
             <div class="bubble-wrapper">
                 <p class="bubble speech">Someone stole your shoe!</p>
             </div>
-            <img onclick="byeByeGary()" class="gary-the-goose flip" src="/images/Larry_Gary_the_Shoe_Stealing_Goose_Fairy_5.gif" alt="goose carrying a shoe in its mouth">
+            <img onclick="byeByeGary()" class="gary-the-goose" src="/images/Larry_Gary_the_Shoe_Stealing_Goose_Fairy_5.gif" alt="goose carrying a shoe in its mouth">
         </div>
     </div>
     <div class="popup-wrapper hide" id="editPopup">
@@ -228,7 +228,7 @@ if ($now <= $ratEnd) {
                         console.log("Gary appeared!");
                         
                         $("#goose").css("display", "flex");
-                        setInterval(flipGary, 3400);
+                        setInterval(flipGary, 4400);
                     }
                 }
             })
@@ -237,7 +237,7 @@ if ($now <= $ratEnd) {
         function flipGary() {
             // $(".gary-the-goose").toggleClass("flip-vertical-left");
             // $(".gary-the-goose").toggleClass("flip-vertical-right");
-            // $(".gary-the-goose").toggleClass("flip");
+            $(".gary-the-goose").toggleClass("flip");
             $(".goose-wrapper").toggleClass("gary-walk-right");
             $(".goose-wrapper").toggleClass("gary-walk-left");
         }
