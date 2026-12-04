@@ -65,7 +65,7 @@ if ($now <= $ratEnd) {
 </head>
 <body id="body">
     <div class="popup" id="goose">
-        <div class="goose-wrapper gary-walk-right gary-walk">
+        <div class="goose-wrapper gary-walk">
             <div class="bubble-wrapper">
                 <p class="bubble speech">Someone stole your shoe!</p>
             </div>
