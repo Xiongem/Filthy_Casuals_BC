@@ -62,7 +62,7 @@
 
 /** Walk Left Animation */
 @-webkit-keyframes walkLeft {
-  0% { transform: translateX(90vw); }
+  0% { transform: translateX(90vw); transform: scaleX(-1); }
   50% { transform: translateX(50vw); }
   100% { transform: translateX(0); }
 }
@@ -88,7 +88,6 @@
   0% {
     -webkit-transform: rotateY(0);
             transform: rotateY(0);
-            transform: scaleX(-1);
   }
   100% {
     -webkit-transform: rotateY(180deg);
