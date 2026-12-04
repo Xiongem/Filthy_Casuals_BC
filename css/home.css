@@ -115,7 +115,7 @@
         position: absolute;
         z-index: 100;
         width: 100%;
-        display: none;
+        display: flex;
         justify-content: center;
         /* align-items: center; */
         height: 100vh;
