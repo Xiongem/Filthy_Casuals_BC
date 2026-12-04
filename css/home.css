@@ -387,7 +387,7 @@
     }
     .gary-walk-left {
         animation-name: walkLeft;
-        animation-duration: 4s;
+        animation-duration: 6s;
         animation-timing-function: linear;
         animation-iteration-count: 1;
         animation-direction: normal;
@@ -396,7 +396,7 @@
 
     .gary-walk-right {
         animation-name: walkRight;
-        animation-duration: 4s;
+        animation-duration: 6s;
         animation-timing-function: linear;
         animation-iteration-count: 1;
         animation-direction: normal;
@@ -404,7 +404,7 @@
     }
 
     .flip {
-        animation: FlipGary 4s linear 1;
+        animation: FlipGary 6s linear 1;
     }
     .popup-content {
         display: flex;
