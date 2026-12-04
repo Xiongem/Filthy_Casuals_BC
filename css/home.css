@@ -148,7 +148,7 @@
 } */
 
 .flip {
-    animation: FlipGary 4s linear 4.4s infinite;
+    animation: FlipGary 4s linear 4.4s 1;
 }
 
 /* .flip {
