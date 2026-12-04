@@ -201,7 +201,7 @@ if ($now <= $ratEnd) {
             showYabaiTable();
             $("#refresh").removeClass("rotate-center");
             setTimeout(refreshData, 60000)
-            setInterval(flipGaryLeft, 4400);
+            setInterval(flipGaryLeft, 5400);
         });
         // recall functions to display tables through ajax - set to refresh every 1 minute
         function refreshData() {
