@@ -228,15 +228,15 @@ if ($now <= $ratEnd) {
                         console.log("Gary appeared!");
                         
                         $("#goose").css("display", "flex");
-                        setInterval(flipGary, 3600);
+                        setInterval(flipGary, 3400);
                     }
                 }
             })
         }
 
         function flipGary() {
-            // $(".gary-the-goose").toggleClass("flip-vertical-left");
-            // $(".gary-the-goose").toggleClass("flip-vertical-right");
+            $(".gary-the-goose").toggleClass("flip-vertical-left");
+            $(".gary-the-goose").toggleClass("flip-vertical-right");
             $(".gary-the-goose").toggleClass("flip");
             $(".goose-wrapper").toggleClass("gary-walk-right");
             $(".goose-wrapper").toggleClass("gary-walk-left");
