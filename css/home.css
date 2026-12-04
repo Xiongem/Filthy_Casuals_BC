@@ -55,10 +55,10 @@
   }
 }
 
-.flip-vertical-left {
+/* .flip-vertical-left {
 	-webkit-animation: flip-vertical-left 0.4s cubic-bezier(0.455, 0.030, 0.515, 0.955) 3s both;
 	        animation: flip-vertical-left 0.4s cubic-bezier(0.455, 0.030, 0.515, 0.955) 3s both;
-}
+} */
 
 /** Walk Left Animation */
 @-webkit-keyframes walkLeft {
@@ -95,15 +95,7 @@
   100% { transform: scaleX(-1); }
 }
 
-.flip {
-  animation-name: FlipGary;
-  animation-duration: 3s;
-  animation-timing-function: linear;
-  animation-iteration-count: 1;
-  animation-direction: normal;
-  animation-fill-mode: both;
-  /* animation-delay: 0.4s; */
-}
+
 
 /** Flip Vertical Right Animation */
 @-webkit-keyframes flip-vertical-right {
@@ -126,11 +118,20 @@
             transform: rotateY(180deg);
   }
 }
+.flip {
+  animation-name: FlipGary, flip-vertical-left, flip-vertical-right;
+  animation-duration: 3s, 0.4s, 0.4s;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+  animation-direction: normal;
+  animation-fill-mode: both;
+  animation-delay: 0, 3.4s, 6.4s;
+}
 
-.flip-vertical-right {
+/* .flip-vertical-right {
 	-webkit-animation: flip-vertical-right 0.4s cubic-bezier(0.455, 0.030, 0.515, 0.955) 6.4s both;
 	        animation: flip-vertical-right 0.4s cubic-bezier(0.455, 0.030, 0.515, 0.955) 6.4s both;
-}
+} */
 
 @media only screen and (min-width: 200px) {
     .popup {
