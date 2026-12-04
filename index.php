@@ -196,7 +196,6 @@ if ($now <= $ratEnd) {
             showFutsuuTable();
             showHayaiTable();
             showYabaiTable();
-            checkGary();
             $("#refresh").removeClass("rotate-center");
             setTimeout(refreshData, 60000)
         });
@@ -245,6 +244,7 @@ if ($now <= $ratEnd) {
                 success:function(result) {
                     $("#overall").html(result);
                     $("#loaderOverall").hide();
+                    checkGary();
                 }
             })
         }
