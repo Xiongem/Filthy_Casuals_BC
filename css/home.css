@@ -30,7 +30,7 @@
   animation-iteration-count: 1;
   animation-direction: normal;
   animation-fill-mode: both;
-  animation-delay: 4.4s, 0s;
+  animation-delay: 0, 4.4s;
 }
 
 /** Flip Vertical Left Animation */
