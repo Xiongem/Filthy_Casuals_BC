@@ -125,7 +125,7 @@
   animation-iteration-count: 1;
   animation-direction: normal;
   animation-fill-mode: both;
-  animation-delay: 0, 3.4s, 6.4s;
+  animation-delay: 3.4s, 3s, 6.4s;
 }
 
 /* .flip-vertical-right {
