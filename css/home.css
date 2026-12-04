@@ -57,7 +57,7 @@
 }
 
 @media only screen and (min-width: 200px) {
-    .gary-walk-left {
+    .gary-walk {
         animation-name: bounceAnimation;
         animation-duration: 5s;
         animation-timing-function: linear;
