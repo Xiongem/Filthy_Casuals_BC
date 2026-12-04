@@ -237,6 +237,8 @@ if ($now <= $ratEnd) {
         function flipGary() {
             $(".goose-wrapper").toggleClass("gary-walk-right");
             $(".goose-wrapper").toggleClass("gary-walk-left");
+            console.log("flipping Gary");
+            
         }
 
         function byeByeGary() {
