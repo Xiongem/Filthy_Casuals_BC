@@ -69,7 +69,7 @@ if ($now <= $ratEnd) {
             <div class="bubble-wrapper">
                 <p class="bubble speech">Someone stole your shoe!</p>
             </div>
-            <img class="gary-the-goose" src="/images/Larry_Gary_the_Shoe_Stealing_Goose_Fairy_5.gif" alt="goose carrying a shoe in its mouth">
+            <img onclick="byeByeGary()" class="gary-the-goose" src="/images/Larry_Gary_the_Shoe_Stealing_Goose_Fairy_5.gif" alt="goose carrying a shoe in its mouth">
         </div>
     </div>
     <div class="popup-wrapper hide" id="editPopup">
@@ -227,15 +227,13 @@ if ($now <= $ratEnd) {
                         console.log("Gary appeared!");
                         
                         $("#goose").css("display", "flex");
-
-                        setTimeout(function() {
-                            $("#goose").css("display", "none");
-                            console.log("bye bye Gary");
-                            
-                        }, 5000);
                     }
                 }
             })
+        }
+
+        function byeByeGary() {
+            $("#goose").css("display", "none");
         }
         //display overall rankings
         function showOverallTable() {
