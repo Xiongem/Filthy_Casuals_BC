@@ -145,7 +145,7 @@
 .flip {
     animation: flip-vertical-left 0.4s linear 4s 1,
                 FlipGary 4.4s linear 4.4s 1,
-                flip-vertical-right 0.4s linear 8s 1;
+                flip-vertical-right 0.4s linear 8.8s 1;
 }
 
 /* .flip {
