@@ -13,14 +13,14 @@
 /** Walk Right Animation */
 @-webkit-keyframes walkRight {
   0% { transform: translateY(0); }
-  50% { transform: translateY(50vw); }
-  100% { transform: translateY(100vw); }
+  50% { transform: translateY(50%); }
+  100% { transform: translateY(100%); }
 }
 
 @keyframes walkRight {
   0% { transform: translateY(0); }
-  50% { transform: translateY(50vw); }
-  100% { transform: translateY(100vw); }
+  50% { transform: translateY(50%); }
+  100% { transform: translateY(100%); }
 }
 
 .gary-walk-right {
