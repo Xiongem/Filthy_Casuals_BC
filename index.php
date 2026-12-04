@@ -223,7 +223,6 @@ if ($now <= $ratEnd) {
                 method: "post",
                 data: {userID:userID},
                 success:function(result) {
-                    console.log("Gary checked");
                     if (result == 1) {
                         console.log("Gary appeared!");
                         
