@@ -14,13 +14,13 @@
 @-webkit-keyframes walkRight {
   0% { transform: translateX(0); }
   50% { transform: translateX(50vw); }
-  100% { transform: translateX(100vw); }
+  100% { transform: translateX(90vw); }
 }
 
 @keyframes walkRight {
   0% { transform: translateX(0); }
   50% { transform: translateX(50vw); }
-  100% { transform: translateX(100vw); }
+  100% { transform: translateX(90vw); }
 }
 
 .gary-walk-right {
@@ -62,13 +62,13 @@
 
 /** Walk Left Animation */
 @-webkit-keyframes walkLeft {
-  0% { transform: translateX(100vw); }
+  0% { transform: translateX(90vw); }
   50% { transform: translateX(50vw); }
   100% { transform: translateX(0); }
 }
 
 @keyframes walkLeft {
-  0% { transform: translateX(100vw); }
+  0% { transform: translateX(90vw); }
   50% { transform: translateX(50vw); }
   100% { transform: translateX(0); }
 }
