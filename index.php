@@ -44,19 +44,6 @@ if ($now <= $ratEnd) {
 } else {
     $ratActive = false;
 }
-if (isset($_SESSION["upRank"]) && $_SESSION["upRank"] === 1) {
-    $stolenShoe = $_SESSION["upRank"];
-
-    $thiefName = $_SESSION["upRankName"];
-
-    sleep(10);
-
-    $stolenShoe = 0;
-
-    $thiefName = "";
-} else {
-    $stolenShoe = 0;
-}
 
 ?>
 
@@ -223,24 +210,31 @@ if (isset($_SESSION["upRank"]) && $_SESSION["upRank"] === 1) {
             showFutsuuTable();
             showHayaiTable();
             showYabaiTable();
-            checkGary();
             setTimeout(refreshData, 60000)
         }
 
         function checkGary() {
-            console.log("Gary checked");
-            
-            if (<?=$stolenShoe?> == 1) {
-                console.log("Gary appeared!");
-                
-                $("#goose").css("display", "flex");
+            var userID = <?=$userID?>;
 
-                setTimeout(function() {
-                    $("#goose").css("display", "none");
-                    console.log("bye bye Gary");
-                    
-                }, 5000);
-            }
+            $.ajax({
+                url: "php/checkGary.php",
+                method: "post",
+                data: {userID:userID},
+                success:function(result) {
+                    console.log("Gary checked");
+                    if (result == 1) {
+                        console.log("Gary appeared!");
+                        
+                        $("#goose").css("display", "flex");
+
+                        setTimeout(function() {
+                            $("#goose").css("display", "none");
+                            console.log("bye bye Gary");
+                            
+                        }, 5000);
+                    }
+                }
+            })
         }
         //display overall rankings
         function showOverallTable() {

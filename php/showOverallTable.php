@@ -33,33 +33,14 @@ dbConnect();
             $color = "#2b361c";
         }
             $rankOverall++; 
-            
-            
-    $sql = "SELECT * FROM `leaderboard` WHERE `user_id` = $idOverall";
-    $result = $_SESSION["conn"]->query($sql);
-        $leaderboard = $result->fetch_assoc();
 
-        if (isset($leaderboard["rank"])) {
-            $rank = $leaderboard["rank"];
-        }
-        if (isset($leaderboard["username"])) {
-            $username = $leaderboard["username"];
-        }
-
-    if (isset($leaderboard["rank"]) && isset($leaderboard["username"])) {
-        if ($rank < $rankOverall) {
-            $_SESSION["upRank"] = 1;
-            $_SESSION["upRankName"] = $username;
-        }
-    }
-
-$stmt2 = $_SESSION["conn"] -> prepare("INSERT INTO `leaderboard` (`user_id`, `rank`, `username`) VALUES (?, ?, ?)
-                    ON DUPLICATE KEY UPDATE `rank` = ?;");
-    $stmt2->bind_param("iisi", 
-                        $idOverall, 
-                        $rankOverall, 
-                        $usernameOverall, 
-                        $rankOverall);
+    $stmt2 = $_SESSION["conn"] -> prepare("INSERT INTO `leaderboard` (`user_id`, `newRank`, `username`) VALUES (?, ?, ?)
+                        ON DUPLICATE KEY UPDATE `newRank` = ?;");
+        $stmt2->bind_param("iisi", 
+                            $idOverall, 
+                            $rankOverall, 
+                            $usernameOverall, 
+                            $rankOverall);
 
     $stmt2->execute();
     ?>
