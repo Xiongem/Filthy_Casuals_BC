@@ -240,7 +240,8 @@ if ($now <= $ratEnd) {
             // console.log("Flipping Gary!");
             $(".gary-the-goose").toggleClass("flip");
             $(".gary-the-goose").toggleClass("flip");
-            // $(".goose-wrapper").toggleClass("gary-walk");
+            $(".goose-wrapper").toggleClass("gary-walk");
+            $(".goose-wrapper").toggleClass("gary-walk");
             // $(".goose-wrapper").toggleClass("gary-walk-left");
         }
 
