@@ -51,15 +51,15 @@
 }
 
 @keyframes bounceAnimation {
-  0% { transform: translateY(0); }
-  50% { transform: translateY(100vh); }
-  100% { transform: translateY(0vh); }
+  0% { transform: translateY(10); }
+  50% { transform: translateY(90vh); }
+  100% { transform: translateY(10vh); }
 }
 
 @media only screen and (min-width: 200px) {
     .gary-walk {
         animation-name: bounceAnimation;
-        animation-duration: 5s;
+        animation-duration: 7s;
         animation-timing-function: linear;
         animation-iteration-count: infinite;
         animation-direction: alternate;
