@@ -228,13 +228,13 @@ if ($now <= $ratEnd) {
                         console.log("Gary appeared!");
                         
                         $("#goose").css("display", "flex");
-                        setInterval(flipGary, 4000);
+                        // setInterval(flipGaryLeft, 4000);
                     }
                 }
             })
         }
 
-        function flipGary() {
+        function flipGaryLeft() {
             // $(".gary-the-goose").toggleClass("flip-vertical-left");
             // $(".gary-the-goose").toggleClass("flip-vertical-right");
             $(".gary-the-goose").toggleClass("flip");
