@@ -148,9 +148,7 @@
 } */
 
 .flip {
-    animation: FlipGary 4s linear 4.4s 1, 
-                flip-vertical-left 0.4s linear 4s 1, 
-                flip-vertical-right 0.4s linear 8s 1;
+    animation: FlipGary 4s linear 4.4s infinite;
 }
 
 /* .flip {
