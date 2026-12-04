@@ -228,7 +228,7 @@ if ($now <= $ratEnd) {
                         console.log("Gary appeared!");
                         
                         $("#goose").css("display", "flex");
-                        setInterval(flipGary, 4400);
+                        setInterval(flipGary, 4000);
                     }
                 }
             })
