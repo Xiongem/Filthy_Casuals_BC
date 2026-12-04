@@ -191,6 +191,7 @@ if ($now <= $ratEnd) {
         </div>
     </div>
     <script>
+        setTimeout(flipGary, 4000);
         // display league and overall ranking data through ajax
          $(document).ready(function() {
             showOverallTable();
@@ -200,7 +201,6 @@ if ($now <= $ratEnd) {
             showHayaiTable();
             showYabaiTable();
             $("#refresh").removeClass("rotate-center");
-            setTimeout(flipGary, 4000);
             setTimeout(refreshData, 60000)
         });
         // recall functions to display tables through ajax - set to refresh every 1 minute
