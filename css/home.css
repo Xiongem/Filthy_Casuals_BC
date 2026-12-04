@@ -53,7 +53,7 @@
     }
     p.bubble {
         position: relative;
-        width: 300px;
+        width: 200px;
         text-align: center;
         line-height: 1.4em;
         margin: 40px auto;
@@ -61,8 +61,8 @@
         border: 8px solid #333;
         border-radius: 30px;
         font-family: sans-serif;
-        padding: 20px;
-        font-size: large;
+        padding: 10px;
+        font-size: 28px;
         z-index: 100;
     }
 
