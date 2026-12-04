@@ -25,7 +25,7 @@
 
 .gary-walk-right {
   animation-name: walkRight;
-  animation-duration: 3s;
+  animation-duration: 4s;
   animation-timing-function: linear;
   animation-iteration-count: 1;
   animation-direction: normal;
@@ -75,7 +75,7 @@
 
 .gary-walk-left {
   animation-name: walkLeft;
-  animation-duration: 3s;
+  animation-duration: 4s;
   animation-timing-function: linear;
   animation-iteration-count: 1;
   animation-direction: normal;
@@ -118,14 +118,15 @@
             transform: rotateY(180deg);
   }
 }
+
 .flip {
-  animation-name: FlipGary, flip-vertical-left, flip-vertical-right;
-  animation-duration: 3s, 0.4s, 0.4s;
+  animation-name: flip-vertical-left, FlipGary, flip-vertical-right;
+  animation-duration: 0.4s, 3s, 0.4s;
   animation-timing-function: linear;
   animation-iteration-count: 1;
   animation-direction: normal;
   animation-fill-mode: both;
-  animation-delay: 3.4s, 3s, 6.4s;
+  animation-delay: 3s, 3.4s, 6.4s;
 }
 
 /* .flip-vertical-right {
