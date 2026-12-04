@@ -65,7 +65,7 @@ if ($now <= $ratEnd) {
 </head>
 <body id="body">
     <div class="popup" id="goose">
-        <div class="goose-wrapper gary-walk-right">
+        <div class="goose-wrapper gary-walk">
             <div class="bubble-wrapper">
                 <p class="bubble speech">Someone stole your shoe!</p>
             </div>
@@ -191,8 +191,6 @@ if ($now <= $ratEnd) {
         </div>
     </div>
     <script>
-        setInterval(refreshGary, 8800);
-        setInterval(walkGaryLeft, 4400);
         // display league and overall ranking data through ajax
          $(document).ready(function() {
             showOverallTable();
