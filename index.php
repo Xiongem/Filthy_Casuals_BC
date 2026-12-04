@@ -193,7 +193,7 @@ if ($now <= $ratEnd) {
     <script>
         // display league and overall ranking data through ajax
          $(document).ready(function() {
-            // setInterval(refreshGary, 8800);
+            setInterval(refreshGary, 8800);
             showOverallTable();
             showMobileLeague();
             showGoroTable();
@@ -237,9 +237,10 @@ if ($now <= $ratEnd) {
         function refreshGary() {
             // $(".gary-the-goose").toggleClass("flip-vertical-left");
             // $(".gary-the-goose").toggleClass("flip-vertical-right");
-            console.log("Flipping Gary!");
+            // console.log("Flipping Gary!");
             $(".gary-the-goose").toggleClass("flip");
-            $(".goose-wrapper").toggleClass("gary-walk");
+            $(".gary-the-goose").toggleClass("flip");
+            // $(".goose-wrapper").toggleClass("gary-walk");
             // $(".goose-wrapper").toggleClass("gary-walk-left");
         }
 
