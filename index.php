@@ -191,10 +191,10 @@ if ($now <= $ratEnd) {
         </div>
     </div>
     <script>
+        setInterval(refreshGary, 8800);
+        setInterval(walkGaryLeft, 4400);
         // display league and overall ranking data through ajax
          $(document).ready(function() {
-            setInterval(refreshGary, 8800);
-            setInterval(walkGaryLeft, 4400);
             showOverallTable();
             showMobileLeague();
             showGoroTable();
@@ -236,6 +236,7 @@ if ($now <= $ratEnd) {
         }
 
         function refreshGary() {
+            console.log("Resetting Gary!");
             $(".goose-wrapper").removeClass("gary-walk-left");
             $(".goose-wrapper").addClass("gary-walk-right");
             $(".gary-the-goose").removeClass("flip");
@@ -243,6 +244,8 @@ if ($now <= $ratEnd) {
         }
 
         function walkGaryLeft() {
+            console.log("Walking Gary left!");
+            
             $(".goose-wrapper").removeClass("gary-walk-right");
             $(".goose-wrapper").addClass("gary-walk-left");
             
