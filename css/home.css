@@ -12,9 +12,9 @@
     }
 
 @keyframes bounceAnimation {
-  0% { transform: translateX(0); }
-  50% { transform: translateX(100vw); transform: scale(-1, -1); }
-  100% { transform: translateX(0vw); }
+  0% { transform: translateY(0); }
+  50% { transform: translateY(50vh); }
+  100% { transform: translateY(100vh); }
 }
 
 .gary-walk {
@@ -22,7 +22,7 @@
   animation-duration: 5s;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
-  animation-direction: normal;
+  animation-direction: alternate;
   animation-fill-mode: both;
 }
 
@@ -30,10 +30,10 @@
     .popup {
         position: absolute;
         z-index: 100;
-        width: 100vw;
-        display: flex;
-        /* justify-content: center; */
-        align-items: center;
+        width: 100%;
+        display: none;
+        justify-content: center;
+        /* align-items: center; */
         height: 100vh;
         overflow: hidden;
     }
