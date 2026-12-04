@@ -200,6 +200,7 @@ if ($now <= $ratEnd) {
             showHayaiTable();
             showYabaiTable();
             $("#refresh").removeClass("rotate-center");
+            setTimeout(flipGary, 4000);
             setTimeout(refreshData, 60000)
         });
         // recall functions to display tables through ajax - set to refresh every 1 minute
@@ -227,9 +228,15 @@ if ($now <= $ratEnd) {
                         console.log("Gary appeared!");
                         
                         $("#goose").css("display", "flex");
+                        setTimeout(flipGary, 4000);
                     }
                 }
             })
+        }
+
+        function flipGary() {
+            $(".goose-wrapper").toggleClass("gary-walk-right");
+            $(".goose-wrapper").toggleClass("gary-walk-left");
         }
 
         function byeByeGary() {
@@ -352,11 +359,6 @@ if ($now <= $ratEnd) {
             $("#editPopup").hide();
             $("#body").css({"height": "unset", "overflow": "unset"});
             location.reload(true);
-        }
-
-        function flipGary() {
-            $(".goose-wrapper").toggleClass("gary-walk-right");
-            $(".goose-wrapper").toggleClass("gary-walk-left");
         }
     </script>
 <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
