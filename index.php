@@ -228,7 +228,7 @@ if ($now <= $ratEnd) {
                         console.log("Gary appeared!");
                         
                         $("#goose").css("display", "flex");
-                        setTimeout(flipGary, 4000);
+                        // setTimeout(flipGary, 4000);
                     }
                 }
             })
