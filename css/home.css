@@ -83,9 +83,25 @@
   /* animation-delay: 0.4s; */
 }
 
+@-webkit-keyframes flip {
+  0% { transform: scaleX(-1); }
+  50% { transform: scaleX(-1); }
+  100% { transform: scaleX(-1); }
+}
+
+@keyframes flip {
+  0% { transform: scaleX(-1); }
+  50% { transform: scaleX(-1); }
+  100% { transform: scaleX(-1); }
+}
+
 .flip {
-    -webkit-transform: scaleX(-1);
-    transform: scaleX(-1);
+    animation-name: flip;
+    animation-duration: 3s;
+    animation-timing-function: linear;
+    animation-iteration-count: 1;
+    animation-direction: normal;
+    animation-fill-mode: both;
 }
 
 /** Flip Vertical Right Animation */
