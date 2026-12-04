@@ -114,20 +114,20 @@
 .gary-walk {
   animation-name: walkRight, walkLeft;
   animation-duration: 4s, 4s;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  animation-direction: normal;
-  animation-fill-mode: both;
+  animation-timing-function: linear, linear;
+  animation-iteration-count: infinite, infinite;
+  animation-direction: normal, normal;
+  animation-fill-mode: both, both;
   animation-delay: 0s, 4.4s;
 }
 
 .flip {
   animation-name: flip-vertical-left, FlipGary, flip-vertical-right;
   animation-duration: 0.4s, 4s, 0.4s;
-  animation-timing-function: linear;
-  animation-iteration-count: 1;
-  animation-direction: normal;
-  animation-fill-mode: both;
+  animation-timing-function: linear, linear, linear;
+  animation-iteration-count: 1, 1, 1;
+  animation-direction: normal, normal, normal;
+  animation-fill-mode: both, both, both;
   animation-delay: 4s, 4.4s, 8s;
 }
 
