@@ -88,6 +88,7 @@
   0% {
     -webkit-transform: rotateY(0);
             transform: rotateY(0);
+            transform: scaleX(-1);
   }
   100% {
     -webkit-transform: rotateY(180deg);
