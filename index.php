@@ -65,7 +65,7 @@ if ($now <= $ratEnd) {
 </head>
 <body id="body">
     <div class="popup" id="goose">
-        <div class="goose-wrapper gary-walk">
+        <div class="goose-wrapper gary-walk-right">
             <div class="bubble-wrapper">
                 <p class="bubble speech">Someone stole your shoe!</p>
             </div>
@@ -227,26 +227,9 @@ if ($now <= $ratEnd) {
                         console.log("Gary appeared!");
                         
                         $("#goose").css("display", "flex");
-                        // setInterval(flipGaryLeft, 4000);
                     }
                 }
             })
-        }
-
-        function refreshGary() {
-            console.log("Resetting Gary!");
-            $(".goose-wrapper").removeClass("gary-walk-left");
-            $(".goose-wrapper").addClass("gary-walk-right");
-            $(".gary-the-goose").removeClass("flip");
-            $(".gary-the-goose").addClass("flip");
-        }
-
-        function walkGaryLeft() {
-            console.log("Walking Gary left!");
-            
-            $(".goose-wrapper").removeClass("gary-walk-right");
-            $(".goose-wrapper").addClass("gary-walk-left");
-            
         }
 
         function byeByeGary() {
@@ -369,6 +352,11 @@ if ($now <= $ratEnd) {
             $("#editPopup").hide();
             $("#body").css({"height": "unset", "overflow": "unset"});
             location.reload(true);
+        }
+
+        function flipGary() {
+            $(".goose-wrapper").toggleClass("gary-walk-right");
+            $(".goose-wrapper").toggleClass("gary-walk-left");
         }
     </script>
 <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
