@@ -65,7 +65,7 @@ if ($now <= $ratEnd) {
 </head>
 <body id="body">
     <div class="popup" id="goose">
-        <div class="goose-wrapper gary-walk">
+        <div class="goose-wrapper gary-walk-right">
             <div class="bubble-wrapper">
                 <p class="bubble speech">Someone stole your shoe!</p>
             </div>
@@ -194,6 +194,7 @@ if ($now <= $ratEnd) {
         // display league and overall ranking data through ajax
          $(document).ready(function() {
             setInterval(refreshGary, 8800);
+            setInterval(walkGaryLeft, 4400);
             showOverallTable();
             showMobileLeague();
             showGoroTable();
@@ -235,14 +236,19 @@ if ($now <= $ratEnd) {
         }
 
         function refreshGary() {
-            // $(".gary-the-goose").toggleClass("flip-vertical-left");
-            // $(".gary-the-goose").toggleClass("flip-vertical-right");
+            $(".gary-the-goose").removeClass("gary-walk-left");
+            $(".gary-the-goose").addClass("gary-walk-right");
             // console.log("Flipping Gary!");
-            $(".gary-the-goose").toggleClass("flip");
-            $(".gary-the-goose").toggleClass("flip");
-            $(".goose-wrapper").toggleClass("gary-walk");
-            $(".goose-wrapper").toggleClass("gary-walk");
+            $(".gary-the-goose").removeClass("flip");
+            $(".gary-the-goose").addClass("flip");
+            // $(".goose-wrapper").toggleClass("gary-walk");
+            // $(".goose-wrapper").toggleClass("gary-walk");
             // $(".goose-wrapper").toggleClass("gary-walk-left");
+        }
+
+        function walkGaryLeft() {
+            $(".gary-the-goose").addClass("gary-walk-left");
+            $(".goose-wrapper").removeClass("gary-walk-right");
         }
 
         function byeByeGary() {
