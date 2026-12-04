@@ -23,15 +23,7 @@
   100% { transform: translateX(90vw); }
 }
 
-.gary-walk {
-  animation-name: walkRight;
-  animation-duration: 4s;
-  animation-timing-function: linear;
-  animation-iteration-count: 1;
-  animation-direction: normal;
-  animation-fill-mode: both;
-  /* animation-delay: 0s, 4.4s; */
-}
+
 
 /** Flip Vertical Left Animation */
 @-webkit-keyframes flip-vertical-left {
@@ -117,6 +109,16 @@
     -webkit-transform: rotateY(180deg);
             transform: rotateY(180deg);
   }
+}
+
+.gary-walk {
+  animation-name: walkRight, walkLeft;
+  animation-duration: 4s;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+  animation-direction: normal;
+  animation-fill-mode: both;
+  animation-delay: 0s, 4.4s;
 }
 
 .flip {
