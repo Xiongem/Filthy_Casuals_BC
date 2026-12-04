@@ -193,6 +193,7 @@ if ($now <= $ratEnd) {
     <script>
         // display league and overall ranking data through ajax
          $(document).ready(function() {
+            setInterval(flipGary, 4000);
             showOverallTable();
             showMobileLeague();
             showGoroTable();
@@ -201,7 +202,6 @@ if ($now <= $ratEnd) {
             showYabaiTable();
             $("#refresh").removeClass("rotate-center");
             setTimeout(refreshData, 60000)
-            setInterval(flipGary, 4000);
         });
         // recall functions to display tables through ajax - set to refresh every 1 minute
         function refreshData() {
