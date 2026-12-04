@@ -65,11 +65,11 @@ if ($now <= $ratEnd) {
 </head>
 <body id="body">
     <div class="popup" id="goose">
-        <div class="goose-wrapper gary-walk-right">
+        <div class="goose-wrapper gary-walk-right gary-walk-left">
             <div class="bubble-wrapper">
                 <p class="bubble speech">Someone stole your shoe!</p>
             </div>
-            <img onclick="byeByeGary()" class="gary-the-goose" src="/images/Larry_Gary_the_Shoe_Stealing_Goose_Fairy_5.gif" alt="goose carrying a shoe in its mouth">
+            <img onclick="byeByeGary()" class="gary-the-goose flip" src="/images/Larry_Gary_the_Shoe_Stealing_Goose_Fairy_5.gif" alt="goose carrying a shoe in its mouth">
         </div>
     </div>
     <div class="popup-wrapper hide" id="editPopup">
@@ -193,7 +193,7 @@ if ($now <= $ratEnd) {
     <script>
         // display league and overall ranking data through ajax
          $(document).ready(function() {
-            setInterval(flipGary, 4000);
+            setInterval(refreshGary, 8800);
             showOverallTable();
             showMobileLeague();
             showGoroTable();
