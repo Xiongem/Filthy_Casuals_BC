@@ -236,8 +236,8 @@ if ($now <= $ratEnd) {
         }
 
         function refreshGary() {
-            $(".gary-the-goose").removeClass("gary-walk-left");
-            $(".gary-the-goose").addClass("gary-walk-right");
+            $(".goose-wrapper").removeClass("gary-walk-left");
+            $(".goose-wrapper").addClass("gary-walk-right");
             // console.log("Flipping Gary!");
             $(".gary-the-goose").removeClass("flip");
             $(".gary-the-goose").addClass("flip");
@@ -247,8 +247,9 @@ if ($now <= $ratEnd) {
         }
 
         function walkGaryLeft() {
-            $(".gary-the-goose").addClass("gary-walk-left");
             $(".goose-wrapper").removeClass("gary-walk-right");
+            $(".goose-wrapper").addClass("gary-walk-left");
+            
         }
 
         function byeByeGary() {
