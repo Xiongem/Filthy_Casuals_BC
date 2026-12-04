@@ -201,7 +201,7 @@ if ($now <= $ratEnd) {
             showYabaiTable();
             $("#refresh").removeClass("rotate-center");
             setTimeout(refreshData, 60000)
-            setInterval(flipGaryLeft, 5400);
+            setInterval(flipGaryLeft, 4000);
         });
         // recall functions to display tables through ajax - set to refresh every 1 minute
         function refreshData() {
@@ -237,6 +237,7 @@ if ($now <= $ratEnd) {
         function flipGaryLeft() {
             // $(".gary-the-goose").toggleClass("flip-vertical-left");
             // $(".gary-the-goose").toggleClass("flip-vertical-right");
+            console.log("Flipping Gary!");
             $(".gary-the-goose").toggleClass("flip");
             $(".goose-wrapper").toggleClass("gary-walk-right");
             $(".goose-wrapper").toggleClass("gary-walk-left");
