@@ -32,25 +32,10 @@ dbConnect();
         } else {
             $color = "#2b361c";
         }
-            $rankOverall++;  
-    ?>
-
-    <div class="table-rows">
-        <div class="tr"><?=$rankOverall?></div>
-        <div class="tr userLink" onclick="goUser('<?=$idOverall?>')" style="color: <?=$color?>">
-            <?php if ($rankOverall === 1) { ?>
-                <?php if ($idOverall == 5) { ?>
-                    <img class="dragon" src="/images/Book_Hoarding_Panda.gif" alt="red panda sitting on a pile of gold">
-                <?php } else { ?>
-                    <img class="dragon" src="/images/Book_Hoarding_Dragon.gif" alt="dragon sitting on a pile of gold">
-                <?php }} ?>
-            <?=$usernameOverall?>
-        </div>
-        <div class="tr"><?=$pointsOverall?></div>
-    </div>
-<?php }} 
-
-$sql = "SELECT * FROM `leaderboard` WHERE `user_id` = $idOverall";
+            $rankOverall++; 
+            
+            
+    $sql = "SELECT * FROM `leaderboard` WHERE `user_id` = $idOverall";
     $result = $_SESSION["conn"]->query($sql);
         $leaderboard = $result->fetch_assoc();
 
@@ -77,4 +62,22 @@ $stmt2 = $_SESSION["conn"] -> prepare("INSERT INTO `leaderboard` (`user_id`, `ra
                         $rankOverall);
 
     $stmt2->execute();
+    ?>
+
+    <div class="table-rows">
+        <div class="tr"><?=$rankOverall?></div>
+        <div class="tr userLink" onclick="goUser('<?=$idOverall?>')" style="color: <?=$color?>">
+            <?php if ($rankOverall === 1) { ?>
+                <?php if ($idOverall == 5) { ?>
+                    <img class="dragon" src="/images/Book_Hoarding_Panda.gif" alt="red panda sitting on a pile of gold">
+                <?php } else { ?>
+                    <img class="dragon" src="/images/Book_Hoarding_Dragon.gif" alt="dragon sitting on a pile of gold">
+                <?php }} ?>
+            <?=$usernameOverall?>
+        </div>
+        <div class="tr"><?=$pointsOverall?></div>
+    </div>
+<?php }} 
+
+
 ?>
