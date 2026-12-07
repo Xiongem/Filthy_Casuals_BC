@@ -469,12 +469,10 @@ $sql = "SELECT * FROM users WHERE user_id = $ID";
 
                     function showHistoryData() {
                         var user_ID = <?= $ID ?>;
-                        var pointsYear = <?= $pointsYear ?>;
                         $.ajax({
                             url: 'php/showHistoryData.php',
                             method: 'post',
-                            data: {user_id:user_ID
-                                    pointsYear:pointsYear},
+                            data: {user_id:user_ID},
                             success: function(result) {
                                 $("#result").html(result);
                             }
@@ -483,13 +481,11 @@ $sql = "SELECT * FROM users WHERE user_id = $ID";
 
                     function selectHistoryData(cat) {
                         var user_ID = <?= $ID ?>;
-                        var pointsYear = <?= $pointsYear ?>;
                         $.ajax({
                             url: 'php/selectHistoryData.php',
                             method: 'post',
                             data: {cat_name:cat,
-                                    user_id:user_ID
-                                    pointsYear:pointsYear},
+                                    user_id:user_ID},
                             success: function(result) {
                                 $("#result").html(result);
                             }

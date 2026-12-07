@@ -17,7 +17,12 @@ if (isset($_SESSION["user_id"])) {
 $admin = $_SESSION["admin"];
 $ID = $_POST["user_id"];
 $catname = $_POST['cat_name'];
-$pointsYear = $_POST["pointsYear"];
+
+
+$sql = "SELECT `pointsYear` FROM users WHERE user_id = $ID";
+        $result = $_SESSION["conn"]->query($sql);
+        $user = $result->fetch_assoc();
+            $pointsYear = $user["pointsYear"];
 
 if($catname!='All') {
 	$cond = "'$catname'";
