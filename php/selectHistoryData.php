@@ -25,10 +25,59 @@ if($catname!='All') {
             $result = $_SESSION["conn"]->query($sql);
             $total = $result->fetch_assoc()['total'];
             // echo $total;
+            switch ($catname) {
+                case 1:
+                    $tableMonth = "January";
+                    break;
+
+                case 2:
+                    $tableMonth = "February";
+                    break;
+
+                case 3:
+                    $tableMonth = "March";
+                    break;
+
+                case 4:
+                    $tableMonth = "April";
+                    break;
+
+                case 5:
+                    $tableMonth = "May";
+                    break;
+
+                case 6:
+                    $tableMonth = "June";
+                    break;
+
+                case 7:
+                    $tableMonth = "July";
+                    break;
+
+                case 8:
+                    $tableMonth = "August";
+                    break;
+
+                case 9:
+                    $tableMonth = "September";
+                    break;
+
+                case 10:
+                    $tableMonth = "October";
+                    break;
+
+                case 11:
+                    $tableMonth = "November";
+                    break;
+
+                case 12:
+                    $tableMonth = "December";
+                    break;
+            }
     ?>
 
     <div class="sub-heading-wrapper">
-        <h2><?=$catname?> (Total Points: <?=$total?>)</h2>
+        <h2><?=$tableMonth?> (Total Points: <?=$total?>)</h2>
     </div>
     <div class="row">
         <div class="head-edit">Edit</div>
