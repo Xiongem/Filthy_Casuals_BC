@@ -17,6 +17,7 @@ if (isset($_SESSION["user_id"])) {
 $admin = $_SESSION["admin"];
 $ID = $_POST["user_id"];
 $catname = $_POST['cat_name'];
+$pointsYear = $_POST["pointsYear"];
 
 if($catname!='All') {
 	$cond = "'$catname'";
@@ -28,7 +29,7 @@ if($catname!='All') {
             if ($total == NULL) {
                 $total = 0;
             }
-            
+
             // echo $total;
             switch ($catname) {
                 case 1:
@@ -103,7 +104,7 @@ if($catname!='All') {
 } else {
 	$fetch_query = $_SESSION["conn"]->query("SELECT * FROM readHistory WHERE user_id = $ID ORDER BY `finishedDate` DESC");?>
     <div class="sub-heading-wrapper">
-        <h2>Full History</h2>
+        <h2>Full History (Total Points: <?=$pointsYear?>)</h2>
     </div>
     <div class="row">
         <div class="head-edit">Edit</div>

@@ -64,12 +64,12 @@ $sql = "SELECT * FROM users WHERE user_id = $ID";
             <img class="pfp" src="data:<?=$imageType?>;base64,<?=$imageData?>" alt="<?=$imageName?>">
             <h1 class="username-title"><?= $username ?>'s Reading History</h1>
         </div>
-        <div class="total-wrapper">
+        <!-- <div class="total-wrapper">
             <div class="total-content">
                 <h2>Total Points:</h2>
-                <?=$pointsYear?>
+                
             </div>
-        </div>
+        </div> -->
 
 
             <div class="history-table">
@@ -469,10 +469,12 @@ $sql = "SELECT * FROM users WHERE user_id = $ID";
 
                     function showHistoryData() {
                         var user_ID = <?= $ID ?>;
+                        var pointsYear = <?= $pointsYear ?>;
                         $.ajax({
                             url: 'php/showHistoryData.php',
                             method: 'post',
-                            data: {user_id:user_ID},
+                            data: {user_id:user_ID
+                                    pointsYear:pointsYear},
                             success: function(result) {
                                 $("#result").html(result);
                             }
@@ -481,11 +483,13 @@ $sql = "SELECT * FROM users WHERE user_id = $ID";
 
                     function selectHistoryData(cat) {
                         var user_ID = <?= $ID ?>;
+                        var pointsYear = <?= $pointsYear ?>;
                         $.ajax({
                             url: 'php/selectHistoryData.php',
                             method: 'post',
                             data: {cat_name:cat,
-                                    user_id:user_ID},
+                                    user_id:user_ID
+                                    pointsYear:pointsYear},
                             success: function(result) {
                                 $("#result").html(result);
                             }
