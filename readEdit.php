@@ -40,7 +40,7 @@ $result2 = $_SESSION["conn"]->query($sql2);
 
 //set variables for columns that can be NULL in the db
 
-if ($_POST["dateStarted"] == "0000-00-00") {
+if (isset($read["startedDate"]) && $read["startedDate"] == "0000-00-00") {
     $startedDate = "Not Set";
 } elseif (isset($read["startedDate"])) {
     $startedDate = $read["startedDate"];
