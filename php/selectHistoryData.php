@@ -24,6 +24,11 @@ if($catname!='All') {
         $sql = "SELECT SUM(totalPoints) as total FROM readHistory WHERE user_id = $ID AND `month`= $cond";
             $result = $_SESSION["conn"]->query($sql);
             $total = $result->fetch_assoc()['total'];
+
+            if ($total == NULL) {
+                $total = 0;
+            }
+            
             // echo $total;
             switch ($catname) {
                 case 1:
