@@ -19,10 +19,12 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
             $user = $result->fetch_assoc();  
                 $yearTotal = $user["pointsYear"];
 
-$sql = "SELECT `totalPoints` FROM `readHistory` WHERE `user_id` = $userID  AND read_ID = $readID";
+$sql = "SELECT * FROM `readHistory` WHERE `user_id` = $userID  AND read_ID = $readID";
     $result = $_SESSION["conn"]->query($sql);
     $read = $result->fetch_assoc();
         $oldTotal = $read["totalPoints"];
+        $dateFinished = $read["finishedDate"];
+        $dateStarted = $read["startedDate"];
 
 $sql2 = "SELECT * FROM `bingoNames` WHERE `active` = 1";
 $result2 = $_SESSION["conn"]->query($sql2);
@@ -89,9 +91,10 @@ if (isset($_POST["tag"])) {
 
 if (isset($_POST["diffDate"])) {
     $dateFinished = $_POST["dateFinished"];
+    $dateStarted = $_POST["dateStarted"];
 } else {
-    $time = time();
-    $dateFinished = date("Y-m-d H:i", $time);
+    $dateFinished = $read["finishedDate"];
+    $dateStarted = $read["startedDate"];
 }
 
 //assigns boolean value to ongoing variable. 0 = not checked, 1 = checked.
@@ -129,8 +132,8 @@ $stmt1 = $_SESSION["conn"] -> prepare("UPDATE `readHistory`
 $stmt1->bind_param("ssssiiiiiissisiii",
                         $_POST["title"],
                         $_POST["author"],
-                        $_POST["dateFinished"],
-                        $_POST["dateStarted"],
+                        $dateFinished,
+                        $dateStarted,
                         $pages,
                         $ongoing,
                         $fanfic,

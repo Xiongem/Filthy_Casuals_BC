@@ -20,6 +20,7 @@ $sql = "SELECT * FROM `readHistory` WHERE `user_id` = $ID  AND read_ID = $readID
         $title = $read["title"];
         $author = $read["author"];
         $dateFinished = $read["finishedDate"];
+        $dateStarted = $read["startedDate"];
         $pages = $read["pages"];
         $pagesOut = $read["pagesOut"];
         $pagesIn = $read["pagesIn"];

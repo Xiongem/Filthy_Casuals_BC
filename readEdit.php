@@ -164,24 +164,41 @@ if ($fanfic ==1) {
 
             <div class="dates-wrapper">
                 <div class="date-content">
-                    <!--//? FINISHED DATE -->
-                    <label for="dateFinished" class="labels">Date Finished:</label>
-                    <input type="date"
-                        name="dateFinished"
-                        id="dateFinished"
-                        class="inputs dates"
-                        value="<?=$dateFinished?>"
-                        required>
+                    <h2>Date Started:</h2>
+                    <p><?=$startedDate?></p>
                 </div>
-
                 <div class="date-content">
-                    <!--//? DATE STARTED -->
-                    <label for="dateStarted" class="labels">Date Started:</label>
-                    <input type="date"
-                        name="dateStarted"
-                        id="dateStarted"
-                        class="inputs dates"
-                        value="<?=$startedDate?>">
+                    <h2>Date Finished:</h2>
+                    <p><?=$dateFinished?></p>
+                </div>
+            </div>
+            <div class="box-wrapper">
+                <label>Change Dates:</label>
+                <input type="checkbox" name="diffDate" id="diffDate" class="checkbox" onclick="showDates()">
+            </div>
+
+            <div class="hide-wrapper hide" id="dates">
+                <div class="dates-wrapper">
+                    <div class="date-content">
+                        <!--//? FINISHED DATE -->
+                        <label for="dateFinished" class="labels">Date Finished:</label>
+                        <input type="date"
+                            name="dateFinished"
+                            id="dateFinished"
+                            class="inputs dates"
+                            value="<?=$dateFinished?>"
+                            required>
+                    </div>
+            
+                    <div class="date-content">
+                        <!--//? DATE STARTED -->
+                        <label for="dateStarted" class="labels">Date Started:</label>
+                        <input type="date"
+                            name="dateStarted"
+                            id="dateStarted"
+                            class="inputs dates"
+                            value="<?=$startedDate?>">
+                    </div>
                 </div>
             </div>
 
@@ -356,6 +373,14 @@ if ($fanfic ==1) {
                         keyword0.value = '';
                     }
                 });
+            }
+        }
+
+        function showDates() {
+            if ($('#diffDate').is(':checked')) {
+                $("#dates").removeClass("hide");
+            } else {
+                $("#dates").addClass("hide");
             }
         }
 
