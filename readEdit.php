@@ -218,7 +218,7 @@ if ($fanfic ==1) {
 
             <!--//? ONGOING CHECKBOX -->
             <div class="box-wrapper" id="ongoingWrapper">
-                <label for="ongoing" class="labels">Ongoing:</label>
+                <label for="ongoing" class="labels">Incomplete work (webtoon/fanfic/etc):</label>
                 <input type="checkbox"
                     name="ongoing"
                     id="ongoing"
