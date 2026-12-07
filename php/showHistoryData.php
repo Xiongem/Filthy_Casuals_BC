@@ -20,7 +20,7 @@ $pointsYear = $_POST["pointsYear"];
 ?>
 
 <div class="sub-heading-wrapper">
-    <h2>Full History (Total Points: <?=$pointsYear?>)</h2>
+    <h2>Full History </h2>
 </div>
 <div class="row">
     <div class="head-edit">Edit</div>
