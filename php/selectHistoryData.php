@@ -21,10 +21,31 @@ $catname = $_POST['cat_name'];
 if($catname!='All') {
 	$cond = "'$catname'";
     $fetch_query = $_SESSION["conn"]->query("SELECT * FROM readHistory WHERE user_id = $ID AND `month`= $cond ORDER BY `finishedDate` DESC");
-    $sql = "SELECT SUM(totalPoints) as total FROM readHistory WHERE user_id = $ID AND `month`= $cond";
-        $result = $_SESSION["conn"]->query($sql);
-        $total = $result->fetch_assoc()['total'];
-        echo $total;
+        $sql = "SELECT SUM(totalPoints) as total FROM readHistory WHERE user_id = $ID AND `month`= $cond";
+            $result = $_SESSION["conn"]->query($sql);
+            $total = $result->fetch_assoc()['total'];
+            // echo $total;
+    ?>
+
+    <div class="sub-heading-wrapper">
+        <h2><?=$catname?> (Total Points: <?=$total?>)</h2>
+    </div>
+    <div class="row">
+        <div class="head-edit">Edit</div>
+        <div class="table-head month">Month</div>
+        <div class="table-head title">Title</div>
+        <div class="table-head author">Author</div>
+        <div class="table-head pages">Pages</div>
+        <div class="table-head date">Date Started</div>
+        <div class="table-head date">Date Finished</div>
+        <div class="table-head ongoing">Incomplete</div>
+        <div class="table-head mod">mod1</div>
+        <div class="table-head mod">mod2</div>
+        <div class="table-head points">Points</div>
+        <div class="table-head comment">Comment</div>
+    </div>
+
+<?php 
 } else {
 	$fetch_query = $_SESSION["conn"]->query("SELECT * FROM readHistory WHERE user_id = $ID ORDER BY `finishedDate` DESC");
 } 

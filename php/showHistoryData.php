@@ -15,9 +15,27 @@ if (isset($_SESSION["user_id"])) {
 }
 
 $admin = $_SESSION["admin"];
-$ID = $_POST["user_id"];
+$ID = $_POST["user_id"];?>
 
-$fetch_query = $_SESSION["conn"]->query("SELECT * FROM readHistory WHERE user_id = $ID ORDER BY `finishedDate` DESC");
+<div class="sub-heading-wrapper">
+    <h2>Full History</h2>
+</div>
+<div class="row">
+    <div class="head-edit">Edit</div>
+    <div class="table-head month">Month</div>
+    <div class="table-head title">Title</div>
+    <div class="table-head author">Author</div>
+    <div class="table-head pages">Pages</div>
+    <div class="table-head date">Date Started</div>
+    <div class="table-head date">Date Finished</div>
+    <div class="table-head ongoing">Incomplete</div>
+    <div class="table-head mod">mod1</div>
+    <div class="table-head mod">mod2</div>
+    <div class="table-head points">Points</div>
+    <div class="table-head comment">Comment</div>
+</div>
+
+<?php $fetch_query = $_SESSION["conn"]->query("SELECT * FROM readHistory WHERE user_id = $ID ORDER BY `finishedDate` DESC");
 $row = mysqli_num_rows($fetch_query);
 if($row>0) {
     while($readHistory = mysqli_fetch_array($fetch_query)) {
