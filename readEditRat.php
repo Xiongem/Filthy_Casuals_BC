@@ -48,10 +48,10 @@ $result2 = $_SESSION["conn"]->query($sql2);
     }
 
 //set variables for columns that can be NULL in the db
-if (isset($read["startedDate"])) {
-    $startedDate = $read["startedDate"];
-} elseif ($_POST["dateStarted"] == "0000-00-00") {
+if (isset($read["startedDate"]) && $read["startedDate"] == "0000-00-00") {
     $startedDate = "Not Set";
+} elseif (isset($read["startedDate"])) {
+    $startedDate = $read["startedDate"];
 } else {
     $startedDate = "";
 }
@@ -175,24 +175,41 @@ if ($fanfic ==1) {
 
             <div class="dates-wrapper">
                 <div class="date-content">
-                    <!--//? FINISHED DATE -->
-                    <label for="dateFinished" class="labels">Date Finished:</label>
-                    <input type="date"
-                        name="dateFinished"
-                        id="dateFinished"
-                        class="inputs dates"
-                        value="<?=$dateFinished?>"
-                        required>
+                    <h2>Date Started:</h2>
+                    <p><?=$startedDate?></p>
                 </div>
-
                 <div class="date-content">
-                    <!--//? DATE STARTED -->
-                    <label for="dateStarted" class="labels">Date Started:</label>
-                    <input type="date"
-                        name="dateStarted"
-                        id="dateStarted"
-                        class="inputs dates"
-                        value="<?=$startedDate?>">
+                    <h2>Date Finished:</h2>
+                    <p><?=$dateFinished?></p>
+                </div>
+            </div>
+            <div class="box-wrapper">
+                <label class="labels" for="diffDate">Change Dates:</label>
+                <input type="checkbox" name="diffDate" id="diffDate" class="checkbox" onclick="showDates()">
+            </div>
+
+            <div class="hide-wrapper hide" id="dates">
+                <div class="dates-wrapper">
+                    <div class="date-content">
+                        <!--//? FINISHED DATE -->
+                        <label for="dateFinished" class="labels">Date Finished:</label>
+                        <input type="date"
+                            name="dateFinished"
+                            id="dateFinished"
+                            class="inputs dates"
+                            value="<?=$dateFinished?>"
+                            required>
+                    </div>
+            
+                    <div class="date-content">
+                        <!--//? DATE STARTED -->
+                        <label for="dateStarted" class="labels">Date Started:</label>
+                        <input type="date"
+                            name="dateStarted"
+                            id="dateStarted"
+                            class="inputs dates"
+                            value="<?=$startedDate?>">
+                    </div>
                 </div>
             </div>
 
