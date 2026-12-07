@@ -173,7 +173,7 @@ if ($fanfic ==1) {
                 </div>
             </div>
             <div class="box-wrapper">
-                <label>Change Dates:</label>
+                <label class="labels" for="diffDate">Change Dates:</label>
                 <input type="checkbox" name="diffDate" id="diffDate" class="checkbox" onclick="showDates()">
             </div>
 
