@@ -96,8 +96,25 @@ if($catname!='All') {
 
 <?php 
 } else {
-	$fetch_query = $_SESSION["conn"]->query("SELECT * FROM readHistory WHERE user_id = $ID ORDER BY `finishedDate` DESC");
-} 
+	$fetch_query = $_SESSION["conn"]->query("SELECT * FROM readHistory WHERE user_id = $ID ORDER BY `finishedDate` DESC");?>
+    <div class="sub-heading-wrapper">
+        <h2>Full History</h2>
+    </div>
+    <div class="row">
+        <div class="head-edit">Edit</div>
+        <div class="table-head month">Month</div>
+        <div class="table-head title">Title</div>
+        <div class="table-head author">Author</div>
+        <div class="table-head pages">Pages</div>
+        <div class="table-head date">Date Started</div>
+        <div class="table-head date">Date Finished</div>
+        <div class="table-head ongoing">Incomplete</div>
+        <div class="table-head mod">mod1</div>
+        <div class="table-head mod">mod2</div>
+        <div class="table-head points">Points</div>
+        <div class="table-head comment">Comment</div>
+    </div>
+<?php } 
 
 $row = mysqli_num_rows($fetch_query);
 if ($row > 0) {
