@@ -419,6 +419,10 @@ $sql = "SELECT * FROM users WHERE user_id = $ID";
                         $sql = "SELECT SUM(totalPoints) as total FROM readHistory WHERE user_id = $ID AND `month`= $i";
                             $result = $_SESSION["conn"]->query($sql);
                             $total = $result->fetch_assoc()['total'];
+                                if ($total == NULL) {
+                                    $total = 0;
+                                }
+                                
                                 switch ($i) {
                                     case 1:
                                         $tableMonth = "January";
