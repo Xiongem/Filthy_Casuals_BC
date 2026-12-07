@@ -27,8 +27,9 @@
     .form-group {
         display: flex;
         justify-content: end;
+        align-items: center;
         width: 100%;  
-        margin-bottom: 0.5em; 
+        margin-bottom: 1.5em; 
     }
     .history-wrapper {
         display: flex;
@@ -425,7 +426,7 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        margin-bottom: 1em;
+        /* margin-bottom: 1em; */
     }
 
     .bingo-wrapper { 
