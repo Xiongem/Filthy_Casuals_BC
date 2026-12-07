@@ -108,6 +108,7 @@ if ($row > 0) {
         $totalPoints = $readHistory['totalPoints']; 
         $bingo = $readHistory['bingo']; 
         $friendRec = $readHistory['friend_rec']; 
+        $rat = $readHistory['rat'];
     ?>
     <div class="row" id="<?= $readID ?>">
         <?php if ($userID === $ID || $admin == 1) { 
