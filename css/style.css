@@ -381,7 +381,7 @@ a {
 
 
     .labels {
-        color: var(--secondary-dark);
+        color: var(--text);
         /* text-align: center; */
     }
     input[type="checkbox"] {
