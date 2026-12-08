@@ -9,6 +9,7 @@
         --accent: #5F615D;
         --alt-rows: #7C8380;
         --table-header: #261F28;
+        --error: #C3C7CB;
 
         --goro: #b5dca6;
         --futsuu: #9fc5e8;
@@ -25,6 +26,7 @@
         --accent: #b17036;
         --alt-rows: #e6e6e6;
         --table-header: #2b361c;
+        --error: red;
 
         --goro: #b5dca6;
         --futsuu: #9fc5e8;
@@ -546,7 +548,7 @@ a {
     color: green;
 }
 .error, .required, .warning {
-    color: red;
+    color: var(--error);
 }
 .hide {
     display: none;
