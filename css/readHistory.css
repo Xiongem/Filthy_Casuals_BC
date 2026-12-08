@@ -582,4 +582,7 @@
         min-width: none;
         width: 100%;
     } */
+    .title, .author {
+        min-width: 14em;
+    }
 }
