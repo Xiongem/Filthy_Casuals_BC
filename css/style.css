@@ -432,7 +432,7 @@ a {
         /* padding: 0 12px 0 6px; */
     }
     .tag-content {
-        color: var(--text-opposite);
+        color: var(--tags);
         margin: 0 12px 0 6px;
     }
 
