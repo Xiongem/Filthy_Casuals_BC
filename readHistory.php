@@ -539,7 +539,7 @@ $sql = "SELECT * FROM users WHERE user_id = $ID";
                         }
                     }
 
-                    function closeSearch() {
+                    function openSearch() {
                         $("#searchWrapper").css("display", "flex");
                         $("#searchOpen").css("display", "none");
                         $("#searchClose").css("display", "block");
