@@ -26,11 +26,15 @@
      }
     .form-group {
         display: flex;
-        justify-content: end;
-        align-items: center;
+        flex-direction: column;
+        /* justify-content: end;
+        align-items: center; */
         width: 100%;  
         padding: 0 0.5em;
         margin-bottom: 1.5em; 
+    }
+    .search-item {
+        margin: 1em 0;
     }
     .history-wrapper {
         display: flex;
@@ -507,6 +511,17 @@
 /** ####################### *//** ####################### *//** ####################### */
 
 @media only screen and (min-width: 601px) {
+    .form-group {
+        flex-direction: row;
+        justify-content: end;
+        align-items: center;
+        width: 100%;  
+        padding: 0 0.5em;
+        margin-bottom: 1.5em; 
+    }
+    .search-item {
+        margin: 0 1em;
+    }
     .user-title-wrapper {
         display: flex;
         flex-direction: row;

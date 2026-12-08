@@ -413,73 +413,81 @@ $sql = "SELECT * FROM users WHERE user_id = $ID";
     //** ####################### *//** ####################### *//** ####################### */ -->
 
             <div class="form-group">
-                <div class="input-wrapper">
-                    <label>Title:</label>
+                <div class="input-wrapper search-item">
+                    <label class="labels">Title:</label>
                     <input type="text" class="inputs" id="titleSearch" onkeyup="search('title', this.value)">
                 </div>
 
-                <select class="form-control inputs" onchange="selectHistoryData(this.options[this.selectedIndex].value)">
-                    <option value="All">All</option>
-                    <?php for ($i = 1; $i <= 12; $i++) { 
-                        $sql = "SELECT SUM(totalPoints) as total FROM readHistory WHERE user_id = $ID AND `month`= $i";
-                            $result = $_SESSION["conn"]->query($sql);
-                            $total = $result->fetch_assoc()['total'];
-                                if ($total == NULL) {
-                                    $total = 0;
-                                }
-                                
-                                switch ($i) {
-                                    case 1:
-                                        $tableMonth = "January";
-                                        break;
+                <div class="input-wrapper search-item">
+                    <label class="labels">Author:</label>
+                    <input type="text" class="inputs" id="authorSearch" onkeyup="search('author', this.value)">
+                </div>
 
-                                    case 2:
-                                        $tableMonth = "February";
-                                        break;
+                <div class="input-wrapper search-item">
+                    <label class="labels">Month:</label>
+                    <select class="form-control inputs" onchange="selectHistoryData(this.options[this.selectedIndex].value)">
+                        <option value="All">All</option>
+                        <?php for ($i = 1; $i <= 12; $i++) { 
+                            $sql = "SELECT SUM(totalPoints) as total FROM readHistory WHERE user_id = $ID AND `month`= $i";
+                                $result = $_SESSION["conn"]->query($sql);
+                                $total = $result->fetch_assoc()['total'];
+                                    if ($total == NULL) {
+                                        $total = 0;
+                                    }
+                                    
+                                    switch ($i) {
+                                        case 1:
+                                            $tableMonth = "January";
+                                            break;
 
-                                    case 3:
-                                        $tableMonth = "March";
-                                        break;
+                                        case 2:
+                                            $tableMonth = "February";
+                                            break;
 
-                                    case 4:
-                                        $tableMonth = "April";
-                                        break;
+                                        case 3:
+                                            $tableMonth = "March";
+                                            break;
 
-                                    case 5:
-                                        $tableMonth = "May";
-                                        break;
+                                        case 4:
+                                            $tableMonth = "April";
+                                            break;
 
-                                    case 6:
-                                        $tableMonth = "June";
-                                        break;
+                                        case 5:
+                                            $tableMonth = "May";
+                                            break;
 
-                                    case 7:
-                                        $tableMonth = "July";
-                                        break;
+                                        case 6:
+                                            $tableMonth = "June";
+                                            break;
 
-                                    case 8:
-                                        $tableMonth = "August";
-                                        break;
+                                        case 7:
+                                            $tableMonth = "July";
+                                            break;
 
-                                    case 9:
-                                        $tableMonth = "September";
-                                        break;
+                                        case 8:
+                                            $tableMonth = "August";
+                                            break;
 
-                                    case 10:
-                                        $tableMonth = "October";
-                                        break;
+                                        case 9:
+                                            $tableMonth = "September";
+                                            break;
 
-                                    case 11:
-                                        $tableMonth = "November";
-                                        break;
+                                        case 10:
+                                            $tableMonth = "October";
+                                            break;
 
-                                    case 12:
-                                        $tableMonth = "December";
-                                        break;
-                                }?>
-                    <option value="1"><?=$tableMonth?> (Total Points: <?=$total?>)</option>
-                    <?php } ?>
-                </select>
+                                        case 11:
+                                            $tableMonth = "November";
+                                            break;
+
+                                        case 12:
+                                            $tableMonth = "December";
+                                            break;
+                                    }?>
+                        <option value="1"><?=$tableMonth?> (Total Points: <?=$total?>)</option>
+                        <?php } ?>
+                    </select>
+                </div>
             </div>
 
         
