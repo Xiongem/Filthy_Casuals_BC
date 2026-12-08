@@ -9,6 +9,7 @@
         --links: #9CA4A4;
         --accent: #5F615D;
         --alt-rows: #7C8380;
+        --button-text: #261F28;
 
         --goro: #b5dca6;
         --futsuu: #9fc5e8;
@@ -337,7 +338,7 @@ a {
     min-width: 5em;
     font-weight: bold;
     text-transform: uppercase;
-    color: var(--text-light);
+    color: var(--button-text);
     background-image: linear-gradient(to bottom right, var(--secondary-light), var(--secondary-dark));
     border: none;
     border-radius: 1rem;
