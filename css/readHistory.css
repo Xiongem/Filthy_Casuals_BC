@@ -40,9 +40,10 @@
         display: none;
         /* flex-direction: column; */
         flex-wrap: wrap;
+        justify-content: space-evenly;
     }
     .search-item {
-        margin: 0.5em 0;
+        margin: 0.5em;
     }
     #searchClose {
         display: none;
@@ -530,11 +531,11 @@
         padding: 0 0.5em;
         margin-bottom: 1.5em; 
     }
-    .search-history-wrapper {
-        justify-content: space-evenly;
-    }
+    /* .search-history-wrapper {
+        flex-direction: row;
+    } */
     .search-item {
-        margin: 1em 0.5em;
+        margin: 0 1em;
     }
     .user-title-wrapper {
         display: flex;
