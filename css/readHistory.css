@@ -582,6 +582,9 @@
         min-width: none;
         width: 100%;
     } */
+    .table-item, .table-head {
+        min-width: 7em;
+    }
     .title, .author {
         min-width: 18em;
     }
