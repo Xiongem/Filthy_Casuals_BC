@@ -58,7 +58,7 @@
     .history-table {
         display: flex;
         flex-direction: column;
-        width: 100%;
+        width: fit-content;
         overflow-x: auto;
         background-color: var(--grey);
         border: 2px solid var(--deep-green);
