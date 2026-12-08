@@ -82,7 +82,7 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
             if($row > 0) {
                 while($row = mysqli_fetch_assoc($stmt)) {
                     $username = $row["username"];
-                    $sql = $_SESSION["conn"]->query("SELECT `color` FROM `users`");
+                    $sql = $_SESSION["conn"]->query("SELECT `color` FROM `users` WHERE `username` = $username");
                     $color = $sql->fetch_assoc()["color"];
                     $rec1Title = $row["rec1_title"];
                     $rec1Author = $row["rec1_author"];
