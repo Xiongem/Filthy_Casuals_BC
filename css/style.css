@@ -527,7 +527,7 @@ a {
         position: absolute;
         display: none;
         translate: 0 1.7em;
-        color: var(--text);
+        color: var(--text-opposite);
     }
     #update:hover #explain {
         display: block;
