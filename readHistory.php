@@ -514,6 +514,8 @@ $sql = "SELECT * FROM users WHERE user_id = $ID";
                                     $("#result").html(result);
                                 }
                             })
+                        } else {
+                            showHistoryData();
                         }
                     }
 
