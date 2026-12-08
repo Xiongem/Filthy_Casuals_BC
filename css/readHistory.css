@@ -82,7 +82,7 @@
     }
     .table-head {
         background-color: var(--secondary-dark);
-        color: var(--barium-yellow);
+        color: var(--text-opposite);
     }
     .table-item {
         background-color: var(--background);
