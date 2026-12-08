@@ -51,7 +51,7 @@
         flex-direction: column;
         width: 100%;
         overflow-x: auto;
-        background-color: var(--leather);
+        background-color: var(--accent);
         border: 2px solid var(--secondary-dark);
         margin-bottom: 2em;
     }
