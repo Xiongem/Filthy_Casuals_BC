@@ -534,6 +534,9 @@
     /* .search-history-wrapper {
         flex-direction: row;
     } */
+    .caret {
+        display: none;
+    }
     .search-item {
         margin: 0 1em;
     }
