@@ -7,10 +7,11 @@
         --leather: #b17036;
         --grey: #e2dfcd;
         --cool-grey: #aaaaab;
+        --caramel: #C19A6B;
     } 
 /** UNIVERSAL*/
 body {
-    background-color: var(--cool-grey);
+    background-color: var(--caramel);
 }
 h1, h2, h3, h4, h5, h6, p, body {
     margin: 0;
