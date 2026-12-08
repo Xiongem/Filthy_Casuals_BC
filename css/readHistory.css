@@ -592,7 +592,7 @@
         min-width: 18em;
     }
     .comment {
-        min-width: 16em;
+        min-width: 15em;
         flex-grow: 2;
     }
 }
