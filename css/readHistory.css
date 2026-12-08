@@ -108,7 +108,7 @@
         display: grid;
         width: 100%;
         /* column-gap: 8px; */
-        grid-template-columns: repeat(12, 1fr);
+        grid-template-columns: repeat(11, 1fr);
         /* border: 1px solid var(--leather); */
     }
     .overflow-wrapper {
@@ -138,7 +138,7 @@
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        width: 10em !important; 
+        width: 10em; 
         /* height: fit-content; */
         text-align: center;
     }
