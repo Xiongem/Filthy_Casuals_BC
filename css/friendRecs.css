@@ -42,7 +42,7 @@
     .name {
         width: 100%;
         text-align: center;
-        color: var(--leather);
+        color: var(--accent);
         margin: 0.5em 0;
     }
     .read-wrapper {
@@ -55,7 +55,7 @@
         overflow-wrap: break-word;
     }
     .read-wrapper:hover {
-        color: var(--marine-green);
+        color: var(--secondary-light);
         cursor: pointer;
     }
     .read-wrapper:nth-child(odd) {
