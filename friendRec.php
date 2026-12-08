@@ -82,6 +82,8 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
             if($row > 0) {
                 while($row = mysqli_fetch_assoc($stmt)) {
                     $username = $row["username"];
+                    $sql = $_SESSION["conn"]->query("SELECT `color` FROM `users`");
+                    $color = mysqli_fetch_assoc($stmt)["color"];
                     $rec1Title = $row["rec1_title"];
                     $rec1Author = $row["rec1_author"];
                     $rec2Title = $row["rec2_title"];
@@ -95,7 +97,7 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
         ?>
         <div class="rec-wrapper">
             <div class="name" id="<?=$username?>">
-                <h2><?=$username?></h2>
+                <h2 style="color: <?=$color?>"><?=$username?></h2>
             </div> 
             <div class="read-wrapper" onclick="showPoints('<?=$username?>', '<?=$rec1Title?>')">
                 <div class="rank">1.</div>
