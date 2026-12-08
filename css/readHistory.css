@@ -149,7 +149,7 @@
     }
     .head-edit {
         background-color: var(--secondary-dark);
-        color: var(--barium-yellow);
+        color: var(--text-opposite);
     }
     .edit {
         background-color: var(--background);
