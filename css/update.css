@@ -1,4 +1,4 @@
-:root,
+/* :root,
     :root.option1 { 
         --marine-green: #636b3f;
         --deep-green: #2b361c;
@@ -6,7 +6,7 @@
         --sepia-e37: #d4a369;
         --leather: #b17036;
         --grey: #e2dfcd;
-    }
+    } */
 @media only screen and (min-width: 200px) {
     .update-content {
         display: flex;
