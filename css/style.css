@@ -1,11 +1,10 @@
-:root,
+/* :root,
     :root.dark1 {
         --background: #261F28;
         --secondary-light: #9CA4A4;
         --secondary-dark: #433E41;
         --text: #9CA4A4;
-        --text-light: #9CA4A4;
-        --text-dark: #261F28;
+        --text-opposite: #261F28;
         --links: #9CA4A4;
         --accent: #5F615D;
         --alt-rows: #7C8380;
@@ -15,24 +14,22 @@
         --futsuu: #9fc5e8;
         --hayai: #d9d2e9;
         --yabai: #f4cccc;
-    }
-    /* :root.light1 { 
+    } */
+    :root.light1 { 
         --background: #fefae3;
         --secondary-light: #636b3f;
         --secondary-dark: #2b361c;
         --text: #2b361c;
-        --text-light: #fefae3;
-        --text-dark: #2b361c;
+        --text-opposite: #fefae3;
         --links: #fefae3;
         --accent: #b17036;
         --alt-rows: #e6e6e6;
-        --grey: #e6e6e6;
 
         --goro: #b5dca6;
         --futsuu: #9fc5e8;
         --hayai: #d9d2e9;
         --yabai: #f4cccc;
-    }  */
+    } 
     /* :root.light1 { 
         --marine-green: #636b3f;
         --deep-green: #2b361c;
@@ -427,7 +424,7 @@ a {
         /* padding: 0 12px 0 6px; */
     }
     .tag-content {
-        color: var(--text-light-light);
+        color: var(--text-opposite);
         margin: 0 12px 0 6px;
     }
 
@@ -522,7 +519,7 @@ a {
         position: absolute;
         display: none;
         translate: 0 1.7em;
-        color: var(--text-light);
+        color: var(--text);
     }
     #update:hover #explain {
         display: block;

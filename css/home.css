@@ -365,6 +365,7 @@
     }
     .table-wrapper h1 {
         text-align: center;
+        color: var(--);
     }
     .refresh {
         /* position: absolute; */
