@@ -534,7 +534,7 @@
         flex-direction: row;
     } */
     .search-item {
-        margin: 0 1em;
+        margin: 1em 0.5em;
     }
     .user-title-wrapper {
         display: flex;
