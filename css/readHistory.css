@@ -573,7 +573,7 @@
         width: 100%;
     } */
      
-    /* .table-item, .table-head {
+    .table-item, .table-head {
         min-width: 7em;
     }
     .date {
@@ -584,5 +584,5 @@
     }
     .comment {
         min-width: 15.5em;
-    } */
+    }
 }
