@@ -3,6 +3,7 @@
         --background: #261F28;
         --secondary-light: #9CA4A4;
         --secondary-dark: #433E41;
+        --text: #9CA4A4;
         --text-light: #9CA4A4;
         --text-dark: #261F28;
         --links: #9CA4A4;
@@ -185,7 +186,8 @@ a {
         width: fit-content;
         margin: 0.5em 0;
 
-        border-bottom: 2px solid var(--links);
+        color: var(--text-dark) !important;
+        border-bottom: 2px solid var(--text-dark);
         font-size: 24px;
     }
     #icon {
