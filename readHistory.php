@@ -82,7 +82,6 @@ $sql = "SELECT * FROM users WHERE user_id = $ID";
                     <div class="table-head title">Title</div>
                     <div class="table-head author">Author</div>
                     <div class="table-head pages">Pages</div>
-                    <div class="table-head date">Date Started</div>
                     <div class="table-head date">Date Finished</div>
                     <div class="table-head ongoing">Incomplete</div>
                     <div class="table-head mod">mod1</div>
@@ -120,11 +119,6 @@ $sql = "SELECT * FROM users WHERE user_id = $ID";
                         $author = $readHistory['author'];
                         $date = strtotime($readHistory['finishedDate']);
                         $finishedDate = date("Y-m-d H:i", $date);
-                        if ($readHistory['startedDate'] == "0000-00-00" || $readHistory['startedDate'] == NULL) {
-                            $startedDate = '- -';
-                        } else {
-                            $startedDate = $readHistory['startedDate'];
-                        }
                         $pages = $readHistory['pages'];
 
                         $ongoing = $readHistory['ongoing'];
@@ -211,7 +205,6 @@ $sql = "SELECT * FROM users WHERE user_id = $ID";
                         <div class="table-item title"> <?= htmlspecialchars($title) ?> </div>
                         <div class="table-item author"> <?= htmlspecialchars($author) ?> </div>
                         <div class="table-item pages"> <?= htmlspecialchars($pages) ?> </div>
-                        <div class="table-item date"> <?= htmlspecialchars($startedDate) ?> </div>
                         <div class="table-item date"> <?= htmlspecialchars($finishedDate) ?></div>
                         <div class="table-item ongoing"> <?= $ongoingChecked ?> </div>
                         <?php if ($readHistory["rat"] == 1) {
