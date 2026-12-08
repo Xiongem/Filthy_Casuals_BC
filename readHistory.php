@@ -413,6 +413,11 @@ $sql = "SELECT * FROM users WHERE user_id = $ID";
     //** ####################### *//** ####################### *//** ####################### */ -->
 
             <div class="form-group">
+                <div class="input-wrapper">
+                    <label>Title:</label>
+                    <input type="text" class="inputs" id="titleSearch" onkeyup="search('title', this.value)">
+                </div>
+
                 <select class="form-control inputs" onchange="selectHistoryData(this.options[this.selectedIndex].value)">
                     <option value="All">All</option>
                     <?php for ($i = 1; $i <= 12; $i++) { 
@@ -494,6 +499,23 @@ $sql = "SELECT * FROM users WHERE user_id = $ID";
                     //     $('#search_results0').hide();
                     // });
 
+                    function search(area, value) {
+                        var userID = <?= $ID ?>;
+                        var min_length = 0;
+                        
+                        if (value.length > min_length) {
+                            $.ajax({
+                                url: "php/searchHistory.php",
+                                method: "post",
+                                data: {userID:userID
+                                        area:area,
+                                        value:value},
+                                success:function(result) {
+                                    $("#result").html(result);
+                                }
+                            })
+                        }
+                    }
 
                     function clickPress(event) {
                         if (event.key == "Enter") {
