@@ -413,19 +413,26 @@ $sql = "SELECT * FROM users WHERE user_id = $ID";
     //** ####################### *//** ####################### *//** ####################### */ -->
 
             <div class="form-group">
-                <div class="input-wrapper search-item">
-                    <label class="labels">Title:</label>
-                    <input type="text" class="inputs" id="titleSearch" onkeyup="search('title', this.value)">
+                <div class="search-title">
+                    <h2>Search:</h2>
+                    <ion-icon size="large" class="caret" id="searchOpen" name="caret-up-outline" onclick="openSearch()"></ion-icon>
+                    <ion-icon size="large" class="caret" id="searchClose" name="caret-down-outline" onclick="closeSearch()"></ion-icon>
                 </div>
+                <div class="search-wrapper hide" id="searchWrapper">
+                    <div class="input-wrapper search-item">
+                        <label class="labels">Title:</label>
+                        <input type="text" class="inputs" id="titleSearch" onkeyup="search('title', this.value)">
+                    </div>
 
-                <div class="input-wrapper search-item">
-                    <label class="labels">Author:</label>
-                    <input type="text" class="inputs" id="authorSearch" onkeyup="search('author', this.value)">
-                </div>
+                    <div class="input-wrapper search-item">
+                        <label class="labels">Author:</label>
+                        <input type="text" class="inputs" id="authorSearch" onkeyup="search('author', this.value)">
+                    </div>
 
-                <div class="input-wrapper search-item">
-                    <label class="labels">Tag:</label>
-                    <input type="text" class="inputs" id="tagSearch" onkeyup="search('tag', this.value)">
+                    <div class="input-wrapper search-item">
+                        <label class="labels">Tag:</label>
+                        <input type="text" class="inputs" id="tagSearch" onkeyup="search('tag', this.value)">
+                    </div>
                 </div>
 
                 <div class="input-wrapper search-item">
@@ -530,6 +537,18 @@ $sql = "SELECT * FROM users WHERE user_id = $ID";
                         } else {
                             showHistoryData();
                         }
+                    }
+
+                    function closeSearch() {
+                        $("#searchWrapper").css("display", "flex");
+                        $("#searchOpen").css("display", "none");
+                        $("#searchClose").css("display", "block");
+                    }
+
+                    function closeSearch() {
+                        $("#searchWrapper").css("display", "none");
+                        $("#searchOpen").css("display", "block");
+                        $("#searchClose").css("display", "none");
                     }
 
                     function clickPress(event) {

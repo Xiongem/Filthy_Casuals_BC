@@ -36,6 +36,9 @@
     .search-item {
         margin: 0.5em 0;
     }
+    #searchClose {
+        display: none;
+    }
     .history-wrapper {
         display: flex;
         flex-direction: column;
