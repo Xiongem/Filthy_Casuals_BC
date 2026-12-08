@@ -31,6 +31,11 @@ if ($searchArea == "title") {
                                             FROM `readHistory` 
                                             WHERE `user_id` = $ID AND `author` LIKE '%$searchValue%' 
                                             ORDER BY `finishedDate` DESC");
+} elseif ($searchArea == "tag") {
+    $searchQuery = $_SESSION["conn"]->query("SELECT * 
+                                            FROM `readHistory` 
+                                            WHERE `user_id` = $ID AND `tags` LIKE '%$searchValue%' 
+                                            ORDER BY `finishedDate` DESC");
 }
 ?>
 

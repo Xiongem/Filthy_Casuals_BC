@@ -424,6 +424,11 @@ $sql = "SELECT * FROM users WHERE user_id = $ID";
                 </div>
 
                 <div class="input-wrapper search-item">
+                    <label class="labels">Tag:</label>
+                    <input type="text" class="inputs" id="tagSearch" onkeyup="search('tag', this.value)">
+                </div>
+
+                <div class="input-wrapper search-item">
                     <label class="labels">Month:</label>
                     <select class="form-control inputs" onchange="selectHistoryData(this.options[this.selectedIndex].value)">
                         <option value="All">All</option>
