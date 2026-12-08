@@ -8,7 +8,14 @@ ob_start();
 require($_SERVER['DOCUMENT_ROOT'] . '/php/utilities.php');
 dbConnect();
 
-$userID = $_POST["userID"];
+if (isset($_SESSION["user_id"])) {
+    $userID = $_SESSION["user_id"];
+} else {
+    $userID = "none";
+}
+
+$admin = $_SESSION["admin"];
+$ID = $_POST["userID"];
 
 $searchArea = $_POST["area"];
 $searchValue = $_POST["value"];
@@ -17,12 +24,12 @@ $searchValue = $_POST["value"];
 if ($searchArea == "title") {
     $searchQuery = $_SESSION["conn"]->query("SELECT * 
                                             FROM `readHistory` 
-                                            WHERE `user_id` = $userID AND `title` LIKE '%$searchValue%' 
+                                            WHERE `user_id` = $ID AND `title` LIKE '%$searchValue%' 
                                             ORDER BY `finishedDate` DESC");
 } elseif ($searchArea == "author") {
     $searchQuery = $_SESSION["conn"]->query("SELECT * 
                                             FROM `readHistory` 
-                                            WHERE `user_id` = $userID AND `author` LIKE '%$searchValue%' 
+                                            WHERE `user_id` = $ID AND `author` LIKE '%$searchValue%' 
                                             ORDER BY `finishedDate` DESC");
 }
 ?>
