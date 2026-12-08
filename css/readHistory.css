@@ -138,7 +138,7 @@
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        width: 10em;
+        width: 10em !important; 
         /* height: fit-content; */
         text-align: center;
     }
