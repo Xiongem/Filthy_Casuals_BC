@@ -60,8 +60,7 @@
     } */
     .sub-heading-wrapper {
         width: 100%;
-        /* background-color: var(--marine-green); */
-        /* text-decoration: underline; */
+        color: var(--table-header);
         padding: 8px;
     }
     .table-item, .table-head {
