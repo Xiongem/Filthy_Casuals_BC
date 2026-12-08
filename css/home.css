@@ -207,7 +207,7 @@
     .caret {
         margin-left: 0.5em;
         cursor: pointer;
-        color: var(--text-opposite);
+        color: var(--table-header);
     }
     .thead-wrapper, .table-rows {
         display: grid;
@@ -371,7 +371,7 @@
     .refresh {
         /* position: absolute; */
         margin-left: 0.5em;
-        color: var(--text-opposite);
+        color: var(--table-header);
     }
 }
 
