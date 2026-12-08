@@ -418,7 +418,7 @@ $sql = "SELECT * FROM users WHERE user_id = $ID";
                     <ion-icon size="large" class="caret" id="searchOpen" name="caret-up-outline" onclick="openSearch()"></ion-icon>
                     <ion-icon size="large" class="caret" id="searchClose" name="caret-down-outline" onclick="closeSearch()"></ion-icon>
                 </div>
-                <div class="search-wrapper hide" id="searchWrapper">
+                <div class="search-history-wrapper hide" id="searchWrapper">
                     <div class="input-wrapper search-item">
                         <label class="labels">Title:</label>
                         <input type="text" class="inputs" id="titleSearch" onkeyup="search('title', this.value)">
