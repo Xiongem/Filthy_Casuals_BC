@@ -249,7 +249,7 @@
     }
     .table-rows:nth-child(odd) {
         background-color: var(--alt-rows);
-        color: var(--text-opposite);
+        color: var(--alt-rows-text);
     }
     .table-rows:last-child {
         border-radius: 0 0 8px 8px;
