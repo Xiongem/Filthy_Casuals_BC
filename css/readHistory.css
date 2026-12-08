@@ -557,7 +557,7 @@
 
 @media only screen and (min-width: 1024px) {
     .row {
-        grid-template-columns: 2% 5% 15% 15% 5% 10% 5% 14% 14% 5% 10%;
+        grid-template-columns: 2% 5% 15% 15% 5% 10% 5% 10% 10% 5% 10%;
     }
     .edit, .head-edit {
         min-width: none;
