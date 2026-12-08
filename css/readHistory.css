@@ -546,7 +546,7 @@
 /** ####################### *//** ####################### *//** ####################### */
 
 @media only screen and (min-width: 1024px) {
-    .history-wrapper {
+    /* .history-wrapper {
         padding: 0 0.5em;
     }
     .row {
@@ -571,7 +571,7 @@
     .comment {
         min-width: none;
         width: 100%;
-    }
+    } */
      
     /* .table-item, .table-head {
         min-width: 7em;
