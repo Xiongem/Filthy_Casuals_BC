@@ -1,4 +1,4 @@
-:root.dark1 {
+/* :root.dark1 {
         --background: #261F28;
         --secondary-light: #9CA4A4;
         --secondary-dark: #433E41;
@@ -12,7 +12,7 @@
         --futsuu: #9fc5e8;
         --hayai: #d9d2e9;
         --yabai: #f4cccc;
-    }
+    } */
 /** Walk Right Animation */
 @-webkit-keyframes walkRight {
   0% { transform: translateX(0); }
