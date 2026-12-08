@@ -560,7 +560,7 @@
         padding: 0 0.5em;
     }
     .row {
-        grid-template-columns: 2.5% 4% 16% 15% 6.3% 10% 5% 12% 12% 5% 10%;
+        grid-template-columns: 2.5% 4% 16% 15% 6.2% 10% 5% 12% 12% 5% 10%;
     }
     .edit, .head-edit {
         min-width: none;
