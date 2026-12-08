@@ -1,5 +1,36 @@
 :root,
-    :root.option1 { 
+    :root.dark1 {
+        --background: #261F28;
+        --secondary-light: #9CA4A4;
+        --secondary-dark: #433E41;
+        --text-light: #9CA4A4;
+        --text-dark: #261F28;
+        --links: #9CA4A4;
+        --accent: #5F615D;
+        --alt-rows: #7C8380;
+
+        --goro: #b5dca6;
+        --futsuu: #9fc5e8;
+        --hayai: #d9d2e9;
+        --yabai: #f4cccc;
+    }
+    :root.light1 { 
+        --background: #fefae3;
+        --secondary-light: #636b3f;
+        --secondary-dark: #2b361c;
+        --text-light: #fefae3;
+        --text-dark: #2b361c;
+        --links: #fefae3;
+        --accent: #b17036;
+        --alt-rows: #e6e6e6;
+        --grey: #e6e6e6;
+
+        --goro: #b5dca6;
+        --futsuu: #9fc5e8;
+        --hayai: #d9d2e9;
+        --yabai: #f4cccc;
+    } 
+    /* :root.light1 { 
         --marine-green: #636b3f;
         --deep-green: #2b361c;
         --barium-yellow: #fefae3;
@@ -13,10 +44,11 @@
         --futsuu: #9fc5e8;
         --hayai: #d9d2e9;
         --yabai: #f4cccc;
-    } 
+    }  */
 /** UNIVERSAL*/
 body {
-    background-color: var(--barium-yellow);
+    /* background-color: var(--barium-yellow); */
+    background-color: var(--background);
 }
 h1, h2, h3, h4, h5, h6, p, body {
     margin: 0;
@@ -27,7 +59,7 @@ h1, h2, h3, h4, h5, h6, p, body {
 }
 
 a {
-    color: var(--barium-yellow);
+    color: var(--links);
 }
 .icon {
     cursor: pointer;
@@ -90,9 +122,9 @@ a {
         min-height: 10em;
         height: fit-content;
 
-        background-color: var(--barium-yellow);
+        background-color: var(--background);
         border-radius: 12px;
-        border: 3px solid var(--marine-green);
+        border: 3px solid var(--secondary-light);
         padding: 1em;
     }
     .popup-content {
@@ -122,7 +154,7 @@ a {
         font-size: 64px;
         /* padding: 0.4em 0.1em 0.1em 0.4em; */
         z-index: 10;
-        color: var(--deep-green);
+        color: var(--secondary-dark);
     }
     .nav-menu-wrapper {
         position: absolute;
@@ -130,7 +162,7 @@ a {
         top: 0;
         left: -1em;
         width: 14em;
-        background-color: var(--marine-green);
+        background-color: var(--secondary-light);
         z-index: 9;
         border-radius: 0 0 12px 0;
     }
@@ -153,7 +185,7 @@ a {
         width: fit-content;
         margin: 0.5em 0;
 
-        border-bottom: 2px solid var(--barium-yellow);
+        border-bottom: 2px solid var(--links);
         font-size: 24px;
     }
     #icon {
@@ -174,8 +206,8 @@ a {
         border-radius: 50%;
 
         object-fit: cover;
-        border: var(--deep-green) 2px solid;
-        background-color: var(--barium-yellow);
+        border: var(--secondary-dark) 2px solid;
+        background-color: var(--background);
     }
 
 
@@ -184,13 +216,13 @@ a {
         justify-content: center;
         text-align: center;
         margin-bottom: 1.5em;
-        color: var(--deep-green);
+        color: var(--secondary-dark);
     }
     .inputs {
         /* margin-bottom: 1em; */
-        background-color: var(--barium-yellow);
-        accent-color: var(--marine-green);
-        border: 2px solid var(--marine-green);
+        background-color: var(--background);
+        accent-color: var(--secondary-light);
+        border: 2px solid var(--secondary-light);
         border-radius: 4px;
         height: 2.5em;
         padding-left: 0.5em;
@@ -301,11 +333,11 @@ a {
     min-width: 5em;
     font-weight: bold;
     text-transform: uppercase;
-    color: #fefae3;
-    background-image: linear-gradient(to bottom right, #636b3f, #2b361c);
+    color: var(--text-light);
+    background-image: linear-gradient(to bottom right, var(--secondary-light), var(--secondary-dark));
     border: none;
     border-radius: 1rem;
-    box-shadow: 0px 4px 0px #2b361c;
+    box-shadow: 0px 4px 0px var(--secondary-dark);
     transition: all 0.2s ease-in-out;
     font-family: Arial, Helvetica, sans-serif;
     cursor: pointer;
@@ -317,21 +349,21 @@ a {
 
 .buttons:hover {
     transform: translateY(-2px);
-    box-shadow: 0px 6px 0px #2b361c;
+    box-shadow: 0px 6px 0px var(--secondary-dark);
 }
 
 .buttons:active {
     transform: translateY(0px);
     box-shadow: none;
-    background-image: linear-gradient(to bottom right, #2b361c, #636b3f);
+    background-image: linear-gradient(to bottom right, var(--secondary-dark), var(--secondary-light));
 }
 
 /*** disabled style ***/
 .buttons:disabled {
     pointer-events: none;
     opacity: .65;
-    color: #7e7e7e;
-    background: #dcdcdc;
+    color: var(--alt-rows);
+    background: var(--background);
     box-shadow: none;
     text-shadow: none;
 }
@@ -339,7 +371,7 @@ a {
 
 
     .labels {
-        color: var(--deep-green);
+        color: var(--secondary-dark);
         /* text-align: center; */
     }
     input[type="checkbox"] {
@@ -349,9 +381,9 @@ a {
         appearance: none;
         -webkit-appearance: none;
         -moz-appearance: none;
-        background-color: var(--barium-yellow);
-        accent-color: var(--marine-green);
-        border: 2px solid var(--marine-green);
+        background-color: var(--background);
+        accent-color: var(--secondary-light);
+        border: 2px solid var(--secondary-light);
         border-radius: 4px;
         width: 24px;
         height: 24px;
@@ -359,8 +391,8 @@ a {
         position: relative;
     }
     input[type="checkbox"]:checked {
-        background-color: var(--marine-green);
-        border: 2px solid var(--deep-green);
+        background-color: var(--secondary-light);
+        border: 2px solid var(--secondary-dark);
     }
     input[type="checkbox"]:checked::after {
         content: "";
@@ -371,7 +403,7 @@ a {
         height: 12px;
         border-width: 0 3px 3px 0;
         transform: rotate(45deg);
-        border-color: var(--sepia-e37);
+        border-color: var(--accent);
         border-style: solid;
     }
     
@@ -383,14 +415,14 @@ a {
         min-width: 60px;
         width: fit-content;
         height: 30px;
-        background: var(--marine-green);
+        background: var(--secondary-dark);
         clip-path: polygon(0 0, 85% 0, 100% 50%, 85% 100%, 0 100%);
         margin: 0 0.3em;
         /* padding-left: 10px; */
         /* padding: 0 12px 0 6px; */
     }
     .tag-content {
-        color: var(--barium-yellow);
+        color: var(--text-light-light);
         margin: 0 12px 0 6px;
     }
 
@@ -401,13 +433,13 @@ a {
 
     .divider {
         width: 50%;
-        border-bottom: 5px solid var(--leather);
+        border-bottom: 5px solid var(--accent);
         margin: 2em 0 2.5em 0;
     }
 
     .loader {
-        border: 16px solid #f3f3f3; /* Light grey */
-        border-top: 16px solid #004122;
+        border: 16px solid var(--alt-rows); /* Light grey */
+        border-top: 16px solid var(--secondary-light);
         border-radius: 50%;
         width: 120px;
         height: 120px;
@@ -415,8 +447,8 @@ a {
         animation: spin 2s linear infinite;
     }
     .loader-small {
-        border: 16px solid #f3f3f3; /* Light grey */
-        border-top: 16px solid #004122;
+        border: 16px solid var(--alt-rows); /* Light grey */
+        border-top: 16px solid var(--secondary-light);
         border-radius: 50%;
         width: 80px;
         height: 80px;
@@ -456,9 +488,9 @@ a {
         padding: 1em;
         margin-bottom: 2em;
 
-        background: var(--marine-green);
-        background: linear-gradient(90deg,rgba(43, 54, 28, 1) 0%, rgba(99, 107, 63, 1) 50%, rgba(43, 54, 28, 1) 100%);
-        border-bottom: 2px solid var(--deep-green);
+        background: var(--secondary-light);
+        background: linear-gradient(90deg, var(--secondary-dark) 0%, var(--secondary-light) 50%, var(--secondary-dark) 100%);
+        border-bottom: 2px solid var(--secondary-dark);
     }
     .logo {
         width: 3.5em;
@@ -485,16 +517,16 @@ a {
         position: absolute;
         display: none;
         translate: 0 1.7em;
-        color: var(--barium-yellow);
+        color: var(--text-light);
     }
     #update:hover #explain {
         display: block;
     }
     .nav-item:hover, #update:hover {
-        color: var(--leather);
+        color: var(--accent);
     }
     .nav-item:hover {
-        border-bottom: 2px solid var(--leather);
+        border-bottom: 2px solid var(--accent);
     }
 
 
@@ -520,5 +552,5 @@ a {
     display: flex;
 }
 .leather {
-    color: #b17036;
+    color: var(--accent);
 }
