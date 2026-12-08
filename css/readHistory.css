@@ -33,6 +33,9 @@
         padding: 0 0.5em;
         margin-bottom: 1.5em; 
     }
+    .search-title {
+        display: flex;
+    }
     .search-item {
         margin: 0.5em 0;
     }
