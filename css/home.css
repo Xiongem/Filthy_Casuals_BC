@@ -301,6 +301,7 @@
     }
     .bingo-wrapper h2 {
         text-align: center;
+        color: var(--text);
     }
     .button-wrapper {
         height: 2.5em;
