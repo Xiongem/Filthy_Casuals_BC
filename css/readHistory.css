@@ -531,9 +531,9 @@
         padding: 0 0.5em;
         margin-bottom: 1.5em; 
     }
-    /* .search-history-wrapper {
-        flex-direction: row;
-    } */
+    .search-history-wrapper {
+        display: flex;
+    }
     .caret {
         display: none;
     }
