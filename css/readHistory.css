@@ -585,6 +585,9 @@
     .table-item, .table-head {
         min-width: 7em;
     }
+    .date {
+        min-width: 12em;
+    }
     .title, .author {
         min-width: 18em;
     }
