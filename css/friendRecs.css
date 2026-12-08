@@ -1,13 +1,3 @@
-:root,
-    :root.option1 { 
-        --marine-green: #636b3f;
-        --deep-green: #2b361c;
-        --barium-yellow: #fefae3;
-        --sepia-e37: #d4a369;
-        --leather: #b17036;
-        --grey: #e2dfcd;
-    }
-
 @media only screen and (min-width: 200px) {
     .button-wrapper {
         position: relative;
@@ -44,9 +34,9 @@
         align-items: center;
         width: 90%;
 
-        background-color: var(--barium-yellow);
+        background-color: var(--background);
         border-radius: 12px;
-        border: 3px solid var(--marine-green);
+        border: 3px solid var(--secondary-light);
         margin: 1em 0;
     }
     .name {
@@ -61,7 +51,7 @@
         width: 100%;
         min-height: 3em;
         padding: 0.5em 1em;
-        border-top: 1px solid var(--marine-green);
+        border-top: 1px solid var(--secondary-light);
         overflow-wrap: break-word;
     }
     .read-wrapper:hover {
@@ -69,7 +59,7 @@
         cursor: pointer;
     }
     .read-wrapper:nth-child(odd) {
-        background-color: var(--grey);
+        background-color: var(--alt-rows);
     }
     .rank {
         display: flex;
@@ -116,7 +106,7 @@
         width: 100%;
         height: fit-content;
         padding: 0.5em 0;
-        border-top: 1px solid var(--marine-green);
+        border-top: 1px solid var(--secondary-light);
     }
     .rec-item {
         display: flex;
