@@ -507,7 +507,7 @@ $sql = "SELECT * FROM users WHERE user_id = $ID";
                             $.ajax({
                                 url: "php/searchHistory.php",
                                 method: "post",
-                                data: {userID:userID
+                                data: {userID:userID,
                                         area:area,
                                         value:value},
                                 success:function(result) {
