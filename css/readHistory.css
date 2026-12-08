@@ -573,6 +573,9 @@
         width: 100%;
     } */
      
+    .history-wrapper {
+        padding: 0 0.5em;
+    }
     .table-item, .table-head {
         min-width: 7em;
     }
