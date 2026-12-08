@@ -35,6 +35,7 @@
     }
     .search-title {
         display: flex;
+        align-items: center;
     }
     .search-history-wrapper {
         display: none;
