@@ -198,6 +198,7 @@ a {
     }
     #update {
         display: flex;
+        color: var(--text-opposite) !important;
     }
     .icon-wrapper:hover .nav-menu-wrapper {
         display: flex;
