@@ -131,7 +131,7 @@
         width: 12em;
     }
     .date {
-        min-width: 8em;
+        min-width: 10em;
     }
     .mod {
         display: flex;
@@ -584,5 +584,8 @@
     } */
     .title, .author {
         min-width: 18em;
+    }
+    .comment {
+        min-width: 16em;
     }
 }
