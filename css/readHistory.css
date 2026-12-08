@@ -585,7 +585,7 @@
     .row {
         grid-template-columns: 2.5% 4% 16% 15% 6.2% 10% 5% 12% 12% 5% 10%;
     }
-    .table-item, .table-head {
+    /* .table-item, .table-head {
         min-width: 7em;
     }
     .date {
@@ -596,5 +596,5 @@
     }
     .comment {
         min-width: 15.5em;
-    }
+    } */
 }
