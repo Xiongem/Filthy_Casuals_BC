@@ -36,8 +36,8 @@
         display: none;
         width: 13.5em;
         height: fit-content;
-        background-color: var(--barium-yellow);
-        border: 2px solid var(--deep-green);
+        background-color: var(--background);
+        border: 2px solid var(--secondary-dark);
         border-radius: 4px;
         padding: 8px;
     }
@@ -98,7 +98,7 @@
         background-position: center;
         background-repeat: no-repeat;
         background-size: cover;
-        box-shadow: 0 8px 6px -6px var(--deep-green);
+        box-shadow: 0 8px 6px -6px var(--secondary-dark);
     }
     .file-uploader {
         /* make it invisible */
@@ -141,8 +141,8 @@
         width: 80%;
         max-width: 400px;
         padding: 20px;
-        background-color: var(--barium-yellow);
-        border: 2px solid var(--deep-green);
+        background-color: var(--background);
+        border: 2px solid var(--secondary-dark);
         border-radius: 8px;
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     }
