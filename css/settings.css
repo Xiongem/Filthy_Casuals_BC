@@ -10,7 +10,7 @@
     }
     .tab {
         display: flex;
-        border-bottom: 2px solid var(--deep-green);
+        border-bottom: 2px solid var(--secondary-dark);
         padding-left: 0.5em;
     }
     .tab-link {
@@ -21,14 +21,14 @@
         min-width: 5em;
         margin-right: 8px;
 
-        background-color: var(--leather);
-        border: 2px solid var(--deep-green);
+        background-color: var(--accent);
+        border: 2px solid var(--secondary-dark);
         border-bottom: none;
         border-radius: 8px 8px 0 0;
         cursor: pointer;
     }
     .tab-link:hover {
-        background-color: var(--barium-yellow);
+        background-color: var(--secondary-light);
     }
     .input-wrapper {
         display: flex;
@@ -66,7 +66,7 @@
         width: fit-content;
     }
     .upload-label {
-        color: var(--deep-green);
+        color: var(--text);
     }
     .profile-picture {
         height: 150px;
@@ -78,11 +78,11 @@
         /* default image */
         /* background: url('https://qph.cf2.quoracdn.net/main-qimg-f32f85d21d59a5540948c3bfbce52e68'); */
         transition: opacity 0.3s ease;
-        background-color: var(--barium-yellow);
+        background-color: var(--background);
         background-position: center;
         background-repeat: no-repeat;
         background-size: cover;
-        box-shadow: 0 8px 6px -6px var(--deep-green);
+        box-shadow: 0 8px 6px -6px var(--secondary-dark);
     }
     .profile-picture:hover {
         opacity: 0.75;
@@ -329,9 +329,9 @@
     #result {
         padding: 1em 2em 2em 2em;
 
-        background-color: var(--sepia-e37);
+        background-color: var(--background);
         border-radius: 0 0 12px 12px;
-        border: 2px solid var(--deep-green);
+        border: 2px solid var(--secondary-dark);
     }
     .settings-account-content, .settings-danger-content {
         width: 100%;
