@@ -1,5 +1,5 @@
 :root,
-:root.light1 { 
+    :root.light1 { 
         --background: #fefae3;
         --secondary-light: #636b3f;
         --secondary-dark: #2b361c;
@@ -32,6 +32,25 @@
         --alt-rows-text: #261F28;
         --table-header: #261F28;
         --tags: #9CA4A4;
+        --error: #d65656;
+
+        --goro: #b5dca6;
+        --futsuu: #9fc5e8;
+        --hayai: #d9d2e9;
+        --yabai: #f4cccc;
+    }
+    :root.dark2 {
+        --background: #2d283e;
+        --secondary-light: #d1d7e0;
+        --secondary-dark: #4c495d;
+        --text: #d1d7e0;
+        --text-opposite: #2d283e;
+        --links: #d1d7e0;
+        --accent: #802bb1;
+        --alt-rows: #564f6f;
+        --alt-rows-text: #2d283e;
+        --table-header: #2d283e;
+        --tags: #d1d7e0;
         --error: #d65656;
 
         --goro: #b5dca6;
