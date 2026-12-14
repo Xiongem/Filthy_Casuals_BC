@@ -30,7 +30,7 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
         //     $textColor = "var(--text)";
         // }
         $color = "#ac3700";
-        echo $color;
+        // echo $color;
 ?>
 <div class="settings-account-wrapper">
     <div class="settings-account-content">
@@ -68,8 +68,8 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                     <div class="color-wrapper">
                         <label>Text Color:</label>
                         <select class="form-select inputs" name="textColor" id="textColor" onchange="changePreviewText(this.options[this.selectedIndex].value)">
-                            <option <?php if ($textColor=="dark"){?> selected="selected" <?php }?> value="var(--text-dark)">Dark</option>
-                            <option <?php if ($textColor=="light"){?> selected="selected" <?php }?> value="var(--text-light)">Light</option>
+                            <option <?php if ($textColor=="dark"){?> selected="selected" <?php }?> value="1">Dark</option>
+                            <option <?php if ($textColor=="light"){?> selected="selected" <?php }?> value="2">Light</option>
                         </select>
                     </div>
                     <div class="preview-wrapper">
@@ -97,7 +97,11 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                         }
 
                         function changePreviewText(color) {
-                            $("#preview").css("color", color);
+                            if (color == 1) {
+                                $("#preview").css("color", "var(--text-dark)");
+                            } else {
+                                $("#preview").css("color", "var(--text-light)");
+                            }
                         }
                     </script>
                 </div>
