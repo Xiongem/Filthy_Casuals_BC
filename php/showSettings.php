@@ -78,9 +78,9 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                         </div>
                     </div>
                     <script>
-                        $(document).ready(function() {
+                        
                             setColors();
-                        })
+                        
                         function setColors() {
                             $("#color").css("background-color", <?=$color?>);
                             $("#textColor").css("color", <?=$textColor?>);
