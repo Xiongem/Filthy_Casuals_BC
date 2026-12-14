@@ -376,10 +376,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             }
                         </script>
                     </div>
-                    <div class="color-wrapper">
-                        <label class="labels">Pick a color for your name:</label>
-                        <input class="inputs" type="color" name="color" id="color" value="">
-                    </div>
                 </div>
 
                 <?php if ($_SESSION["createAccount"] === false): ?>
