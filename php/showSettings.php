@@ -22,7 +22,8 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
         if (isset($user["color"])) {
             $color = $user["color"];
         } else {
-            $color = "var(--background)";
+            // $color = "var(--background)";
+            $color = "#ac3700";
         }
         if (isset($user["text_color"])) {
             $textColor = $user["text_color"];
