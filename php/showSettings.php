@@ -22,7 +22,12 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
         if (isset($user["color"])) {
             $color = $user["color"];
         } else {
-            $color = "#2b361c";
+            $color = "var(--background)";
+        }
+        if (isset($user["text_color"])) {
+            $textColor = $user["text_color"];
+        } else {
+            $textColor = "var(--text)";
         }
 ?>
 <div class="settings-account-wrapper">
@@ -53,9 +58,33 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                         </div>
                     </div> 
                 </div>
-                <div class="color-wrapper">
-                    <label class="labels">Profile Color:</label>
-                    <input class="inputs" type="color" name="color" id="color" value="<?=$color?>">
+                <div class="profile-color-wrapper">
+                    <div class="color-wrapper">
+                        <label class="labels">Profile Color:</label>
+                        <input class="inputs" type="color" name="color" id="color" value="<?=$color?>" onchange="changePreviewColor(this.options[this.selectedIndex].value)">
+                    </div>
+                    <div class="color-wrapper">
+                        <label>Text Color:</label>
+                        <select class="form-select inputs" name="textColor" id="textColor" onchange="changePreviewText(this.options[this.selectedIndex].value)">
+                            <option <?php if ($textColor=="dark"){?> selected="selected" <?php }?> value="var(--text-dark)">Dark</option>
+                            <option <?php if ($textColor=="light"){?> selected="selected" <?php }?> value="var(--text-light)">Light</option>
+                        </select>
+                    </div>
+                    <div class="preview-wrapper">
+                        <h2>Preview:</h2>
+                        <div class="preview" id="preview" style="background-color:<?=$color?>;color:<?=$textColor?>">
+                            <?=$username?>
+                        </div>
+                    </div>
+                    <script>
+                        function changePreviewColor(color) {
+                            $("#color").css("background-color", color);
+                        }
+
+                        function changePreviewText(color) {
+                            $("#textColor").css("color", color);
+                        }
+                    </script>
                 </div>
             </div>
 
