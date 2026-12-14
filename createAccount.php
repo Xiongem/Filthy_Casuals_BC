@@ -354,7 +354,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         </div>
                         <div class="preview-wrapper">
                             <h2>Preview:</h2>
-                            <div class="preview" id="preview" style="background-color: var(--accent); color: var(--text)">
+                            <div class="preview" id="preview" style="background-color: #b17036; color: var(--text-dark)">
                                 
                             </div>
                         </div>
