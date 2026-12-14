@@ -62,7 +62,7 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                 <div class="profile-color-wrapper">
                     <div class="color-wrapper">
                         <label class="labels">Profile Color:</label>
-                        <input class="inputs" type="color" name="color" id="color" value="<?=$color?>" onchange="changePreviewColor(this.options[this.selectedIndex].value)">
+                        <input class="inputs" type="color" name="color" id="color" value="<?=$color?>" onchange="changePreviewColor(this.value)">
                     </div>
                     <div class="color-wrapper">
                         <label>Text Color:</label>
