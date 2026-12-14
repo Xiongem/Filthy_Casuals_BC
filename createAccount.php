@@ -286,7 +286,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         autocomplete="off"
                         maxlength="20"
                         required
-                        onkeydown="setUsername(this.value)">
+                        onkeyup="setUsername(this.value)">
 
                     <span class="check" id="user-availability-status"></span>
                 </div>
