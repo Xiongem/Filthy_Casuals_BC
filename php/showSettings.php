@@ -30,6 +30,7 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
         } else {
             $textColor = "var(--text)";
         }
+        echo $color;
 ?>
 <div class="settings-account-wrapper">
     <div class="settings-account-content">
