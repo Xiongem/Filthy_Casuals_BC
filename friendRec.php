@@ -95,11 +95,23 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                     $rec5Author = $row["rec5_author"];
 
                     $sql = $_SESSION["conn"]->query("SELECT * FROM users WHERE user_id = $user_ID");
-                    $color = $sql->fetch_assoc()["color"];
+                        $result = $_SESSION["conn"]->query($sql);
+                            $profileColor = $result->fetch_assoc();
+                            if (isset($profileColor["color"]) && $profileColor["color"] !== "" && $profileColor["color"] !== NULL) {
+                                $color = $profileColor["color"];
+                            }
+                            if (isset($profileColor["text_color"]) && $profileColor["text_color"] !== "" && $profileColor["text_color"] !== NULL) {
+                                $textColor = $profileColor["text_color"];
+                                    if ($textColor == 1) {
+                                        $textColor = "var(--text-dark)";
+                                    } else {
+                                        $textColor = "var(--text-light)";
+                                    }
+                            }
         ?>
         <div class="rec-wrapper">
             <div class="name" id="<?=$username?>">
-                <h2 style="color: <?=$color?>"><?=$username?></h2>
+                <h2 style="background-color: <?=$color?>;color: <?=$textColor?>"><?=$username?></h2>
             </div> 
             <div class="read-wrapper" onclick="showPoints('<?=$username?>', '<?=$rec1Title?>')">
                 <div class="rank">1.</div>
