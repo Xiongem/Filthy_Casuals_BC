@@ -118,7 +118,7 @@ a {
         align-items: center;
         width: fit-content;
         
-        color: var(--grey);
+        color: var(--text);
     }
     /* .span-wrapper:hover .copy-wrapper {
         display: flex;
