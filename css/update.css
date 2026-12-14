@@ -159,7 +159,7 @@
 
         background-color: var(--background);
         accent-color: var(--accent);
-        border: 2px solid var(--secondary-dark);
+        border: 2px solid var(--secondary-light);
         border-radius: 4px;
         
         padding-left: 0.5em;
@@ -268,7 +268,7 @@
         height: 1em;
         /* padding-right: 2em; */
 
-        color: red;
+        color: var(--error);
     }
     #fanficMathResult {
         position: absolute;
