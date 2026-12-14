@@ -26,6 +26,12 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
         }
         if (isset($user["text_color"]) && $user["text_color"] !== "" && $user["text_color"] !== NULL) {
             $textColor = $user["text_color"];
+
+            if ($textColor == 1) {
+                $textColor = "var(--text-dark)";
+            } else {
+                $textColor = "var(--text-light)";
+            }
         } else {
             $textColor = "var(--text)";
         }
