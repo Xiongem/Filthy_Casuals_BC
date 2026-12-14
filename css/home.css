@@ -237,7 +237,7 @@
         color: var(--alt-rows-text);
     }
     .table-rows:last-child {
-        border-radius: 0 0 8px 8px;
+        border-radius: 0 0 10px 10px;
     }
     .thead, .tr {
         display: flex;
