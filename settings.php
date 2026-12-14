@@ -73,6 +73,10 @@ $userID = $_SESSION["user_id"];
             </div>
             
             <script type="text/javascript">
+                window.onload = function getTheme() {
+                    const theme = localStorage.getItem('theme');
+                    theme && setTheme(theme);
+                }
                 //setup before functions
                 var typingTimer;                //timer identifier
                 var doneTypingInterval = 1000;  //time in ms, 5 seconds for example
