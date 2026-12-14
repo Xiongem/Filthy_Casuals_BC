@@ -71,118 +71,121 @@ $userID = $_SESSION["user_id"];
             <div id="result">
                 <div class="loader" id="loader"></div>
             </div>
-            
-            <script type="text/javascript">
-                window.onload = function getTheme() {
-                    const theme = localStorage.getItem('theme');
-                    theme && setTheme(theme);
-                }
-                //setup before functions
-                var typingTimer;                //timer identifier
-                var doneTypingInterval = 1000;  //time in ms, 5 seconds for example
-                var $name = $('#username');
-                var $email = $('#email');
-
-                //on keyup, start the countdown
-                $name.on('keyup', function () {
-                    clearTimeout(typingTimer);
-                    typingTimer = setTimeout(doneNameTyping, doneTypingInterval);
-                });
-                //on keydown, clear the countdown 
-                $name.on('keydown', function () {
-                    clearTimeout(typingTimer);
-                });
-                //user is "finished typing," do something
-                function doneNameTyping () {
-                    checkName()
-                }
-
-                //on keyup, start the countdown
-                $email.on('keyup', function () {
-                    clearTimeout(typingTimer);
-                    typingTimer = setTimeout(doneEmailTyping, doneTypingInterval);
-                });
-                //on keydown, clear the countdown 
-                $email.on('keydown', function () {
-                    clearTimeout(typingTimer);
-                });
-                //user is "finished typing," do something
-                function doneEmailTyping () {
-                    checkEmail();
-                }
-
-                function checkName(){
-                    var username = $("#username").val();
-                    
-                    if(username){
-                        $.ajax({
-                            type: 'post',
-                            url: 'php/checkData.php',
-                            data: {username: username},
-                            success: function (data) {
-                                $('#user-availability-status').html(data);
-                            }
-                        });
-                    } else {
-                        $('#user-availability-status').html("");
-                        console.log("Something went wrong")
-                        return false;
-                    }
-                }
-                function checkEmail(){
-                    var email = $("#email").val();            
-                    
-                    if(email){
-                        $.ajax({
-                            type: 'post',
-                            url: 'php/checkData.php',
-                            data: {email: email},
-                            success: function (data) {
-                                $('#email-availability-status').html(data);
-                            }
-                        });
-                    } else {
-                        $('#email-availability-status').html("");
-                        console.log("Something went wrong")
-                        return false;
-                    }
-                }
-
-                window.onload = function () {
-                    $("loader").hide();
-                    showSettings();
-                };
-                // $(document).ready(function() {
-                //     showSettings();
-                // });
-
-                function showSettings() {
-                    var user_ID = <?= $userID ?>;
-                    $.ajax({
-                        url: 'php/showSettings.php',
-                        method: 'post',
-                        data: {user_id:user_ID},
-                        success: function(result) {
-                            $("#result").html(result);
-                        }
-                    });
-                }
-
-                function selectSettings(tab) {
-                    var user_ID = <?= $userID ?>;
-                    $.ajax({
-                        url: 'php/selectSettings.php',
-                        method: 'post',
-                        data: {tab_name:tab,
-                                user_id:user_ID},
-                        success: function(result) {
-                            $("#result").html(result);
-                        }
-                    });
-                }
-            </script>
         </div>
     </div>
+    <script type="text/javascript">
+        window.onload = function () {
+            getTheme();
+            $("loader").hide();
+            showSettings();
+        }
+        function setTheme(theme) {
+            document.documentElement.className = theme;
+            localStorage.setItem('theme', theme);
+        }
+        function getTheme() {
+            const theme = localStorage.getItem('theme');
+            theme && setTheme(theme);
+        }
+        //setup before functions
+        var typingTimer;                //timer identifier
+        var doneTypingInterval = 1000;  //time in ms, 5 seconds for example
+        var $name = $('#username');
+        var $email = $('#email');
+
+        //on keyup, start the countdown
+        $name.on('keyup', function () {
+            clearTimeout(typingTimer);
+            typingTimer = setTimeout(doneNameTyping, doneTypingInterval);
+        });
+        //on keydown, clear the countdown 
+        $name.on('keydown', function () {
+            clearTimeout(typingTimer);
+        });
+        //user is "finished typing," do something
+        function doneNameTyping () {
+            checkName()
+        }
+
+        //on keyup, start the countdown
+        $email.on('keyup', function () {
+            clearTimeout(typingTimer);
+            typingTimer = setTimeout(doneEmailTyping, doneTypingInterval);
+        });
+        //on keydown, clear the countdown 
+        $email.on('keydown', function () {
+            clearTimeout(typingTimer);
+        });
+        //user is "finished typing," do something
+        function doneEmailTyping () {
+            checkEmail();
+        }
+
+        function checkName(){
+            var username = $("#username").val();
+            
+            if(username){
+                $.ajax({
+                    type: 'post',
+                    url: 'php/checkData.php',
+                    data: {username: username},
+                    success: function (data) {
+                        $('#user-availability-status').html(data);
+                    }
+                });
+            } else {
+                $('#user-availability-status').html("");
+                console.log("Something went wrong")
+                return false;
+            }
+        }
+        function checkEmail(){
+            var email = $("#email").val();            
+            
+            if(email){
+                $.ajax({
+                    type: 'post',
+                    url: 'php/checkData.php',
+                    data: {email: email},
+                    success: function (data) {
+                        $('#email-availability-status').html(data);
+                    }
+                });
+            } else {
+                $('#email-availability-status').html("");
+                console.log("Something went wrong")
+                return false;
+            }
+        }
+        // $(document).ready(function() {
+        //     showSettings();
+        // });
+
+        function showSettings() {
+            var user_ID = <?= $userID ?>;
+            $.ajax({
+                url: 'php/showSettings.php',
+                method: 'post',
+                data: {user_id:user_ID},
+                success: function(result) {
+                    $("#result").html(result);
+                }
+            });
+        }
+
+        function selectSettings(tab) {
+            var user_ID = <?= $userID ?>;
+            $.ajax({
+                url: 'php/selectSettings.php',
+                method: 'post',
+                data: {tab_name:tab,
+                        user_id:user_ID},
+                success: function(result) {
+                    $("#result").html(result);
+                }
+            });
+        }
+    </script>
 <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
 <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
 </body>
