@@ -89,6 +89,7 @@ if ($tabName === 'account') { ?>
                                 <a>Set Theme</a>
                                 <div class="theme-change-dropdown" id="theme-change-dropdown">
                                     <p class="setTheme" onclick="setTheme('dark1')">Dark 1</p>
+                                    <p class="setTheme" onclick="setTheme('dark2')">Dark Purple</p>
                                     <p class="setTheme" onclick="setTheme('light1')">Light 1</p>
                                 </div>
                             </div>
