@@ -72,11 +72,19 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                     </div>
                     <div class="preview-wrapper">
                         <h2>Preview:</h2>
-                        <div class="preview" id="preview" style="background-color: var(--background);color:<?=$textColor?>">
+                        <div class="preview" id="preview">
                             <?=$username?>
                         </div>
                     </div>
                     <script>
+                        $(document).ready(function() {
+                            setColors();
+                        })
+                        function setColors() {
+                            $("#color").css("background-color", <?=$color?>);
+                            $("#textColor").css("color", <?=$textColor?>);
+                        }
+
                         function changePreviewColor(color) {
                             $("#color").css("background-color", color);
                         }
