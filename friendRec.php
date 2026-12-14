@@ -110,8 +110,8 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                             }
         ?>
         <div class="rec-wrapper">
-            <div class="name" id="<?=$username?>">
-                <h2 style="background-color: <?=$color?>;color: <?=$textColor?>"><?=$username?></h2>
+            <div class="name" id="<?=$username?>" style="background-color: <?=$color?>;color: <?=$textColor?>">
+                <h2><?=$username?></h2>
             </div> 
             <div class="read-wrapper" onclick="showPoints('<?=$username?>', '<?=$rec1Title?>')">
                 <div class="rank">1.</div>
