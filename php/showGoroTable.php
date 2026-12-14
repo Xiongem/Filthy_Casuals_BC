@@ -34,6 +34,12 @@ if($rowGoro > 0) {
         }
         if (isset($rowGoro['text_color']) && $rowGoro['text_color'] !== "" && $rowGoro['text_color'] !== NULL) {
             $textColor = $rowGoro['text_color'];
+
+            if ($textColor == 1) {
+                $textColor = "var(--text-dark)";
+            } else {
+                $textColor = "var(--text-light)";
+            }
         } else {
             $textColor = "var(--text)";
         }

@@ -34,6 +34,12 @@ if($rowHayai > 0) {
         }
         if (isset($rowHayai['text_color']) && $rowHayai['text_color'] !== "" && $rowHayai['text_color'] !== NULL) {
             $textColor = $rowHayai['text_color'];
+
+            if ($textColor == 1) {
+                $textColor = "var(--text-dark)";
+            } else {
+                $textColor = "var(--text-light)";
+            }
         } else {
             $textColor = "var(--text)";
         }

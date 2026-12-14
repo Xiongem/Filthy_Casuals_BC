@@ -37,6 +37,12 @@ $league = $_POST["league"];
         }
         if (isset($rowLeague['text_color']) && $rowLeague['text_color'] !== "" && $rowLeague['text_color'] !== NULL) {
             $textColor = $rowLeague['text_color'];
+
+            if ($textColor == 1) {
+                $textColor = "var(--text-dark)";
+            } else {
+                $textColor = "var(--text-light)";
+            }
         } else {
             $textColor = "var(--text)";
         }

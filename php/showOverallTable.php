@@ -34,6 +34,12 @@ dbConnect();
         }
         if (isset($rowOverall['text_color']) && $rowOverall['text_color'] !== "" && $rowOverall['text_color'] !== NULL) {
             $textColor = $rowOverall['text_color'];
+            
+            if ($textColor == 1) {
+                $textColor = "var(--text-dark)";
+            } else {
+                $textColor = "var(--text-light)";
+            }
         } else {
             $textColor = "var(--text)";
         }

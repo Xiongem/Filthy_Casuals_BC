@@ -34,6 +34,12 @@ if($rowFutsuu > 0) {
         }
         if (isset($rowFutsuu['text_color']) && $rowFutsuu['text_color'] !== "" && $rowFutsuu['text_color'] !== NULL) {
             $textColor = $rowFutsuu['text_color'];
+
+            if ($textColor == 1) {
+                $textColor = "var(--text-dark)";
+            } else {
+                $textColor = "var(--text-light)";
+            }
         } else {
             $textColor = "var(--text)";
         }

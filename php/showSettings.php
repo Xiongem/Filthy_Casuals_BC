@@ -66,8 +66,8 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                     <div class="color-wrapper">
                         <label>Text Color:</label>
                         <select class="form-select inputs" name="textColor" id="textColor" onchange="changePreviewText(this.options[this.selectedIndex].value)">
-                            <option <?php if ($textColor=="dark"){?> selected="selected" <?php }?> value="1">Dark</option>
-                            <option <?php if ($textColor=="light"){?> selected="selected" <?php }?> value="2">Light</option>
+                            <option <?php if ($textColor=="1"){?> selected="selected" <?php }?> value="1">Dark</option>
+                            <option <?php if ($textColor=="2"){?> selected="selected" <?php }?> value="2">Light</option>
                         </select>
                     </div>
                     <div class="preview-wrapper">
