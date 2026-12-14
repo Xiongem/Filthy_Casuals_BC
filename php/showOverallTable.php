@@ -27,10 +27,15 @@ dbConnect();
         // $imageName = htmlspecialchars($rowOverall['pfpName']);
         // $imageType = $rowOverall['pfpType'];
         // $imageData = base64_encode($rowOverall['pfpData']);
-        if (isset($rowOverall['color'])) {
+        if (isset($rowOverall['color']) && $rowOverall['color'] !== "" && $rowOverall['color'] !== NULL) {
             $color = $rowOverall['color'];
         } else {
-            $color = "#2b361c";
+            $color = "var(--background)";
+        }
+        if (isset($rowOverall['text_color']) && $rowOverall['text_color'] !== "" && $rowOverall['text_color'] !== NULL) {
+            $textColor = $rowOverall['text_color'];
+        } else {
+            $textColor = "var(--text)";
         }
             $rankOverall++; 
 
@@ -47,7 +52,7 @@ dbConnect();
 
     <div class="table-rows">
         <div class="tr"><?=$rankOverall?></div>
-        <div class="tr userLink" onclick="goUser('<?=$idOverall?>')" style="color: <?=$color?>">
+        <div class="tr userLink" onclick="goUser('<?=$idOverall?>')" style="background-color: <?=$color?>;color: <?=$textColor?>">
             <?php if ($rankOverall === 1) { ?>
                 <?php if ($idOverall == 5) { ?>
                     <img class="dragon" src="/images/Book_Hoarding_Panda.gif" alt="red panda sitting on a pile of gold">

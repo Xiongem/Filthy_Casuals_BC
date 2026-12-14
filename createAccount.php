@@ -100,8 +100,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 
     if ($_POST["username"] && $_POST["email"] && $_POST["password"] && $image) {
-        $stmt = $_SESSION["conn"] -> prepare("INSERT INTO users (user_id, username, email, password_hash, pfpName, pfpType, pfpData, `color`, timezone) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
-        $stmt->bind_param("issssssss",
+        $stmt = $_SESSION["conn"] -> prepare("INSERT INTO users (user_id, 
+                                                                    username, 
+                                                                    email, 
+                                                                    password_hash, 
+                                                                    pfpName, 
+                                                                    pfpType, 
+                                                                    pfpData, 
+                                                                    `color`, 
+                                                                    `text_color`, 
+                                                                    timezone) 
+                                                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+        $stmt->bind_param("isssssssss",
                             $user_id,
                             $_POST["username"],
                             $_POST["email"],
@@ -110,6 +120,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             $mimeType,
                             $imageData,
                             $_POST["color"],
+                            $_POST["textColor"],
                             $_POST["timezone"]);
 
 
@@ -274,7 +285,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         class="inputs"
                         autocomplete="off"
                         maxlength="20"
-                        required>
+                        required
+                        onkeydown="setUsername(this.value)">
 
                     <span class="check" id="user-availability-status"></span>
                 </div>
@@ -328,9 +340,45 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                                 value="">
                         </div>
                     </div>
+                    <div class="profile-color-wrapper">
+                        <div class="color-wrapper">
+                            <label class="labels">Pick a color for your name:</label>
+                            <input class="inputs" type="color" name="color" id="color" value="#b17036" onchange="changePreviewColor(this.value)">
+                        </div>
+                        <div class="color-wrapper">
+                            <label>Text Color:</label>
+                            <select class="form-select inputs" name="textColor" id="textColor" onchange="changePreviewText(this.options[this.selectedIndex].value)">
+                                <option value="1">Dark</option>
+                                <option value="2">Light</option>
+                            </select>
+                        </div>
+                        <div class="preview-wrapper">
+                            <h2>Preview:</h2>
+                            <div class="preview" id="preview" style="background-color: var(--accent); color: var(--text)">
+                                
+                            </div>
+                        </div>
+                        <script>
+                            function setUsername(username) {
+                                $("#preview").text(username);
+                            }
+
+                            function changePreviewColor(color) {
+                                $("#preview").css("background-color", color);
+                            }
+
+                            function changePreviewText(color) {
+                                if (color == 1) {
+                                    $("#preview").css("color", "var(--text-dark)");
+                                } else {
+                                    $("#preview").css("color", "var(--text-light)");
+                                }
+                            }
+                        </script>
+                    </div>
                     <div class="color-wrapper">
                         <label class="labels">Pick a color for your name:</label>
-                        <input class="inputs" type="color" name="color" id="color" value="#2b361c">
+                        <input class="inputs" type="color" name="color" id="color" value="">
                     </div>
                 </div>
 

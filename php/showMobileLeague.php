@@ -30,16 +30,21 @@ $league = $_POST["league"];
         // $imageName = htmlspecialchars($rowLeague["pfpName"]);
         // $imageType = $rowLeague["pfpType"];
         // $imageData = base64_encode($rowLeague["pfpData"]);
-        if (isset($rowLeague['color'])) {
+        if (isset($rowLeague['color']) && $rowLeague['color'] !== "" && $rowLeague['color'] !== NULL) {
             $color = $rowLeague['color'];
         } else {
-            $color = "#2b361c";
+            $color = "var(--background)";
+        }
+        if (isset($rowLeague['text_color']) && $rowLeague['text_color'] !== "" && $rowLeague['text_color'] !== NULL) {
+            $textColor = $rowLeague['text_color'];
+        } else {
+            $textColor = "var(--text)";
         }
             $rankLeague++;
 ?>
     <div class="table-rows">
         <div class="tr"><?=$rankLeague?></div>
-        <div class="tr userLink" onclick="goUser('<?=$idLeague?>')" style="color: <?=$color?>">
+        <div class="tr userLink" onclick="goUser('<?=$idLeague?>')" style="background-color: <?=$color?>;color: <?=$textColor?>">
             <?php if ($rankLeague === 1) { ?>
                 <?php if ($idLeague == 5) { ?>
                     <img class="dragon" src="/images/Book_Hoarding_Panda.gif" alt="red panda sitting on a pile of gold">

@@ -27,16 +27,21 @@ if($rowHayai > 0) {
         // $imageName = htmlspecialchars($rowHayai["pfpName"]);
         // $imageType = $rowHayai["pfpType"];
         // $imageData = base64_encode($rowHayai["pfpData"]);
-        if (isset($rowHayai['color'])) {
+        if (isset($rowHayai['color']) && $rowHayai['color'] !== "" && $rowHayai['color'] !== NULL) {
             $color = $rowHayai['color'];
         } else {
-            $color = "#2b361c";
+            $color = "var(--background)";
+        }
+        if (isset($rowHayai['text_color']) && $rowHayai['text_color'] !== "" && $rowHayai['text_color'] !== NULL) {
+            $textColor = $rowHayai['text_color'];
+        } else {
+            $textColor = "var(--text)";
         }
             $rankHayai++;
 ?>
     <div class="table-rows">
         <div class="tr"><?=$rankHayai?></div>
-        <div class="tr userLink" onclick="goUser('<?=$idHayai?>')" style="color: <?=$color?>">
+        <div class="tr userLink" onclick="goUser('<?=$idHayai?>')" style="background-color: <?=$color?>;color: <?=$textColor?>">
             <?php if ($rankHayai === 1) { ?>
                 <?php if ($idHayai == 5) { ?>
                     <img class="dragon" src="/images/Book_Hoarding_Panda.gif" alt="red panda sitting on a pile of gold">

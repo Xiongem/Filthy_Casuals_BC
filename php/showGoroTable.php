@@ -27,16 +27,21 @@ if($rowGoro > 0) {
         // $imageName = htmlspecialchars($rowGoro["pfpName"]);
         // $imageType = $rowGoro["pfpType"];
         // $imageData = base64_encode($rowGoro["pfpData"]);
-        if (isset($rowGoro['color'])) {
+        if (isset($rowGoro['color']) && $rowGoro['color'] !== "" && $rowGoro['color'] !== NULL) {
             $color = $rowGoro['color'];
         } else {
-            $color = "#2b361c";
+            $color = "var(--background)";
+        }
+        if (isset($rowGoro['text_color']) && $rowGoro['text_color'] !== "" && $rowGoro['text_color'] !== NULL) {
+            $textColor = $rowGoro['text_color'];
+        } else {
+            $textColor = "var(--text)";
         }
             $rankGoro++;
 ?>
     <div class="table-rows">
         <div class="tr"><?=$rankGoro?></div>
-        <div class="tr userLink" onclick="goUser('<?=$idGoro?>')" style="color: <?=$color?>">
+        <div class="tr userLink" onclick="goUser('<?=$idGoro?>')" style="background-color: <?=$color?>;color: <?=$textColor?>">
             <?php if ($rankGoro === 1) { ?>
                 <?php if ($idGoro == 5) { ?>
                     <img class="dragon" src="/images/Book_Hoarding_Panda.gif" alt="red panda sitting on a pile of gold">
