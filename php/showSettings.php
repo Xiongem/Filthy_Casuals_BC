@@ -82,8 +82,11 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                             setColors();
                         
                         function setColors() {
-                            $("#preview").css("background-color", <?=$color?>);
-                            $("#preview").css("color", <?=$textColor?>);
+                            var color = <?=$color?>;
+                            var textColor = <?=$textColor?>;
+
+                            $("#preview").css("background-color", color);
+                            $("#preview").css("color", textColor);
                         }
 
                         function changePreviewColor(color) {
