@@ -158,9 +158,12 @@
         display: flex;
         flex-direction: column;
         justify-content: center;
-        padding: 0.5em;
         width: 10em;
         height: 3em;
+    }
+    .preview {
+        padding: 0.5em;
+        margin: 0.5em 0;
     }
     .color-wrapper {
         display: flex;
