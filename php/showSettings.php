@@ -82,16 +82,16 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                             setColors();
                         
                         function setColors() {
-                            $("#color").css("background-color", <?=$color?>);
-                            $("#textColor").css("color", <?=$textColor?>);
+                            $("#preview").css("background-color", <?=$color?>);
+                            $("#preview").css("color", <?=$textColor?>);
                         }
 
                         function changePreviewColor(color) {
-                            $("#color").css("background-color", color);
+                            $("#preview").css("background-color", color);
                         }
 
                         function changePreviewText(color) {
-                            $("#textColor").css("color", color);
+                            $("#preview").css("color", color);
                         }
                     </script>
                 </div>
