@@ -126,7 +126,7 @@
         height: fit-content;
         padding: 0.5em;
 
-        background-color: var(--alt-rows);
+        background-color: var(--background);
         border: 2px solid var(--accent);
         border-radius: 8px;
     }
