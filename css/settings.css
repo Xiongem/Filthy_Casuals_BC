@@ -28,7 +28,8 @@
         cursor: pointer;
     }
     .tab-link:hover {
-        background-color: var(--secondary-light);
+        /* background-color: var(--secondary-light); */
+        color: var(--secondary-dark);
     }
     .input-wrapper {
         display: flex;
