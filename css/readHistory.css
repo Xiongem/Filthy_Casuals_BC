@@ -142,9 +142,10 @@
     }
     .comment {
         min-width: 14em;
-        overflow-wrap: break-word;
+        /* overflow-wrap: break-word;
         word-break: break-all;
-        hyphens: manual;
+        hyphens: manual; */
+        overflow-wrap: normal;
     }
     .head-edit {
         background-color: var(--secondary-dark);
