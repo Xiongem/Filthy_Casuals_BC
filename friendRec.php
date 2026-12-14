@@ -94,7 +94,7 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                     $rec5Title = $row["rec5_title"];
                     $rec5Author = $row["rec5_author"];
 
-                    $sql = $_SESSION["conn"]->query("SELECT * FROM users WHERE user_id = $user_ID");
+                    $sql = "SELECT * FROM users WHERE user_id = $user_ID";
                         $result = $_SESSION["conn"]->query($sql);
                             $profileColor = $result->fetch_assoc();
                             if (isset($profileColor["color"]) && $profileColor["color"] !== "" && $profileColor["color"] !== NULL) {
