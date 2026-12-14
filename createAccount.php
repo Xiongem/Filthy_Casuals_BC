@@ -57,7 +57,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         echo "Please choose an image file.2";
     }
 
-    if (($image['size'] ?? 0) > 2097152) {
+    if (($image['size'] ?? 0) > 5097152) {
         // return ['error', 'Image size must be 5 MB or less.', null];
         echo "Image size must be 5 MB or less.";
     }
