@@ -24,11 +24,11 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
         // } else {
         //     $color = "var(--background)";
         // }
-        // if (isset($user["text_color"])) {
-        //     $textColor = $user["text_color"];
-        // } else {
-        //     $textColor = "var(--text)";
-        // }
+        if (isset($user["text_color"])) {
+            $textColor = $user["text_color"];
+        } else {
+            $textColor = "var(--text)";
+        }
         $color = "#ac3700";
         // echo $color;
 ?>
