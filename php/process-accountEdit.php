@@ -94,18 +94,20 @@ if (($image['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
                                                             `pfpName` = ?, 
                                                             `pfpType` = ?, 
                                                             `pfpData` = ?, 
-                                                            `color` = ?, 
+                                                            `color` = ?,
+                                                            `text_color` = ?, 
                                                             `timezone` = ?
                                                         WHERE `user_id` = ?");
 
 
-    $stmt->bind_param("sssssssi",
+    $stmt->bind_param("ssssssssi",
                             $_POST["username"],
                             $_POST["email"],
                             $imageName,
                             $mimeType,
                             $imageData,
                             $_POST["color"],
+                            $_POST["textColor"],
                             $_POST["timezone"],
                             $userID);
 
@@ -113,14 +115,16 @@ if (($image['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
     $stmt = $_SESSION["conn"]->prepare("UPDATE `users` SET `username` = ?, 
                                                             `email` = ?, 
                                                             `color` = ?, 
+                                                            `text_color` = ?, 
                                                             `timezone` = ?
                                                         WHERE `user_id` = ?");
 
 
-    $stmt->bind_param("ssssi",
+    $stmt->bind_param("sssssi",
                             $_POST["username"],
                             $_POST["email"],
                             $_POST["color"],
+                            $_POST["textColor"],
                             $_POST["timezone"],
                             $userID);
 }
