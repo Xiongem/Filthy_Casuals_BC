@@ -72,7 +72,7 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                     </div>
                     <div class="preview-wrapper">
                         <h2>Preview:</h2>
-                        <div class="preview" id="preview" style="background-color:<?=$color?>;color:<?=$textColor?>">
+                        <div class="preview" id="preview" style="background-color: var(--background);color:<?=$textColor?>">
                             <?=$username?>
                         </div>
                     </div>
