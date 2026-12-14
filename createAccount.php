@@ -140,7 +140,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 header("Location: /mailVerification.php?user_id=$userID");
                 exit;
             } else {
-                die("failed to create account");
+                die("failed to create account" . $stmt -> error);
         }
     }
 }
