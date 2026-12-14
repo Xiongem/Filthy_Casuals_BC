@@ -322,6 +322,9 @@
         background-color: var(--secondary-light);
         border-radius: 0 0 4px 4px;
     }
+    .form-control {
+        color: var(--text);
+    }
     .searchResult {
         color: var(--text);
         text-decoration: underline;
