@@ -61,6 +61,7 @@
     }
     .read-wrapper:nth-child(odd) {
         background-color: var(--alt-rows);
+        color: var(--alt-rows-text);
     }
     .rank {
         display: flex;
