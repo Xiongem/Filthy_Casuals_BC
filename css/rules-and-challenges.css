@@ -216,6 +216,9 @@ a {
         color: var(--secondary-light);
         align-items: center;
     }
+    .name:nth-child(odd) {
+        color: var(--secondary-dark);
+    }
 
     .activity {
         display: grid;
