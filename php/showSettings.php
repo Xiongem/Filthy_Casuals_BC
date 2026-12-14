@@ -19,17 +19,17 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
         $imageName = htmlspecialchars($user['pfpName']);
         $imageType = $user['pfpType'];
         $imageData = base64_encode($user['pfpData']); 
-        if (isset($user["color"])) {
-            $color = $user["color"];
-        } else {
-            // $color = "var(--background)";
-            $color = "#ac3700";
-        }
-        if (isset($user["text_color"])) {
-            $textColor = $user["text_color"];
-        } else {
-            $textColor = "var(--text)";
-        }
+        // if (isset($user["color"])) {
+        //     $color = $user["color"];
+        // } else {
+        //     $color = "var(--background)";
+        // }
+        // if (isset($user["text_color"])) {
+        //     $textColor = $user["text_color"];
+        // } else {
+        //     $textColor = "var(--text)";
+        // }
+        $color = "#ac3700";
         echo $color;
 ?>
 <div class="settings-account-wrapper">
