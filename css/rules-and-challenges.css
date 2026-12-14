@@ -176,6 +176,9 @@ a {
         background-color: var(--alt-rows);
         color: var(--alt-rows-text);
     }
+    .challenges:nth-child(odd) .name {
+        color: var(--secondary-dark);
+    }
     .month, .info, .name {
         /* min-height: fit-content; */
         height: 100%;
@@ -215,9 +218,6 @@ a {
         display: flex;
         color: var(--secondary-light);
         align-items: center;
-    }
-    .name:nth-child(odd) {
-        color: var(--secondary-dark);
     }
 
     .activity {
