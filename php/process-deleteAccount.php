@@ -10,30 +10,41 @@ dbConnect();
 
 $userID = $_SESSION["user_id"];
 
-$stmt1 = $_SESSION["conn"]->prepare("DELETE FROM `bingo` WHERE `user_id` = ?");
+    $sql = sprintf("SELECT * FROM `friendRecs`
+                            WHERE `user_id` = '%s'",
+                            $_SESSION["conn"]->real_escape_string($userID));
 
-$stmt1->bind_param("i",
-                    $userID);
+            $result = $_SESSION["conn"]->query($sql);
 
-$stmt1->execute();
+            $user = $result->fetch_assoc();
+    if ($user) {
+        $stmt2 = $_SESSION["conn"]->prepare("DELETE FROM `friendRecs` WHERE `user_id` = ?");
 
-
-    $stmt2 = $_SESSION["conn"]->prepare("DELETE FROM `friendRecs` WHERE `user_id` = ?");
-
-    $stmt2->bind_param("i",
-                        $userID);
-
-    $stmt2->execute();
-
-
-        $stmt3 = $_SESSION["conn"]->prepare("DELETE FROM `readHistory` WHERE `user_id` = ?");
-
-        $stmt3->bind_param("i",
+        $stmt2->bind_param("i",
                             $userID);
 
-        $stmt3->execute();
+        $stmt2->execute();
+    }
 
 
+        $sql = sprintf("SELECT * FROM `readHistory`
+                            WHERE `user_id` = '%s'",
+                            $_SESSION["conn"]->real_escape_string($userID));
+
+            $result = $_SESSION["conn"]->query($sql);
+
+            $read = $result->fetch_assoc();
+
+        if ($read) {
+            $stmt3 = $_SESSION["conn"]->prepare("DELETE FROM `readHistory` WHERE `user_id` = ?");
+
+            $stmt3->bind_param("i",
+                                $userID);
+
+            $stmt3->execute();
+        }
+
+        
             $stmt4 = $_SESSION["conn"]->prepare("DELETE FROM `users` WHERE `user_id` = ?");
 
             $stmt4->bind_param("i",
