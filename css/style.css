@@ -381,6 +381,10 @@ a {
     text-shadow: none;
 }
 
+.buttons a {
+    color: var(--text-opposite);
+}
+
 
 
     .labels {
