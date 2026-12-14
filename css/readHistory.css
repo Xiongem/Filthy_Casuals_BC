@@ -81,7 +81,7 @@
     }
     .table-head {
         background-color: var(--secondary-dark);
-        color: var(--text-opposite);
+        color: var(--text-light);
     }
     .table-item {
         background-color: var(--background);
@@ -148,7 +148,7 @@
     }
     .head-edit {
         background-color: var(--secondary-dark);
-        color: var(--text-opposite);
+        color: var(--text-light);
     }
     .edit {
         background-color: var(--background);
