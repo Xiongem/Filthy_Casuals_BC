@@ -80,7 +80,7 @@
         color: var(--accent);
     }
     .modName {
-        color: var(--secondary-dark);
+        color: var(--text);
         /* justify-self: center; */
     }
 
