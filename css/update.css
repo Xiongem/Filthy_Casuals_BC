@@ -83,6 +83,9 @@
         color: var(--text);
         /* justify-self: center; */
     }
+    .title-wrapper h1 {
+        margin-top: 1em;
+    }
 
     .mod-content {
         display: flex;
