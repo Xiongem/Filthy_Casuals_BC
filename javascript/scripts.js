@@ -1,3 +1,13 @@
+//sets the user color scheme
+function setTheme(theme) {
+  document.documentElement.className = theme;
+  localStorage.setItem('theme', theme);
+}
+window.onload = function getTheme() {
+  const theme = localStorage.getItem('theme');
+  theme && setTheme(theme);
+}
+
 //adds a show password option
 function showPassword() {
   var showPass = document.getElementById("password");

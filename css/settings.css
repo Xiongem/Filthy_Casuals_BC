@@ -148,7 +148,7 @@
     .profile-color-wrapper {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
-        grid-template-rows: repeat(2, 1fr);
+        grid-template-rows: repeat(3, 1fr);
         width: fit-content;
     }
     .preview-wrapper {
@@ -165,6 +165,69 @@
     .preview {
         padding: 0.5em;
         margin: 0.5em 0;
+    }
+    .theme-change-wrapper {
+        grid-column: span 2 / span 2;
+        grid-row-start: 3;
+    }
+    .theme-change-wrapper {
+        display: flex;
+        flex-direction: column;
+        min-height: 8em;
+        align-items: center;
+    }
+    .theme-change-button {
+        display: flex;
+        position: relative;
+        justify-content: center;
+        align-items: center;
+        width: 6.5em;
+        height: 2.5em;
+        background-color: var(--accent);
+        border-radius: 20px;
+        cursor: pointer;
+    }
+    .theme-change-button a {
+        color: var(--text-opposite);
+    }
+    .theme-change-dropdown {
+        display: none;
+        position: absolute;
+        translate: 0 2em;
+        top: 0;
+        z-index: 1;
+        width: 9.5em;
+        background-color: var(--background);
+        border: 2px solid var(--accent);
+        border-radius: 16px;
+        margin-top: 0.3em;
+    }
+    .theme-change-button:hover .theme-change-dropdown {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .setTheme {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 1.8em;
+        border-bottom: 2px solid var(--secondary-light);
+    }
+    .setTheme:last-child {
+        border: none;
+    }
+    .setTheme:hover {
+        background-color: var(--secondary-dark);
+        color: var(--text-opposite);
+        border-radius: 0;
+    }
+     .setTheme:hover:first-child {
+        border-radius: 12px 12px 0 0;
+    }
+    .setTheme:hover:last-child {
+        border-radius: 0 0 12px 12px;
     }
     #textColor {
         max-width: 6em;
