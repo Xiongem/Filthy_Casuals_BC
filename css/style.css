@@ -235,6 +235,7 @@ a {
         background-color: var(--background);
         accent-color: var(--accent);
         border: 2px solid var(--secondary-light);
+        color: var(--text);
         border-radius: 4px;
         height: 2.5em;
         padding-left: 0.5em;
