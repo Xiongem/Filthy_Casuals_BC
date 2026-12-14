@@ -360,7 +360,8 @@ if ($now <= $ratEnd) {
         function closeLeagueEdit() {
             $("#editPopup").hide();
             $("#body").css({"height": "unset", "overflow": "unset"});
-            location.reload(true);
+            // location.reload(true);
+            refreshData();
         }
     </script>
 <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
