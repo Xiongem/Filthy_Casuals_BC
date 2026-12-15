@@ -27,6 +27,8 @@ if ($user) {
             $_SESSION["admin"] = $user["admin"];
             $_SESSION['loggedin'] = true;
             $_SESSION["user_id"] = $user["user_id"];
+
+            echo "1";
             exit;
         }
     } else {
