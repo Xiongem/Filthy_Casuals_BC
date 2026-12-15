@@ -65,9 +65,7 @@
                 },
                 success:function(result) {
                     if (result == 1) {
-                        window.location.href = "/index.php";
-                        console.log("welcome");
-                        
+                        window.location.href = "/index.php";                        
                     } else if (result == 2) {
                         $("#error").text("This account does not exist");
                         setTimeout(clearError, 3000);
@@ -79,7 +77,7 @@
                         setTimeout(clearError, 3000);
                     } else {
                         $("#error").text(result);
-                        // setTimeout(clearError, 3000);
+                        setTimeout(clearError, 10000);
                     }
                 }
             })
