@@ -19,7 +19,7 @@ $result = $_SESSION["conn"]->query($sql);
 
 $user = $result->fetch_assoc();
 
-if (isset($user["email"])) {
+if ($user["email"]) {
     if ($user["verified"] == 1) {
         if (password_verify($_POST["password"], $user["password_hash"]) ){
 
