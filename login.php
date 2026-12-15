@@ -47,8 +47,8 @@
                 <a href="onetimePasscode.php">Account Creation</a>
                 <a href="forgotPassword.php">Forgot Password?</a>
             </div>
-            
-            <div id="error"></div>
+
+            <div class="warning" id="error"></div>
         </div>
     </div>
     <script>
