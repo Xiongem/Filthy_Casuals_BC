@@ -70,6 +70,9 @@
                     } else if (result == 3) {
                         $("#error").text("This account has not been verified. Please check your email and try again");
                         setTimeout(clearError, 3000);
+                    } else if (result == 4) {
+                        $("#error").text("Email or password is incorrect. Please try again");
+                        setTimeout(clearError, 3000);
                     }
                 }
             })

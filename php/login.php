@@ -30,6 +30,8 @@ if ($user) {
 
             echo "1";
             exit;
+        } else {
+            echo "4";
         }
     } else {
         echo "3";
