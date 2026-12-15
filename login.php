@@ -62,11 +62,16 @@
                 success:function(result) {
                     if (result == 2) {
                         $("#error").text("This account does not exist");
+                        setTimeout(clearError, 3000);
                     } else if (result == 3) {
                         $("#error").text("This account has not been verified. Please check your email and try again");
+                        setTimeout(clearError, 3000);
                     }
                 }
             })
+        }
+        function clearError() {
+            $("#error").text("");
         }
     </script>
 </body>
