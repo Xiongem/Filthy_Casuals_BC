@@ -75,7 +75,7 @@
                         setTimeout(clearError, 3000);
                     } else {
                         $("#error").text(result);
-                        setTimeout(clearError, 3000);
+                        // setTimeout(clearError, 3000);
                     }
                 }
             })
