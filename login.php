@@ -1,46 +1,3 @@
-<?php
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
-ini_set('log_errors', 'On');
-ini_set('error_log', '/path/to/php_errors.log');
-
-$is_invalid = false;
-
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-
-    ob_start();
-    require($_SERVER['DOCUMENT_ROOT'] . '/php/utilities.php');
-    dbConnect();
-
-    //query
-    $sql = sprintf("SELECT * FROM users
-                    WHERE email = '%s'",
-                    $_SESSION["conn"]->real_escape_string($_POST["email"]));
-
-    $result = $_SESSION["conn"]->query($sql);
-
-    $user = $result->fetch_assoc();
-
-    if ($user) {
-        if ($user["verified"] == 1) {
-            if (password_verify($_POST["password"], $user["password_hash"]) ){
-
-                session_start();
-                $_SESSION["admin"] = $user["admin"];
-                $_SESSION['loggedin'] = true;
-                $_SESSION["user_id"] = $user["user_id"];
-
-                    header("Location: index.php");
-                exit;
-            }
-        } 
-    }
-
-    $is_invalid = true;
-
-}
-
-?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -64,7 +21,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <div class="title-wrapper">
                 <h1>Login</h1>
             </div>
-            <form method="post" action="#">
+            <!-- <form method="post" action="#"> -->
                 <div class="input-wrapper spacing">
                     <label for="email" class="labels">Email:</label>
                     <input type="email"
@@ -83,14 +40,33 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         required>
                 </div>
                 <div class="button-wrapper">
-                    <button type="submit" id="loginButton" class="inputs buttons">Login</button>
+                    <button type="submit" id="loginButton" class="inputs buttons" onclick="login()">Login</button>
                 </div>
-            </form>
+            <!-- </form> -->
             <div class="link-wrapper spacing">
                 <a href="onetimePasscode.php">Account Creation</a>
                 <a href="forgotPassword.php">Forgot Password?</a>
             </div>
         </div>
+        <div id="error"></div>
     </div>
+    <script>
+        function login() {
+            var email = $("#email").val();
+
+            $.ajax({
+                url: "php/login.php",
+                method: "post",
+                data: {email:email},
+                success:function(result) {
+                    if (result == 2) {
+                        $("#error").text("This account does not exist");
+                    } else if (result == 3) {
+                        $("#error").text("This account has not been verified. Please check your email and try again");
+                    }
+                }
+            })
+        }
+    </script>
 </body>
 </html>
