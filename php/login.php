@@ -23,7 +23,7 @@ if ($user) {
     if ($user["verified"] == 1) {
         if (password_verify($_POST["password"], $user["password_hash"]) ){
 
-            session_start();
+            // session_start();
             $_SESSION["admin"] = $user["admin"];
             $_SESSION['loggedin'] = true;
             $_SESSION["user_id"] = $user["user_id"];
