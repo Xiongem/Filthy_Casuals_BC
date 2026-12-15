@@ -27,8 +27,6 @@ if ($user) {
             $_SESSION["admin"] = $user["admin"];
             $_SESSION['loggedin'] = true;
             $_SESSION["user_id"] = $user["user_id"];
-
-                header("Location: index.php");
             exit;
         }
     } else {

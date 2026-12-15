@@ -60,7 +60,9 @@
                 method: "post",
                 data: {email:email},
                 success:function(result) {
-                    if (result == 2) {
+                    if (result == 1) {
+                        window.location.href = "/index.php";
+                    } else if (result == 2) {
                         $("#error").text("This account does not exist");
                         setTimeout(clearError, 3000);
                     } else if (result == 3) {
