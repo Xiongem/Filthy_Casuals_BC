@@ -73,6 +73,9 @@
                     } else if (result == 4) {
                         $("#error").text("Email or password is incorrect. Please try again");
                         setTimeout(clearError, 3000);
+                    } else {
+                        $("#error").text(result);
+                        setTimeout(clearError, 3000);
                     }
                 }
             })
