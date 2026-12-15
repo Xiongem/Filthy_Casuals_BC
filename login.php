@@ -62,6 +62,8 @@
                 success:function(result) {
                     if (result == 1) {
                         window.location.href = "/index.php";
+                        console.log("welcome");
+                        
                     } else if (result == 2) {
                         $("#error").text("This account does not exist");
                         setTimeout(clearError, 3000);
