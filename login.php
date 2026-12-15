@@ -54,11 +54,15 @@
     <script>
         function login() {
             var email = $("#email").val();
+            var password = $("#password").val();
 
             $.ajax({
                 url: "php/login.php",
                 method: "post",
-                data: {email:email},
+                data: {
+                    email:email,
+                    password:password
+                },
                 success:function(result) {
                     if (result == 1) {
                         window.location.href = "/index.php";
