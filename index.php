@@ -86,20 +86,20 @@ if ($now <= $ratEnd) {
     <header>
         <?= makeNav() ?>
     </header>
-    <?php if ($ratActive === true) { ?>
+    
         <div class="rat-wrapper">
             <a href="leaderboard.php" class="buttons" id="leaderboard">Leaderboard</a>
 
-            
+            <?php if ($ratActive === true) { ?>
             <div class="rat-title">
                 <h2>Next Read-a-thon Date:</h2>
             </div>
             <div class="rat-date">
                 <h3><?=$ratStart?>  -  <?=$ratEnd?></h3>
             </div>
-            
+            <?php } ?>
         </div>
-        <?php } ?>
+        
     <?php if($bingoActive == 1) {?>
         <div class="bingo-wrapper">
             <h2><?=$bingoName?> bingo is happening now!</h2>
