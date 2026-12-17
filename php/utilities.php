@@ -40,6 +40,7 @@ function makeNav() {
                                         <ion-icon name="add" id="icon"></ion-icon>
                                 </a>
                                 <a class="nav-item" href="readHistory.php?user_id=$userID">History</a>
+                                <a class="nav-item" href="leaderboard.php">Leaderbaord</a>
                                 <a class="nav-item" href="friendRec.php">Friend Recs</a>
                                 <a href="admin.php" class="nav-item">Admin</a>
                                 <a class="nav-item" href="settings.php">Settings</a>
@@ -87,6 +88,7 @@ function makeNav() {
                                     <ion-icon name="add" id="icon"></ion-icon>
                             </a>
                             <a class="nav-item" href="readHistory.php?user_id=$userID">History</a>
+                            <a class="nav-item" href="leaderboard.php">Leaderbaord</a>
                             <a class="nav-item" href="friendRec.php">Friend Recs</a>
                             <a class="nav-item" href="settings.php">Settings</a>
                             <a class="nav-item" href="php/logout.php">Logout</a>

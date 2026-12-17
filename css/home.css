@@ -117,19 +117,15 @@
 
 
     .rat-wrapper{
-        position: relative;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         width: 100%;
-        height: 4em;
         margin-bottom: 2em;
     }
     #leaderboard {
-        position: absolute;
-        left: 0;
-        margin: 0 2em;
+        display: none;
     }
     .rat-title {
         width: 100%;
@@ -509,6 +505,15 @@
         min-height: 2em;
         border-radius: 0 0 8px 8px;
         font-size: 18px;
+    }
+    .rat-wrapper{
+        position: relative;
+        height: 4em;
+    }
+    #leaderboard {
+        position: absolute;
+        left: 0;
+        margin: 0 2em;
     }
 }
 .divider {
