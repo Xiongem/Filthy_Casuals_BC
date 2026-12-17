@@ -360,8 +360,6 @@ $today = date("Y-m-d");
                 if ($('#fanfic').is(':checked')) {
                     $("#showFanficWarn").html("Input WORD COUNT");
                     $("#fanficResult").text("Number of WORDS:");
-                    console.log("hello");
-                    
 
                     function fanficMath() {
                         var pages = $("#pages").val();
