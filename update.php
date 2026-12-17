@@ -186,10 +186,10 @@ $today = date("Y-m-d");
                 </div>
 
                 <div class="box-wrapper" id="fanficWrapper">
-                    <label for="fanfic" class="labels">Fanfiction?</label>
+                    <label for="fanficCheckbox" class="labels">Fanfiction?</label>
                     <input type="checkbox"
-                            name="fanfic"
-                            id="fanfic"
+                            name="fanficCheckbox"
+                            id="fanficCheckbox"
                             class="checkbox" 
                             onclick="showFanfic();">
                 </div>
@@ -321,7 +321,7 @@ $today = date("Y-m-d");
                 var active = <?=$active?>;
                 var mod1 = $("#mod-1").val();
                 var mod2 = $("#mod-2").val();
-                if ($('#fanfic').is(':checked')) {
+                if ($('#fanficCheckbox').is(':checked')) {
                     var fanfic = 1;
                 }else {
                     var fanfic = 0;
@@ -357,7 +357,7 @@ $today = date("Y-m-d");
             }            
 
             function showFanfic() {
-                if ($('#fanfic').is(':checked')) {
+                if ($('#fanficCheckbox').is(':checked')) {
                     $("#showFanficWarn").html("Input WORD COUNT");
                     $("#fanficResult").text("Number of WORDS:");
 
@@ -381,7 +381,7 @@ $today = date("Y-m-d");
 
                     //on keyup, start the countdown
                     $input.on('keyup', function () {
-                        if ($('#fanfic').is(':checked')) {
+                        if ($('#fanficCheckbox').is(':checked')) {
                             clearTimeout(typingTimer);
                             typingTimer = setTimeout(doneTyping, doneTypingInterval);
                         }
@@ -389,7 +389,7 @@ $today = date("Y-m-d");
 
                     //on keydown, clear the countdown 
                     $input.on('keydown', function () {
-                        if ($('#fanfic').is(':checked')) {
+                        if ($('#fanficCheckbox').is(':checked')) {
                             clearTimeout(typingTimer);
                         }
                     });
