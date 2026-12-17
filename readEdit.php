@@ -207,10 +207,10 @@ if ($fanfic ==1) {
 
             <!-- //? FANFIC -->
             <div class="box-wrapper" id="fanficWrapper">
-                <label for="fanfic" class="labels">Fanfiction?</label>
+                <label for="fanficCheckbox" class="labels">Fanfiction?</label>
                 <input type="checkbox"
-                        name="fanfic"
-                        id="fanfic"
+                        name="fanficCheckbox"
+                        id="fanficCheckbox"
                         class="checkbox" 
                         <?php if($fanfic==1){?>checked="checked"<?php } ?>
                         onclick="showFanfic();">

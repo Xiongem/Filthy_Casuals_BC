@@ -45,7 +45,7 @@ if (isset($_SESSION["timezone"])) {
 //set default timezone to user's timezone instead of server's
 date_default_timezone_set("$timezone");
 
-if (isset($_POST["fanfic"])) {
+if (isset($_POST["fanficCheckbox"])) {
     $wordsOut = str_replace( ',', '', $_POST["pagesOut"]);
     $wordsIn = str_replace( ',', '', $_POST["pagesIn"]);
     $fanfic = 1;

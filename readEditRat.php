@@ -225,10 +225,10 @@ if ($fanfic ==1) {
 
             <!-- //? FANFIC -->
             <div class="box-wrapper" id="fanficWrapper">
-                <label for="fanfic" class="labels">Fanfiction?</label>
+                <label for="fanficCheckbox" class="labels">Fanfiction?</label>
                 <input type="checkbox"
-                        name="fanfic"
-                        id="fanfic"
+                        name="fanficCheckbox"
+                        id="fanficCheckbox"
                         class="checkbox" 
                         <?php if($fanfic==1){?>checked="checked"<?php } ?>
                         onclick="showFanfic();">
@@ -411,7 +411,7 @@ if ($fanfic ==1) {
         function check() {
             var active = <?=$active?>;
 
-            if ($('#fanfic').is(':checked')) {
+            if ($('#fanficCheckbox').is(':checked')) {
                 var fanfic = 1;
             }else {
                 var fanfic = 0;
@@ -456,7 +456,7 @@ if ($fanfic ==1) {
         }            
 
         function showFanfic() {
-            if ($('#fanfic').is(':checked')) {
+            if ($('#fanficCheckbox').is(':checked')) {
                 $("#showFanficWarnOut").html("Input WORD COUNT");
                 $("#fanficResultOut").text("Number of WORDS:");
                 $("#showFanficWarnIn").html("Input WORD COUNT");
@@ -497,7 +497,7 @@ if ($fanfic ==1) {
 
                 //on keyup, start the countdown
                 $input1.on('keyup', function () {
-                    if ($('#fanfic').is(':checked')) {
+                    if ($('#fanficCheckbox').is(':checked')) {
                         clearTimeout(typingTimer1);
                         typingTimer1 = setTimeout(doneTypingOut, doneTypingInterval1);
                     }
@@ -505,7 +505,7 @@ if ($fanfic ==1) {
 
                 //on keydown, clear the countdown 
                 $input1.on('keydown', function () {
-                    if ($('#fanfic').is(':checked')) {
+                    if ($('#fanficCheckbox').is(':checked')) {
                         clearTimeout(typingTimer1);
                     }
                 });
@@ -520,7 +520,7 @@ if ($fanfic ==1) {
 
                 //on keyup, start the countdown
                 $input2.on('keyup', function () {
-                    if ($('#fanfic').is(':checked')) {
+                    if ($('#fanficCheckbox').is(':checked')) {
                         clearTimeout(typingTimer2);
                         typingTimer2 = setTimeout(doneTypingIn, doneTypingInterval2);
                     }
@@ -528,7 +528,7 @@ if ($fanfic ==1) {
 
                 //on keydown, clear the countdown 
                 $input2.on('keydown', function () {
-                    if ($('#fanfic').is(':checked')) {
+                    if ($('#fanficCheckbox').is(':checked')) {
                         clearTimeout(typingTimer2);
                     }
                 });
