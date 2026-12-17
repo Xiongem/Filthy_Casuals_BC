@@ -77,7 +77,7 @@ if ($now <= $ratEnd) {
             <div class="close-wrapper">
                 <ion-icon name="close" onclick="closeLeagueEdit()"></ion-icon>
             </div>
-            <!--//* AJAX DISPLAYED CONTENT -->
+            <!--//! AJAX DISPLAYED CONTENT -->
             <div class="popup-content" id="editResults">
                 <div class="loader" id="loader"></div>
             </div>
@@ -88,14 +88,18 @@ if ($now <= $ratEnd) {
     </header>
     <?php if ($ratActive === true) { ?>
         <div class="rat-wrapper">
+            <a href="leaderboard.php" class="buttons" id="leaderboard">Leaderboard</a>
+
+            
             <div class="rat-title">
                 <h2>Next Read-a-thon Date:</h2>
             </div>
             <div class="rat-date">
                 <h3><?=$ratStart?>  -  <?=$ratEnd?></h3>
             </div>
+            
         </div>
-    <?php } ?>
+        <?php } ?>
     <?php if($bingoActive == 1) {?>
         <div class="bingo-wrapper">
             <h2><?=$bingoName?> bingo is happening now!</h2>

@@ -1,0 +1,87 @@
+<?php
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+ini_set('log_errors', 'On');
+ini_set('error_log', '/path/to/php_errors.log');
+
+ob_start();
+require($_SERVER['DOCUMENT_ROOT'] . '/php/utilities.php');
+dbConnect();
+forceLogin();
+
+$userID = $_SESSION["user_id"];
+
+$sql = "SELECT * FROM users WHERE user_id = $userID";
+    $result = $_SESSION["conn"]->query($sql);
+    $user = $result->fetch_assoc();
+        $admin = $user["admin"];
+
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:title" content="Filthy Casual Book Challenge"> 
+    <meta property="og:description" content="A competition for filthy casuals."> 
+    <meta property="og:image" content="https://filthycasualsbc.com/images/FCBClogo.svg"> 
+    <meta property="og:url" content="https://filthycasualsbc.com/index.php">
+    <title>Home</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="website icon" type="svg" href="images/FCBClogo.svg">
+    <script src="javascript/scripts.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body id="body">
+    <header>
+        <?= makeNav() ?>
+    </header>
+    <div class="wrapper">
+        <?php $stmt = $_SESSION["conn"]->query("SELECT * FROM `monthlyRankings`");
+            $row = mysqli_num_rows($stmt);
+            if($row > 0) {
+                while($row = mysqli_fetch_assoc($stmt)) {
+                    $rowID = $row["row_id"];
+                    $month = $row["month"];
+                    $year = $row["year"];
+                    $overallID = $row["overall_id"];
+                    $overallName = $row["overall_name"];
+                    $yabaiID = $row["yabai_id"];
+                    $yabaiName = $row["yabai_name"];
+                    $hayaiID = $row["hayai_id"];
+                    $hayaiName = $row["hayai_name"];
+                    $futsuuID = $row["futsuu_id"];
+                    $futsuuName = $row["futsuu_name"];
+                    $goroID = $row["goro_id"];
+                    $goroName = $row["goro_name"];
+                ?>
+        <div class="ranking-wrapper" id="<?=$rowID?>">
+            <div class="title-wrapper">
+                <h2><?=$month?> <?=$year?> Leaders</h2>
+            </div>
+            <div class="row">
+                <h3>Overall:</h3>
+                <h3><?=$overallName?></h3>
+            </div>
+            <div class="row">
+                <h3>Yabai:</h3>
+                <h3><?=$yabaiName?></h3>
+            </div>
+            <div class="row">
+                <h3>Hayai:</h3>
+                <h3><?=$hayaiName?></h3>
+            </div>
+            <div class="row">
+                <h3>Futsuu:</h3>
+                <h3><?=$futsuuName?></h3>
+            </div>
+            <div class="row">
+                <h3>Gorogoro:</h3>
+                <h3><?=$goroName?></h3>
+            </div>
+        </div>
+        <?php }} ?>
+</body>
+</html>
