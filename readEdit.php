@@ -324,7 +324,7 @@ if ($fanfic ==1) {
                 var active = <?=$active?>;
                 var mod1 = $("#mod-1").val();
                 var mod2 = $("#mod-2").val();
-                if ($('#fanfic').is(':checked')) {
+                if ($('#fanficCheckbox').is(':checked')) {
                     var fanfic = 1;
                 }else {
                     var fanfic = 0;
@@ -388,7 +388,7 @@ if ($fanfic ==1) {
         }
 
         function checkFanfic() {
-            if ($('#fanfic').is(':checked')) {
+            if ($('#fanficCheckbox').is(':checked')) {
                 $("#showFanficWarn").html("Input WORD COUNT");
                 $("#fanficResult").text("Number of WORDS:");
             } else {
@@ -398,7 +398,7 @@ if ($fanfic ==1) {
             }
         }
         function showFanfic() {
-            if ($('#fanfic').is(':checked')) {
+            if ($('#fanficCheckbox').is(':checked')) {
                 $("#showFanficWarn").html("Input WORD COUNT");
                 $("#fanficResult").text("Number of WORDS:");
 
@@ -422,7 +422,7 @@ if ($fanfic ==1) {
 
                 //on keyup, start the countdown
                 $input.on('keyup', function () {
-                    if ($('#fanfic').is(':checked')) {
+                    if ($('#fanficCheckbox').is(':checked')) {
                         clearTimeout(typingTimer);
                         typingTimer = setTimeout(doneTyping, doneTypingInterval);
                     }
@@ -430,7 +430,7 @@ if ($fanfic ==1) {
 
                 //on keydown, clear the countdown 
                 $input.on('keydown', function () {
-                    if ($('#fanfic').is(':checked')) {
+                    if ($('#fanficCheckbox').is(':checked')) {
                         clearTimeout(typingTimer);
                     }
                 });

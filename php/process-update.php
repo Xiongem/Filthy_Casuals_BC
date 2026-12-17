@@ -30,7 +30,7 @@ $result2 = $_SESSION["conn"]->query($sql2);
 $timezone = $_SESSION["timezone"];
 date_default_timezone_set("$timezone");
 
-if (isset($_POST["fanfic"])) {
+if (isset($_POST["fanficCheckbox"])) {
     $pages = $_POST["pages"];
     $words = $_POST["pages"];
     $fanfic = 1;
