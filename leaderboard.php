@@ -82,6 +82,11 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                 <h3><?=$goroName?></h3>
             </div>
         </div>
-        <?php }} ?>
+        <?php }
+        } else { ?>
+        <div class="title-wrapper">
+            <h1>No Winners yet. Check back later!</h1>
+        </div>
+        <?php } ?>
 </body>
 </html>
