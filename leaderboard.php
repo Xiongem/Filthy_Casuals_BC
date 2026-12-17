@@ -85,7 +85,7 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
         <?php }
         } else { ?>
         <div class="title-wrapper">
-            <h1>No Winners yet. Check back later!</h1>
+            <h1>No winners yet. Check back later!</h1>
         </div>
         <?php } ?>
 </body>
