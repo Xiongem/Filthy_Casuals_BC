@@ -115,24 +115,24 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                 <h2><?=$month?> 20<?=$year?> Leaders</h2>
             </div>
             <div class="row">
-                <h3>Overall:</h3>
-                <h3><?=$overallName?></h3>
+                <h3 class="label">Overall:</h3>
+                <h3 class="name"><?=$overallName?></h3>
             </div>
             <div class="row">
-                <h3>Yabai:</h3>
-                <h3><?=$yabaiName?></h3>
+                <h3 class="label">Yabai:</h3>
+                <h3 class="name"><?=$yabaiName?></h3>
             </div>
             <div class="row">
-                <h3>Hayai:</h3>
-                <h3><?=$hayaiName?></h3>
+                <h3 class="label">Hayai:</h3>
+                <h3 class="name"><?=$hayaiName?></h3>
             </div>
             <div class="row">
-                <h3>Futsuu:</h3>
-                <h3><?=$futsuuName?></h3>
+                <h3 class="label">Futsuu:</h3>
+                <h3 class="name"><?=$futsuuName?></h3>
             </div>
             <div class="row">
-                <h3>Gorogoro:</h3>
-                <h3><?=$goroName?></h3>
+                <h3 class="label">Gorogoro:</h3>
+                <h3 class="name"><?=$goroName?></h3>
             </div>
         </div>
         <?php }

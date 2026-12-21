@@ -22,6 +22,12 @@
         width: 100%;
         padding: 0.5em;
     }
+    .label {
+        justify-self: flex-end;
+    }
+    .name {
+        justify-self: center;
+    }
 }
 
 /** ####################### *//** ####################### *//** ####################### */
