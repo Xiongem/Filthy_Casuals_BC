@@ -117,6 +117,7 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
             <div class="row">
                 <h3 class="label">Overall:</h3>
                 <h3 class="name"><?=$overallName?></h3>
+                <ion-icon class="icon" name="cog"></ion-icon>
             </div>
             <div class="row">
                 <h3 class="label">Yabai:</h3>
