@@ -434,7 +434,7 @@ $sql3 = "SELECT * FROM `challenges`";
                 },
                 success:function(result) {
                     $("#leaderboardResult").html(result);
-                    setTimeout(clearLeaderboard, 3000);
+                    // setTimeout(clearLeaderboard, 3000);
                 }
             })
         }
