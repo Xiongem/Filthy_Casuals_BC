@@ -416,30 +416,27 @@ $sql3 = "SELECT * FROM `challenges`";
         function setLeaderboard() {
             var month = $("#monthDrop").val();
             var overall = $("#overallDrop").val();
-            var overallName = $("#overallDrop").text();
-            console.log(overallName);
-            
-            // var yabai = $("#yabaiDrop").val();
-            // var hayai = $("#hayaiDrop").val();
-            // var futsuu = $("#futsuuDrop").val();
-            // var goro = $("#goroDrop").val();
+            var yabai = $("#yabaiDrop").val();
+            var hayai = $("#hayaiDrop").val();
+            var futsuu = $("#futsuuDrop").val();
+            var goro = $("#goroDrop").val();
 
-            // $.ajax({
-            //     url: "php/process-setLeaderboard.php",
-            //     method: "post",
-            //     data: {
-            //         month:month,
-            //         overall:overall,
-            //         yabai:yabai,
-            //         hayai:hayai,
-            //         futsuu:futsuu,
-            //         goro:goro
-            //     },
-            //     success:function(result) {
-            //         $("#leaderboardResult").html(result);
-            //         setTimeout(clearLeaderboard, 3000);
-            //     }
-            // })
+            $.ajax({
+                url: "php/process-setLeaderboard.php",
+                method: "post",
+                data: {
+                    month:month,
+                    overall:overall,
+                    yabai:yabai,
+                    hayai:hayai,
+                    futsuu:futsuu,
+                    goro:goro
+                },
+                success:function(result) {
+                    $("#leaderboardResult").html(result);
+                    setTimeout(clearLeaderboard, 3000);
+                }
+            })
         }
         function clearLeaderbaord() {
             $("#leaderboardResult").html("");
