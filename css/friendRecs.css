@@ -101,11 +101,11 @@
     }
     .rec-row {
         display: grid;
-        grid-template-areas: 
+        /* grid-template-areas: 
         "number title"
-        "number author";
+        "number author"; */
         grid-template-columns: 10% 90%;
-        grid-template-rows: 50% 50%;
+        /* grid-template-rows: 50% 50%; */
         width: 100%;
         height: fit-content;
         padding: 0.5em 0;
@@ -118,19 +118,19 @@
         width: 100%;
         padding: 0 0.3em;
     }
-    .number {
+    /* .number {
         grid-area: number;
-        /* grid-row: span 2; */
-    }
+        grid-row: span 2;
+    } */
     .author, .title {
         width: 100%;
     }
-    .title {
+    /* .title {
         grid-area: title;
     }
     .author {
         grid-area: author;
-    }
+    } */
 
     .popup-wrapper-friendRec {
         display: flex;
