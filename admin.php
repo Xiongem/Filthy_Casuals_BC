@@ -205,6 +205,8 @@ $sql3 = "SELECT * FROM `challenges`";
                             <option value="11">November</option>
                             <option value="12">December</option>
                         </select>
+                    </div>
+                    <div class="table-content">
                         <h3>Overall:</h3>
                         <select id="overallDrop" class="inputs" name="overallDrop">
                             <?php $stmt1 = $_SESSION["conn"]->query("SELECT `user_id`, `username` FROM `users` WHERE `verified` = 1 ORDER BY `pointsYear` DESC"); 
