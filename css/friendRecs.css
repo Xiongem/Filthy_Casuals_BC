@@ -78,10 +78,11 @@
     }
     .info {
         text-align: center;
-        overflow-wrap: normal;
+        /* overflow-wrap: normal;
         overflow-wrap: break-word;
         word-break: break-all;
-        hyphens: auto;
+        hyphens: auto; */
+        word-wrap: normal;
     }
     .label {
         text-decoration: underline;
