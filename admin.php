@@ -206,6 +206,7 @@ $sql3 = "SELECT * FROM `challenges`";
                             <option value="12">December</option>
                         </select>
                     </div>
+
                     <div class="table-content">
                         <h3>Overall:</h3>
                         <select id="overallDrop" class="inputs" name="overallDrop">
@@ -222,12 +223,26 @@ $sql3 = "SELECT * FROM `challenges`";
                         </select>
                     </div>
 
-                   
+                    <div class="table-content">
+                        <h3>Yabai:</h3>
+                        <select id="yabaiDrop" class="inputs" name="yabaiDrop">
+                            <?php $stmt2 = $_SESSION["conn"]->query("SELECT `user_id`, `username` FROM `users` WHERE league = 'Yabai' AND `verified` = 1 ORDER BY `pointsYear` DESC"); 
+                                    $rowYabai = mysqli_num_rows($stmt2);
+                                if ($rowYabai > 0) {
+                                    while ($rowYabai = mysqli_fetch_array($stmt2)) {
+                                        $ID = $rowYabai["user_ID"];
+                                        $username = $rowYabai["username"];?>
+                            <option value="<?=$ID?>"><?=$username?></option>
+                            <?php }} else {?>
+                            <option value="0">No users found</option>
+                            <?php } ?>
+                        </select>
+                    </div>
 
                     <div class="table-content">
                         <h3>Hayai:</h3>
                         <select id="hayaiDrop" class="inputs" name="hayaiDrop">
-                            <?php $stmt3 = $_SESSION["conn"]->query("SELECT `user_id`, `username` FROM `users` WHERE `league` = `Hayai` AND `verified` = 1 ORDER BY `pointsYear` DESC"); 
+                            <?php $stmt3 = $_SESSION["conn"]->query("SELECT `user_id`, `username` FROM `users` WHERE league = 'Hayai' AND `verified` = 1 ORDER BY `pointsYear` DESC"); 
                                     $rowHayai = mysqli_num_rows($stmt3);
                                 if ($rowHayai > 0) {
                                     while ($rowHayai = mysqli_fetch_array($stmt3)) {
@@ -243,7 +258,7 @@ $sql3 = "SELECT * FROM `challenges`";
                     <div class="table-content">
                         <h3>Futsuu:</h3>
                         <select id="futsuuDrop" class="inputs" name="futsuuDrop">
-                            <?php $stmt4 = $_SESSION["conn"]->query("SELECT `user_id`, `username` FROM `users` WHERE `league` = `Futsuu` AND `verified` = 1 ORDER BY `pointsYear` DESC"); 
+                            <?php $stmt4 = $_SESSION["conn"]->query("SELECT `user_id`, `username` FROM `users` WHERE league = `Futsuu` AND `verified` = 1 ORDER BY `pointsYear` DESC"); 
                                     $rowFutsuu = mysqli_num_rows($stmt4);
                                 if ($rowFutsuu > 0) {
                                     while ($rowFutsuu = mysqli_fetch_array($stmt4)) {
@@ -259,7 +274,7 @@ $sql3 = "SELECT * FROM `challenges`";
                     <div class="table-content">
                         <h3>Gorogoro:</h3>
                         <select id="goroDrop" class="inputs" name="goroDrop">
-                            <?php $stmt5 = $_SESSION["conn"]->query("SELECT `user_id`, `username` FROM `users` WHERE `league` = `Gorogoro` AND `verified` = 1 ORDER BY `pointsYear` DESC"); 
+                            <?php $stmt5 = $_SESSION["conn"]->query("SELECT `user_id`, `username` FROM `users` WHERE league = `Gorogoro` AND `verified` = 1 ORDER BY `pointsYear` DESC"); 
                                     $rowGorogoro = mysqli_num_rows($stmt5);
                                 if ($rowGorogoro > 0) {
                                     while ($rowGorogoro = mysqli_fetch_array($stmt5)) {
