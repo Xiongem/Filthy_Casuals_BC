@@ -1,5 +1,6 @@
 :root,
     :root.light1 { 
+        /* green */
         --background: #fefae3;
         --secondary-light: #636b3f;
         --secondary-dark: #2b361c;
@@ -21,6 +22,7 @@
         --yabai: #f4cccc;
     } 
     :root.dark1 {
+        /* silver */
         --background: #261F28;
         --secondary-light: #9CA4A4;
         --secondary-dark: #433E41;
@@ -39,7 +41,8 @@
         --hayai: #d9d2e9;
         --yabai: #f4cccc;
     }
-    :root.dark2 {
+    :root.dark2 { 
+        /* purple */
         --background: #2d283e;
         --secondary-light: #d1d7e0;
         --secondary-dark: #4c495d;
@@ -48,7 +51,7 @@
         --links: #d1d7e0;
         --accent: #802bb1;
         --alt-rows: #564f6f;
-        --alt-rows-text: #2d283e;
+        --alt-rows-text: #d1d7e0;
         --table-header: #2d283e;
         --tags: #d1d7e0;
         --error: #d65656;
