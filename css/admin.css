@@ -250,6 +250,7 @@ a {
         display: grid;
         grid-template-columns: 40% 60%;
         width: 100%;
+        justify-content: center;
     }
 }
 /** ####################### *//** ####################### *//** ####################### */
