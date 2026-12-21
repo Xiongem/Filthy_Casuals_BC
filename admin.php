@@ -438,7 +438,7 @@ $sql3 = "SELECT * FROM `challenges`";
                 }
             })
         }
-        function clearLeaderbaord() {
+        function clearLeaderboard() {
             $("#leaderboardResult").html("");
         }
 

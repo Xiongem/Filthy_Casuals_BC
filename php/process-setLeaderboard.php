@@ -16,30 +16,51 @@ $hayai = $_POST["hayai"];
 $futsuu = $_POST["futsuu"];
 $goro = $_POST["goro"];
 
-$sql = "SELECT `username` FROM `users` WHERE user_id = $overall";
-    $result = $_SESSION["conn"]->query($sql);
-    $user = $result->fetch_assoc();
-        $overallName = $user["username"];
+if ($overall !== 0) {
+    $sql = "SELECT `username` FROM `users` WHERE user_id = $overall";
+        $result = $_SESSION["conn"]->query($sql);
+        $user = $result->fetch_assoc();
+            $overallName = $user["username"];
+} else {
+    $overallName = "none";
+}
 
-$sql = "SELECT `username` FROM `users` WHERE user_id = $yabai";
-    $result = $_SESSION["conn"]->query($sql);
-    $user = $result->fetch_assoc();
-        $yabaiName = $user["username"];
+if ($yabai !== 0) {
+    $sql = "SELECT `username` FROM `users` WHERE user_id = $yabai";
+        $result = $_SESSION["conn"]->query($sql);
+        $user = $result->fetch_assoc();
+            $yabaiName = $user["username"];
+} else {
+    $yabaiName = "none";
+}
 
-$sql = "SELECT `username` FROM `users` WHERE user_id = $hayai";
-    $result = $_SESSION["conn"]->query($sql);
-    $user = $result->fetch_assoc();
-        $hayaiName = $user["username"];
+if ($hayai !== 0) {
+    $sql = "SELECT `username` FROM `users` WHERE user_id = $hayai";
+        $result = $_SESSION["conn"]->query($sql);
+        $user = $result->fetch_assoc();
+            $hayaiName = $user["username"];
+} else {
+    $hayaiName = "none";
+}
 
-$sql = "SELECT `username` FROM `users` WHERE user_id = $futsuu";
-    $result = $_SESSION["conn"]->query($sql);
-    $user = $result->fetch_assoc();
-        $futsuuName = $user["username"];
+if ($futsuu !== 0) {
+    $sql = "SELECT `username` FROM `users` WHERE user_id = $futsuu";
+        $result = $_SESSION["conn"]->query($sql);
+        $user = $result->fetch_assoc();
+            $futsuuName = $user["username"];
+} else {
+    $futsuuName = "none";
+}
 
-$sql = "SELECT `username` FROM `users` WHERE user_id = $goro";
-    $result = $_SESSION["conn"]->query($sql);
-    $user = $result->fetch_assoc();
-        $goroName = $user["username"];
+if ($goro !== 0) {
+    $sql = "SELECT `username` FROM `users` WHERE user_id = $goro";
+        $result = $_SESSION["conn"]->query($sql);
+        $user = $result->fetch_assoc();
+            $goroName = $user["username"];
+} else {
+    $goroName = "none";
+}
+
 
 $stmt = $_SESSION["conn"] -> prepare("INSERT INTO `monthlyRankings` ( `month`,
                                                                         `year`,
