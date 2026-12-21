@@ -16,49 +16,49 @@ $hayai = $_POST["hayai"];
 $futsuu = $_POST["futsuu"];
 $goro = $_POST["goro"];
 
-if ($overall !== 0) {
+if ($overall == 0) {
+    $overallName = "none";
+} else {
     $sql = "SELECT `username` FROM `users` WHERE user_id = $overall";
         $result = $_SESSION["conn"]->query($sql);
         $user = $result->fetch_assoc();
             $overallName = $user["username"];
-} else {
-    $overallName = "none";
 }
 
-if ($yabai !== 0) {
+if ($yabai == 0) {
+    $yabaiName = "none";
+} else {
     $sql = "SELECT `username` FROM `users` WHERE user_id = $yabai";
         $result = $_SESSION["conn"]->query($sql);
         $user = $result->fetch_assoc();
             $yabaiName = $user["username"];
-} else {
-    $yabaiName = "none";
 }
 
-if ($hayai !== 0) {
+if ($hayai == 0) {
+    $hayaiName = "none";
+} else {
     $sql = "SELECT `username` FROM `users` WHERE user_id = $hayai";
         $result = $_SESSION["conn"]->query($sql);
         $user = $result->fetch_assoc();
             $hayaiName = $user["username"];
-} else {
-    $hayaiName = "none";
 }
 
-if ($futsuu !== 0) {
+if ($futsuu == 0) {
+    $futsuuName = "none";
+} else {
     $sql = "SELECT `username` FROM `users` WHERE user_id = $futsuu";
         $result = $_SESSION["conn"]->query($sql);
         $user = $result->fetch_assoc();
             $futsuuName = $user["username"];
-} else {
-    $futsuuName = "none";
 }
 
-if ($goro !== 0) {
+if ($goro == 0) {
+    $goroName = "none";
+} else {
     $sql = "SELECT `username` FROM `users` WHERE user_id = $goro";
         $result = $_SESSION["conn"]->query($sql);
         $user = $result->fetch_assoc();
             $goroName = $user["username"];
-} else {
-    $goroName = "none";
 }
 
 echo $goro . " " . $goroName;
