@@ -121,5 +121,5 @@ if ($stmt -> execute() && $stmt -> affected_rows > 0) {
     }
     echo "winners successfully set for " . $month;
 } else {
-    echo "Something went wrong";
+    echo "Something went wrong" . $stmt -> error;
 }
