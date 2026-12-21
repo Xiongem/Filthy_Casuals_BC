@@ -250,6 +250,8 @@ a {
         display: grid;
         grid-template-columns: 40% 60%;
         width: 100%;
+    }
+    .table-content h3 {
         justify-content: center;
     }
 }
