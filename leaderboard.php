@@ -111,7 +111,7 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                     $goroName = $row["goro_name"];
                 ?>
         <div class="ranking-wrapper" id="<?=$rowID?>">
-            <div class="title-wrapper">
+            <div class="leaderboard-title-wrapper">
                 <h2><?=$month?> 20<?=$year?> Leaders</h2>
             </div>
             <div class="row">

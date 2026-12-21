@@ -5,6 +5,11 @@
         align-items: center;
         width: 100%;
     }
+    .leaderboard-title-wrapper {
+        justify-content: center;
+        text-align: center;
+        padding: 1em;
+    }
     .ranking-wrapper {
         display: flex;
         flex-direction: column;
