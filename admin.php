@@ -222,21 +222,7 @@ $sql3 = "SELECT * FROM `challenges`";
                         </select>
                     </div>
 
-                    <div class="table-content">
-                        <h3>Yabai:</h3>
-                        <select id="yabaiDrop" class="inputs" name="yabaiDrop">
-                            <?php $stmt2 = $_SESSION["conn"]->query("SELECT `user_id`, `username` FROM `users` WHERE `league` = `Yabai` AND `verified` = 1 ORDER BY `pointsYear` DESC"); 
-                                    $rowYabai = mysqli_num_rows($stmt2);
-                                if ($rowYabai > 0) {
-                                    while ($rowYabai = mysqli_fetch_array($stmt2)) {
-                                        $ID = $rowYabai["user_ID"];
-                                        $username = $rowYabai["username"];?>
-                            <option value="<?=$ID?>"><?=$username?></option>
-                            <?php }} else {?>
-                            <option value="0">No users found</option>
-                            <?php } ?>
-                        </select>
-                    </div>
+                   
 
                     <div class="table-content">
                         <h3>Hayai:</h3>
