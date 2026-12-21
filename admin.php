@@ -141,7 +141,28 @@ $sql3 = "SELECT * FROM `challenges`";
 
             <div class="divider div4" id="bingo-divider"></div>
 
-            <div class="link-wrapper wrapper-content div5">
+            <div class="link-wrapper wrapper-content div5" id="admin-wrapper">
+                <div class="admin-wrapper">
+                    <div class="title-wrapper">
+                        <h2>Current Admins</h2>
+                    </div>
+                    <?php $stmt2 = $_SESSION["conn"]->query("SELECT * FROM `users` WHERE `admin` = 1");
+                            $admins = mysqli_num_rows($stmt2);
+
+                            if ($admins > 0) {
+                                while ($admins = mysqli_fetch_assoc($stmt2)) {
+                                    $adminsID = $admins["user_id"];
+                                    $adminsName = $admins["username"];
+                                    $imageName = htmlspecialchars($admins['pfpName']);
+                                    $imageType = $admins['pfpType'];
+                                    $imageData = base64_encode($admins['pfpData']);
+                        ?>
+                    <div class="admin-row">
+                        <img class="adminPfp center" src="data:<?=$imageType?>;base64,<?=$imageData?>" alt="<?=$imageName?>">
+                        <div class="adminName" id="<?=$adminsID?>"><?=$adminsName?></div>
+                    </div>
+                    <?php }} ?>
+                </div>
                 <div class="title-wrapper">
                     <h2>Add Admin</h2>
                 </div>
@@ -163,28 +184,110 @@ $sql3 = "SELECT * FROM `challenges`";
 
             <div class="divider div6" id="challenge-divider"></div>
 
-            <div class="wrapper-content div7" id="admin-wrapper">
-                 <div class="admin-wrapper">
-                    <div class="title-wrapper">
-                        <h2>Current Admins</h2>
-                    </div>
-                    <?php $stmt2 = $_SESSION["conn"]->query("SELECT * FROM `users` WHERE `admin` = 1");
-                            $admins = mysqli_num_rows($stmt2);
-
-                            if ($admins > 0) {
-                                while ($admins = mysqli_fetch_assoc($stmt2)) {
-                                    $adminsID = $admins["user_id"];
-                                    $adminsName = $admins["username"];
-                                    $imageName = htmlspecialchars($admins['pfpName']);
-                                    $imageType = $admins['pfpType'];
-                                    $imageData = base64_encode($admins['pfpData']);
-                        ?>
-                    <div class="admin-row">
-                        <img class="adminPfp center" src="data:<?=$imageType?>;base64,<?=$imageData?>" alt="<?=$imageName?>">
-                        <div class="adminName" id="<?=$adminsID?>"><?=$adminsName?></div>
-                    </div>
-                    <?php }} ?>
+            <div class="wrapper-content div7">
+                <div class="title-wrapper">
+                    <h2>Declare Winners</h2>
                 </div>
+                <div class="table-wrapper">
+                    <div class="table-content">
+                        <h3>Month:</h3>
+                        <select id="monthDrop" class="inputs" name="monthDrop">
+                            <option value="1">January</option>
+                            <option value="2">February</option>
+                            <option value="3">March</option>
+                            <option value="4">April</option>
+                            <option value="5">May</option>
+                            <option value="6">June</option>
+                            <option value="7">July</option>
+                            <option value="8">August</option>
+                            <option value="9">September</option>
+                            <option value="10">October</option>
+                            <option value="11">November</option>
+                            <option value="12">December</option>
+                        </select>
+                        <h3>Overall:</h3>
+                        <select id="overallDrop" class="inputs" name="overallDrop">
+                            <?php $stmt1 = $_SESSION["conn"]->query("SELECT `user_id`, `username` FROM `users` WHERE `verified` = 1 ORDER BY `pointsYear` DESC"); 
+                                    $rowOverall = mysqli_num_rows($stmt1);
+                                if ($rowOverall > 0) {
+                                    while ($rowOverall = mysqli_fetch_array($stmt1)) {
+                                        $ID = $rowOverall["user_ID"];
+                                        $username = $rowOverall["username"];?>
+                            <option value="<?=$ID?>"><?=$username?></option>
+                            <?php }} else {?>
+                            <option value="0">No users found</option>
+                            <?php } ?>
+                        </select>
+                    </div>
+
+                    <div class="table-content">
+                        <h3>Yabai:</h3>
+                        <select id="yabaiDrop" class="inputs" name="yabaiDrop">
+                            <?php $stmt2 = $_SESSION["conn"]->query("SELECT `user_id`, `username` FROM `users` WHERE `league` = `Yabai` AND `verified` = 1 ORDER BY `pointsYear` DESC"); 
+                                    $rowYabai = mysqli_num_rows($stmt2);
+                                if ($rowYabai > 0) {
+                                    while ($rowYabai = mysqli_fetch_array($stmt2)) {
+                                        $ID = $rowYabai["user_ID"];
+                                        $username = $rowYabai["username"];?>
+                            <option value="<?=$ID?>"><?=$username?></option>
+                            <?php }} else {?>
+                            <option value="0">No users found</option>
+                            <?php } ?>
+                        </select>
+                    </div>
+
+                    <div class="table-content">
+                        <h3>Hayai:</h3>
+                        <select id="hayaiDrop" class="inputs" name="hayaiDrop">
+                            <?php $stmt3 = $_SESSION["conn"]->query("SELECT `user_id`, `username` FROM `users` WHERE `league` = `Hayai` AND `verified` = 1 ORDER BY `pointsYear` DESC"); 
+                                    $rowHayai = mysqli_num_rows($stmt3);
+                                if ($rowHayai > 0) {
+                                    while ($rowHayai = mysqli_fetch_array($stmt3)) {
+                                        $ID = $rowHayai["user_ID"];
+                                        $username = $rowHayai["username"];?>
+                            <option value="<?=$ID?>"><?=$username?></option>
+                            <?php }} else {?>
+                            <option value="0">No users found</option>
+                            <?php } ?>
+                        </select>
+                    </div>
+
+                    <div class="table-content">
+                        <h3>Futsuu:</h3>
+                        <select id="futsuuDrop" class="inputs" name="futsuuDrop">
+                            <?php $stmt4 = $_SESSION["conn"]->query("SELECT `user_id`, `username` FROM `users` WHERE `league` = `Futsuu` AND `verified` = 1 ORDER BY `pointsYear` DESC"); 
+                                    $rowFutsuu = mysqli_num_rows($stmt4);
+                                if ($rowFutsuu > 0) {
+                                    while ($rowFutsuu = mysqli_fetch_array($stmt4)) {
+                                        $ID = $rowFutsuu["user_ID"];
+                                        $username = $rowFutsuu["username"];?>
+                            <option value="<?=$ID?>"><?=$username?></option>
+                            <?php }} else {?>
+                            <option value="0">No users found</option>
+                            <?php } ?>
+                        </select>
+                    </div>
+
+                    <div class="table-content">
+                        <h3>Gorogoro:</h3>
+                        <select id="goroDrop" class="inputs" name="goroDrop">
+                            <?php $stmt5 = $_SESSION["conn"]->query("SELECT `user_id`, `username` FROM `users` WHERE `league` = `Gorogoro` AND `verified` = 1 ORDER BY `pointsYear` DESC"); 
+                                    $rowGorogoro = mysqli_num_rows($stmt5);
+                                if ($rowGorogoro > 0) {
+                                    while ($rowGorogoro = mysqli_fetch_array($stmt5)) {
+                                        $ID = $rowGorogoro["user_ID"];
+                                        $username = $rowGorogoro["username"];?>
+                            <option value="<?=$ID?>"><?=$username?></option>
+                            <?php }} else {?>
+                            <option value="0">No users found</option>
+                            <?php } ?>
+                        </select>
+                    </div>
+                </div>
+                <div class="button-wrapper">
+                    <div class="buttons" onclick="setLeaderboard()">Set leaderboard</div>
+                </div>
+                <div id="leaderboardResult"></div>
             </div>
 
             <div class="divider div8"></div>
@@ -306,6 +409,38 @@ $sql3 = "SELECT * FROM `challenges`";
                 console.log(event.clipboardData.getData("text"));
             }
         });
+
+        function setLeaderboard() {
+            var month = $("#monthDrop"),val();
+            var overall = $("#overallDrop").val();
+            var overallName = $("#overallDrop").text;
+            console.log(overallName);
+            
+            var yabai = $("#yabaiDrop").val();
+            var hayai = $("#hayaiDrop").val();
+            var futsuu = $("#futsuuDrop").val();
+            var goro = $("#goroDrop").val();
+
+            $.ajax({
+                url: "php/process-setLeaderboard.php",
+                method: "post",
+                data: {
+                    month:month,
+                    overall:overall,
+                    yabai:yabai,
+                    hayai:hayai,
+                    futsuu:futsuu,
+                    goro:goro
+                },
+                success:function(result) {
+                    $("#leaderboardResult").html(result);
+                    setTimeout(clearLeaderboard, 3000);
+                }
+            })
+        }
+        function clearLeaderbaord() {
+            $("#leaderboardResult").html("");
+        }
 
         //randomly generates a otp, posts it to the database, and then passes the otp to the otp span
         function createOTP() {
