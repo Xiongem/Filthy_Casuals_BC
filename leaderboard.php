@@ -117,23 +117,27 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
             <div class="row">
                 <h3 class="label">Overall:</h3>
                 <h3 class="name"><?=$overallName?></h3>
-                <ion-icon class="icon" name="cog"></ion-icon>
+                <ion-icon size="large" class="icon" name="cog"></ion-icon>
             </div>
             <div class="row">
                 <h3 class="label">Yabai:</h3>
                 <h3 class="name"><?=$yabaiName?></h3>
+                <ion-icon size="large" class="icon" name="cog"></ion-icon>
             </div>
             <div class="row">
                 <h3 class="label">Hayai:</h3>
                 <h3 class="name"><?=$hayaiName?></h3>
+                <ion-icon size="large" class="icon" name="cog"></ion-icon>
             </div>
             <div class="row">
                 <h3 class="label">Futsuu:</h3>
                 <h3 class="name"><?=$futsuuName?></h3>
+                <ion-icon size="large" class="icon" name="cog"></ion-icon>
             </div>
             <div class="row">
                 <h3 class="label">Gorogoro:</h3>
                 <h3 class="name"><?=$goroName?></h3>
+                <ion-icon size="large" class="icon" name="cog"></ion-icon>
             </div>
         </div>
         <?php }
