@@ -45,6 +45,59 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                 while($row = mysqli_fetch_assoc($stmt)) {
                     $rowID = $row["row_id"];
                     $month = $row["month"];
+                        switch ($month) {
+                            case 1:
+                                $month = "January";
+                                break;
+                            
+                            case 2:
+                                $month = "February";
+                                break;
+                            
+                            case 3:
+                                $month = "March";
+                                break;
+
+                            case 4:
+                                $month = "April";
+                                break;
+
+                            case 5:
+                                $month = "May";
+                                break;
+
+                            case 6:
+                                $month = "June";
+                                break;
+
+                            case 7:
+                                $month = "July";
+                                break;
+
+                            case 8:
+                                $month = "August";
+                                break;
+
+                            case 9:
+                                $month = "September";
+                                break;
+
+                            case 10:
+                                $month = "October";
+                                break;
+
+                            case 11:
+                                $month = "November";
+                                break;
+
+                            case 12:
+                                $month = "December";
+                                break;
+                            
+                            default:
+                                $month;
+                                break;
+                        }
                     $year = $row["year"];
                     $overallID = $row["overall_id"];
                     $overallName = $row["overall_name"];
@@ -59,7 +112,7 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                 ?>
         <div class="ranking-wrapper" id="<?=$rowID?>">
             <div class="title-wrapper">
-                <h2><?=$month?> <?=$year?> Leaders</h2>
+                <h2><?=$month?> 20<?=$year?> Leaders</h2>
             </div>
             <div class="row">
                 <h3>Overall:</h3>
