@@ -252,7 +252,7 @@ a {
         width: 100%;
     }
     .table-content h3 {
-        justify-content: center;
+        justify-self: center;
     }
 }
 /** ####################### *//** ####################### *//** ####################### */
