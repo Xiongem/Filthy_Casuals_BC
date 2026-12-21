@@ -416,7 +416,7 @@ $sql3 = "SELECT * FROM `challenges`";
         function setLeaderboard() {
             var month = $("#monthDrop").val();
             var overall = $("#overallDrop").val();
-            var overallName = $("#overallDrop").text;
+            var overallName = $("#overallDrop").text();
             console.log(overallName);
             
             // var yabai = $("#yabaiDrop").val();
