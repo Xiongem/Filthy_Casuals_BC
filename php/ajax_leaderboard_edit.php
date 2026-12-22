@@ -67,7 +67,10 @@ switch ($month) {
 }
 ?>
 
-<h3>Change Winner of <?=$league?> League for <?=$monthName?>, 20<?=$year?></h3>
+<div class="title-wrapper">
+    <h3>Change Winner of <?=$league?> League for <?=$monthName?>, 20<?=$year?></h3>
+</div>
+
 <select id="leaderDrop" class="inputs">
 <?php switch ($league) {
     case 'overall':
