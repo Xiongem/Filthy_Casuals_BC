@@ -71,6 +71,7 @@
     }
     .button-wrapper {
         width: 100%;
+        margin: 0 1em;
     }
     .key-wrapper {
         /* display: flex;
