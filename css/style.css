@@ -20,6 +20,11 @@
         --futsuu: #9fc5e8;
         --hayai: #d9d2e9;
         --yabai: #f4cccc;
+
+        --star: gold;
+        --thumb: rgb(0, 162, 255);
+        --heart: rgb(251, 142, 160);
+        --upvote: green;
     } 
     :root.dark1 {
         /* silver */
@@ -40,6 +45,11 @@
         --futsuu: #9fc5e8;
         --hayai: #d9d2e9;
         --yabai: #f4cccc;
+
+        --star: gold;
+        --thumb: rgb(0, 162, 255);
+        --heart: rgb(251, 142, 160);
+        --upvote: green;
     }
     :root.dark2 { 
         /* purple */
@@ -60,6 +70,11 @@
         --futsuu: #9fc5e8;
         --hayai: #d9d2e9;
         --yabai: #f4cccc;
+
+        --star: gold;
+        --thumb: rgb(0, 162, 255);
+        --heart: rgb(251, 142, 160);
+        --upvote: green;
     }
     
     /* :root.light1 { 

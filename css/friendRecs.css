@@ -1,191 +1,91 @@
 @media only screen and (min-width: 200px) {
-    .button-wrapper {
+    /* The switch - the box around the slider */
+    .switch {
         position: relative;
+        display: inline-block;
+        width: 60px;
+        height: 34px;
     }
-    .earned-points-wrapper {
+
+    /* Hide default HTML checkbox */
+    .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    /* The slider */
+    .slider {
         position: absolute;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        width: 100%;
-        padding: 0.5em 0;
-    }
-    .labels {
-        margin: 0 1em;
-    }
-    .labels, .points {
-        font-size: 24px;
-    }
-    .wrapper {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        width: 100%;
-    }
-    .rec-input-button {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        margin: 0 1em;
-    }
-    .rec-wrapper {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        width: 90%;
-
-        background-color: var(--background);
-        border-radius: 12px;
-        border: 3px solid var(--secondary-light);
-        margin: 1em 0;
-    }
-    .name {
-        width: 100%;
-        text-align: center;
-        color: var(--accent);
-        padding: 0.5em 0;
-        border-radius: 8px 8px 0 0;
-    }
-    .read-wrapper {
-        display: grid;
-        grid-template-columns: 10% 45% 45%;
-        width: 100%;
-        min-height: 3em;
-        padding: 0.5em 1em;
-        border-top: 1px solid var(--secondary-light);
-        overflow-wrap: break-word;
-    }
-    .read-wrapper:hover {
-        color: var(--secondary-light);
         cursor: pointer;
-    }
-    .read-wrapper:nth-child(odd) {
-        background-color: var(--alt-rows);
-        color: var(--alt-rows-text);
-    }
-    .rank {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-    .info-wrapper {
-        display: flex;
-        flex-direction: column;
-        /* justify-content: center; */
-        align-items: center;
-        padding: 0 0.3em;
-        overflow-wrap: break-word;
-    }
-    .info {
-        text-align: center;
-        overflow-wrap: normal;
-        overflow-wrap: break-word;
-        word-break: break-all;
-        hyphens: auto;
-    }
-    .label {
-        text-decoration: underline;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        -webkit-transition: .4s;
+        transition: .4s;
     }
 
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 26px;
+        width: 26px;
+        left: 4px;
+        bottom: 4px;
+        background-color: white;
+        -webkit-transition: .4s;
+        transition: .4s;
+    }
 
-    .rec-form, .rec-form-inputs {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        width: 100%;
-        margin: 1em 0;
+    input:checked + .slider {
+        background-color: #2196F3;
     }
-    .rec-form-title {
-        text-align: center;
-        width: 100%;
-    }
-    .rec-row {
-        display: grid;
-        /* grid-template-areas: 
-        "number title"
-        "number author"; */
-        grid-template-columns: 10% 90%;
-        /* grid-template-rows: 50% 50%; */
-        width: 100%;
-        height: fit-content;
-        padding: 0.5em 0;
-        border-top: 1px solid var(--secondary-light);
-    }
-    .rec-item {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        width: 100%;
-        padding: 0 0.3em;
-    }
-    /* .number {
-        grid-area: number;
-        grid-row: span 2;
-    } */
-    .author, .title {
-        width: 100%;
-    }
-    /* .title {
-        grid-area: title;
-    }
-    .author {
-        grid-area: author;
-    } */
 
-    .popup-wrapper-friendRec {
-        display: flex;
-        justify-content: center;
-        width: 100%;
-        padding-top: 3em;
+    input:focus + .slider {
+        box-shadow: 0 0 1px #2196F3;
     }
+
+    input:checked + .slider:before {
+        -webkit-transform: translateX(26px);
+        -ms-transform: translateX(26px);
+        transform: translateX(26px);
+    }
+
+    /* Rounded sliders */
+    .slider.round {
+        border-radius: 34px;
+    }
+
+    .slider.round:before {
+        border-radius: 50%;
+    }
+
 }
 /** ####################### *//** ####################### *//** ####################### */
 /** ####################### *//** ####################### *//** ####################### */
 /** ####################### *//** ####################### *//** ####################### */
 
 @media only screen and (min-width: 601px) {
-    .rec-input-button {
-        margin: 0 2em;
-    }
+
 }
 /** ####################### *//** ####################### *//** ####################### */
 /** ####################### *//** ####################### *//** ####################### */
 /** ####################### *//** ####################### *//** ####################### */
 
 @media only screen and (min-width: 1024px) {
-    .wrapper {
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        justify-content: center;
-        align-items: flex-start;
-        gap: 2em;
-        padding: 1em;
-    }
-    .rec-wrapper {
-        justify-self: center;
-        /* align-self: center; */
-    }
-    .rec-input-button {
-        margin: 0 3em;
-    }
+
 }
-/* @media only screen and (max-height: 800px) {
-    .popup-container {
-        width: 80%;
-    }
-    .rec-form-inputs {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        grid-template-rows: repeat(2, 1fr);
-    }
-    .rec-row {
-        padding: 0.5em;
-        margin: 0.5em;
-        border: none;
-    }
+.star {
+    color: var(--star);
 }
-.buttons {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-} */
+.thumb {
+    color: var(--thumb);
+}
+.heart {
+    color: var(--heart);
+}
+.upvote {
+    color: var(--upvote);
+}
