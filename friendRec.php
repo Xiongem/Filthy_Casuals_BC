@@ -114,8 +114,36 @@ $genre = array("fiction", "nonfiction", "short_story", "fanfic", "poetry", "nove
         }
 
         function toggleGenre() {
-            if ($('#genre').is(':checked')) {
+            var userID = <?=$userID?>;
 
+            if ($('#genre').is(':checked')) {
+                var toggle = "checked";
+
+                $.ajax ({
+                    url: "php/toggleGenre.php",
+                    method: "post",
+                    data: {
+                        userID:userID,
+                        toggle:toggle
+                    },
+                    success:function(result) {
+                        console.log(result);
+                    }
+                })
+            } else {
+                var toggle = "unchecked";
+
+                $.ajax ({
+                    url: "php/toggleGenre.php",
+                    method: "post",
+                    data: {
+                        userID:userID,
+                        toggle:toggle
+                    },
+                    success:function(result) {
+                        console.log(result);
+                    }
+                })
             }
         }
 
