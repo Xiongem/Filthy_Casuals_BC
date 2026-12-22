@@ -197,7 +197,7 @@ switch ($month) {
 </div>
 <script>
     function updateLeaderboard() {
-        var league = <?=$league?>;
+        var league = "<?=$league?>";
         var newWinner = $("#leaderDrop").val();
         var month = <?=$month?>;
         var year = <?=$year?>;
