@@ -79,6 +79,7 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
         grid-template-rows: auto;
+        row-gap: 8px;
         align-items: center;
         width: 90%;
         margin: 1em;
@@ -90,8 +91,11 @@
         width: 100%;
     }
     .search-wrapper {
-        display: flex;
-        justify-content: space-evenly;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+        row-gap: 8px;
+        width: 90%;
     }
 }
 /** ####################### *//** ####################### *//** ####################### */
