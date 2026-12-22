@@ -73,12 +73,13 @@
         width: 100%;
         align-items: center;
     }
-    .key {
+    .key-wrapper {
         display: flex;
         flex-direction: row;
         justify-content: space-evenly;
         align-items: center;
         width: 100%;
+        margin: 1em;
     }
     .key-content {
         display: flex;

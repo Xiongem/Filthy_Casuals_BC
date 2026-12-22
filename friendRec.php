@@ -43,7 +43,7 @@ $genre = array("fiction", "nonfiction", "short_story", "fanfic", "poetry", "nove
         <div class="button-wrapper">
             <div class="buttons">Set Recs</div>
         </div>
-        <div class="key">
+        <div class="key-wrapper">
             <div class="key-content">
                 <ion-icon class="star" name="star" size="large"></ion-icon>
                 <p>=</p>
