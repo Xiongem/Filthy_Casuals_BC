@@ -69,6 +69,9 @@
         align-items: center;
         width: 100%;
     }
+    .button-wrapper {
+        width: 100%;
+    }
     .key {
         display: flex;
         flex-direction: row;
