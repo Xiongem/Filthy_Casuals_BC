@@ -35,6 +35,17 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 </head>
 <body id="body">
+    <div class="popup-wrapper hide" id="editPopup">
+        <div class="popup-container">
+            <div class="close-wrapper">
+                <ion-icon name="close" onclick="closeLeaderboardEdit()"></ion-icon>
+            </div>
+            <!--//! AJAX DISPLAYED CONTENT -->
+            <div class="popup-content" id="leaderboardEditResult">
+                <div class="loader" id="loader"></div>
+            </div>
+        </div>
+    </div>
     <header>
         <?= makeNav() ?>
     </header>
@@ -117,27 +128,37 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
             <div class="row">
                 <h3 class="label">Overall:</h3>
                 <h3 class="name"><?=$overallName?></h3>
-                <ion-icon size="large" class="icon" name="cog"></ion-icon>
+                <?php if ($admin == 1) { ?>
+                    <ion-icon size="large" class="icon" name="cog" onclick="showLeaderboardEdit('overall', $month, $year)"></ion-icon>
+                <?php } ?>
             </div>
             <div class="row">
                 <h3 class="label">Yabai:</h3>
                 <h3 class="name"><?=$yabaiName?></h3>
-                <ion-icon size="large" class="icon" name="cog"></ion-icon>
+                <?php if ($admin == 1) { ?>
+                    <ion-icon size="large" class="icon" name="cog" onclick="showLeaderboardEdit('yabai', $month, $year)"></ion-icon>
+                <?php } ?>
             </div>
             <div class="row">
                 <h3 class="label">Hayai:</h3>
                 <h3 class="name"><?=$hayaiName?></h3>
-                <ion-icon size="large" class="icon" name="cog"></ion-icon>
+                <?php if ($admin == 1) { ?>
+                    <ion-icon size="large" class="icon" name="cog" onclick="showLeaderboardEdit('hayai', $month, $year)"></ion-icon>
+                <?php } ?>
             </div>
             <div class="row">
                 <h3 class="label">Futsuu:</h3>
                 <h3 class="name"><?=$futsuuName?></h3>
-                <ion-icon size="large" class="icon" name="cog"></ion-icon>
+                <?php if ($admin == 1) { ?>
+                    <ion-icon size="large" class="icon" name="cog" onclick="showLeaderboardEdit('futsuu', $month, $year)"></ion-icon>
+                <?php } ?>
             </div>
             <div class="row">
                 <h3 class="label">Gorogoro:</h3>
                 <h3 class="name"><?=$goroName?></h3>
-                <ion-icon size="large" class="icon" name="cog"></ion-icon>
+                <?php if ($admin == 1) { ?>
+                    <ion-icon size="large" class="icon" name="cog" onclick="showLeaderboardEdit('goro', $month, $year)"></ion-icon>
+                <?php } ?>
             </div>
         </div>
         <?php }
@@ -146,6 +167,33 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
             <h1>No winners yet. Check back later!</h1>
         </div>
         <?php } ?>
+    <script>
+        function showLeaderboardEdit(league, month, year) {
+            $("#editPopup").css({"display": "flex"});
+            var editPopup = document.getElementById("editPopup");
+            editPopup.scrollIntoView();
+            setTimeout(hideBackground, 500);
+
+            $.ajax ({
+                url: "php/ajax_leaderboard_edit.php",
+                method: "post",
+                data: {
+                    league:league,
+                    month:month,
+                    year:year
+                },
+                success:function(result) {
+                    $("loader").hide();
+                    $("#leaderboardEditResult").html(result);
+                }
+            })
+        }
+        function closeLeaderboardEdit() {
+            $("#editPopup").hide();
+            $("#body").css({"height": "unset", "overflow": "unset"});
+            location.reload(true);
+        }
+    </script>
 <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
 <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
 </body>
