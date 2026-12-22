@@ -95,7 +95,7 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
         grid-template-rows: auto;
-        row-gap: 0.5em;
+        row-gap: 1em;
         width: 90%;
     }
     #genreToggle {
