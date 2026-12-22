@@ -15,6 +15,8 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
     $result = $_SESSION["conn"]->query($sql);
     $user = $result->fetch_assoc();
         $admin = $user["admin"];
+
+$genre = array("fiction", "nonfiction", "short_story", "fanfic", "poetry", "novella", "academic", "young_adult", "comic", "other");
 ?>
 
 <!DOCTYPE html>
@@ -37,44 +39,47 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
     <header>
         <?= makeNav() ?>
     </header>
-    <div class="button-wrapper">
-        <div class="buttons">Set Recs</div>
+    <div class="wrapper">
+        <div class="button-wrapper">
+            <div class="buttons">Set Recs</div>
+        </div>
+        <div class="key">
+            <div class="key-content">
+                <ion-icon class="star" name="star" size="large"></ion-icon>
+                <p>= # of times read</p>
+            </div>
+            <div class="key-content">
+                <ion-icon class="thumb" name="thumbs-up" size="large"></ion-icon>
+                <p>= # of times liked</p>
+            </div>
+            <div class="key-content">
+                <ion-icon class="heart" name="heart" size="large"></ion-icon>
+                <p>= # of times loved</p>
+            </div>
+            <div class="key-content">
+                <ion-icon class="upvote" name="arrow-up-circle" size="large"></ion-icon>
+                <p>= # of times upvoted</p>
+            </div>
+        </div>
+        <div class="search-wrapper">
+            <div class="search-content">
+                <h3>Search Titles:</h3>
+                <input class="inputs searchRecs" id="searchTitles" onkeyup="search('title', this.value)">
+            </div>
+            <div class="search-content">
+                <h3>Search Authors:</h3>
+                <input class="inputs searchRecs" id="searchAuthors" onkeyup="search('author', this.value)">
+            </div>
+            <div class="search-content">
+                <h3>Sort by Genre:</h3>
+                <label class="switch">
+                    <input type="checkbox" onchange="toggleSort()">
+                    <span class="slider round"></span>
+                </label>
+            </div>
+        </div>
     </div>
-    <div class="key">
-        <div class="key-content">
-            <ion-icon class="star" name="star" size="large"></ion-icon>
-            <p>= # of times read</p>
-        </div>
-        <div class="key-content">
-            <ion-icon class="thumb" name="thumbs-up" size="large"></ion-icon>
-            <p>= # of times liked</p>
-        </div>
-        <div class="key-content">
-            <ion-icon class="heart" name="heart" size="large"></ion-icon>
-            <p>= # of times loved</p>
-        </div>
-        <div class="key-content">
-            <ion-icon class="upvote" name="arrow-up-circle" size="large"></ion-icon>
-            <p>= # of times upvoted</p>
-        </div>
-    </div>
-    <div class="search-wrapper">
-        <div class="search-content">
-            <h3>Search Titles:</h3>
-            <input class="inputs searchRecs" id="searchTitles" onkeyup="search('title', this.value)">
-        </div>
-        <div class="search-content">
-            <h3>Search Authors:</h3>
-            <input class="inputs searchRecs" id="searchAuthors" onkeyup="search('author', this.value)">
-        </div>
-        <div class="search-content">
-            <h3>Sort by Genre:</h3>
-            <label class="switch">
-                <input type="checkbox" onchange="toggleSort()">
-                <span class="slider round"></span>
-            </label>
-        </div>
-    </div>
+    
     <script>
         
     </script>
