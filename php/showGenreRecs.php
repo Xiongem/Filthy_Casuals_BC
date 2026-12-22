@@ -15,7 +15,7 @@ if (isset($_SESSION["user_id"])) {
 }
 
 $admin = $_SESSION["admin"];
-$ID = $_POST["user_id"];
+$ID = $_POST["userID"];
 
 
 // foreach ($genre as $value) {
