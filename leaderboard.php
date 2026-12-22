@@ -129,35 +129,35 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                 <h3 class="label">Overall:</h3>
                 <h3 class="name"><?=$overallName?></h3>
                 <?php if ($admin == 1) { ?>
-                    <ion-icon size="large" class="icon" name="cog" onclick="showLeaderboardEdit('overall', $month, $year)"></ion-icon>
+                    <ion-icon size="large" class="icon" name="cog" onclick="showLeaderboardEdit('overall', <?=$month?>, <?=$year?>)"></ion-icon>
                 <?php } ?>
             </div>
             <div class="row">
                 <h3 class="label">Yabai:</h3>
                 <h3 class="name"><?=$yabaiName?></h3>
                 <?php if ($admin == 1) { ?>
-                    <ion-icon size="large" class="icon" name="cog" onclick="showLeaderboardEdit('yabai', $month, $year)"></ion-icon>
+                    <ion-icon size="large" class="icon" name="cog" onclick="showLeaderboardEdit('yabai', <?=$month?>, <?=$year?>)"></ion-icon>
                 <?php } ?>
             </div>
             <div class="row">
                 <h3 class="label">Hayai:</h3>
                 <h3 class="name"><?=$hayaiName?></h3>
                 <?php if ($admin == 1) { ?>
-                    <ion-icon size="large" class="icon" name="cog" onclick="showLeaderboardEdit('hayai', $month, $year)"></ion-icon>
+                    <ion-icon size="large" class="icon" name="cog" onclick="showLeaderboardEdit('hayai', <?=$month?>, <?=$year?>)"></ion-icon>
                 <?php } ?>
             </div>
             <div class="row">
                 <h3 class="label">Futsuu:</h3>
                 <h3 class="name"><?=$futsuuName?></h3>
                 <?php if ($admin == 1) { ?>
-                    <ion-icon size="large" class="icon" name="cog" onclick="showLeaderboardEdit('futsuu', $month, $year)"></ion-icon>
+                    <ion-icon size="large" class="icon" name="cog" onclick="showLeaderboardEdit('futsuu', <?=$month?>, <?=$year?>)"></ion-icon>
                 <?php } ?>
             </div>
             <div class="row">
                 <h3 class="label">Gorogoro:</h3>
                 <h3 class="name"><?=$goroName?></h3>
                 <?php if ($admin == 1) { ?>
-                    <ion-icon size="large" class="icon" name="cog" onclick="showLeaderboardEdit('goro', $month, $year)"></ion-icon>
+                    <ion-icon size="large" class="icon" name="cog" onclick="showLeaderboardEdit('goro', <?=$month?>, <?=$year?>)"></ion-icon>
                 <?php } ?>
             </div>
         </div>
