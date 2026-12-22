@@ -74,7 +74,7 @@ $genre = array("fiction", "nonfiction", "short_story", "fanfic", "poetry", "nove
                 <h3>Search Authors:</h3>
                 <input class="inputs searchRecs" id="searchAuthors" onkeyup="search('author', this.value)">
             </div>
-            <div class="search-content">
+            <div class="search-content" id="genreToggle">
                 <h3>Sort by Genre:</h3>
                 <label class="switch">
                     <input type="checkbox" onchange="toggleSort()">
