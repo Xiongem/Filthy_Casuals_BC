@@ -58,51 +58,51 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                     $month = $row["month"];
                         switch ($month) {
                             case 1:
-                                $month = "January";
+                                $monthName = "January";
                                 break;
                             
                             case 2:
-                                $month = "February";
+                                $monthName = "February";
                                 break;
                             
                             case 3:
-                                $month = "March";
+                                $monthName = "March";
                                 break;
 
                             case 4:
-                                $month = "April";
+                                $monthName = "April";
                                 break;
 
                             case 5:
-                                $month = "May";
+                                $monthName = "May";
                                 break;
 
                             case 6:
-                                $month = "June";
+                                $monthName = "June";
                                 break;
 
                             case 7:
-                                $month = "July";
+                                $monthName = "July";
                                 break;
 
                             case 8:
-                                $month = "August";
+                                $monthName = "August";
                                 break;
 
                             case 9:
-                                $month = "September";
+                                $monthName = "September";
                                 break;
 
                             case 10:
-                                $month = "October";
+                                $monthName = "October";
                                 break;
 
                             case 11:
-                                $month = "November";
+                                $monthName = "November";
                                 break;
 
                             case 12:
-                                $month = "December";
+                                $monthName = "December";
                                 break;
                             
                             default:
@@ -123,7 +123,7 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                 ?>
         <div class="ranking-wrapper" id="<?=$rowID?>">
             <div class="leaderboard-title-wrapper">
-                <h2><?=$month?> 20<?=$year?> Leaders</h2>
+                <h2><?=$monthName?> 20<?=$year?> Leaders</h2>
             </div>
             <div class="row">
                 <h3 class="label">Overall:</h3>
