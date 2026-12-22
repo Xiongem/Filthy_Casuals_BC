@@ -40,7 +40,7 @@
     }
 
     input:checked + .slider {
-        background-color: white;
+        background-color: rgb(93, 11, 11);
     }
 
     input:focus + .slider {
