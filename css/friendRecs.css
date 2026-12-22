@@ -80,13 +80,13 @@
         grid-template-columns: 1fr 1fr;
         grid-template-rows: auto;
         align-items: center;
-        width: 100%;
+        width: 90%;
         margin: 1em;
     }
     .key-content {
         display: flex;
         align-items: center;
-        justify-content: center;
+        justify-content: space-evenly;
         width: 100%;
     }
     .search-wrapper {
