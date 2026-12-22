@@ -46,22 +46,22 @@ $genre = array("fiction", "nonfiction", "short_story", "fanfic", "poetry", "nove
         <div class="key-wrapper">
             <div class="key-content">
                 <ion-icon class="star" name="star" size="large"></ion-icon>
-                <p>=</p>
+                <p> = </p>
                 <p># of times read</p>
             </div>
             <div class="key-content">
                 <ion-icon class="thumb" name="thumbs-up" size="large"></ion-icon>
-                <p>=</p>
+                <p> = </p>
                 <p># of times liked</p>
             </div>
             <div class="key-content">
                 <ion-icon class="heart" name="heart" size="large"></ion-icon>
-                <p>=</p>
+                <p> = </p>
                 <p># of times loved</p>
             </div>
             <div class="key-content">
                 <ion-icon class="upvote" name="arrow-up-circle" size="large"></ion-icon>
-                <p>=</p>
+                <p> = </p>
                 <p># of times upvoted</p>
             </div>
         </div>
