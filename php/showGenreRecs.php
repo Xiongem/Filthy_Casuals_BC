@@ -18,11 +18,11 @@ $admin = $_SESSION["admin"];
 $ID = $_POST["user_id"];
 
 
-foreach ($genre as $value) {
-    $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE genre = $value ORDER BY `title` DESC");
-        $row = mysqli_num_rows($fetch_query);
-        if($row>0) {
-            while($readHistory = mysqli_fetch_array($fetch_query)) {
+// foreach ($genre as $value) {
+//     $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE genre = $value ORDER BY `title` DESC");
+//         $row = mysqli_num_rows($fetch_query);
+//         if($row>0) {
+//             while($readHistory = mysqli_fetch_array($fetch_query)) {
 
-}
-        }}
+// }
+//         }}
