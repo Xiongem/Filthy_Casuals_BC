@@ -71,6 +71,7 @@
     }
     .button-wrapper {
         width: 100%;
+        align-items: center;
     }
     .key {
         display: flex;
