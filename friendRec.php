@@ -15,6 +15,7 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
     $result = $_SESSION["conn"]->query($sql);
     $user = $result->fetch_assoc();
         $admin = $user["admin"];
+        $genreState = $user["genre"];
 
 $genre = array("fiction", "nonfiction", "short_story", "fanfic", "poetry", "novella", "academic", "young_adult", "comic", "other");
 ?>
@@ -43,6 +44,7 @@ $genre = array("fiction", "nonfiction", "short_story", "fanfic", "poetry", "nove
         <div class="button-wrapper">
             <div class="buttons">Set Recs</div>
         </div>
+
         <div class="key-wrapper">
             <div class="key-content">
                 <ion-icon class="star" name="star" size="large"></ion-icon>
@@ -65,6 +67,7 @@ $genre = array("fiction", "nonfiction", "short_story", "fanfic", "poetry", "nove
                 <p># of times upvoted</p>
             </div>
         </div>
+
         <div class="search-wrapper">
             <div class="search-content">
                 <h3>Search Titles:</h3>
@@ -77,15 +80,64 @@ $genre = array("fiction", "nonfiction", "short_story", "fanfic", "poetry", "nove
             <div class="search-content" id="genreToggle">
                 <h3>Sort by Genre:</h3>
                 <label class="switch">
-                    <input type="checkbox" onchange="toggleSort()">
+                    <input type="checkbox" id="genre" onchange="toggleGenre()" <?php if ($genreState == 1) { ?> checked="checked" <?php } ?>>
                     <span class="slider round"></span>
                 </label>
             </div>
         </div>
+
+        <div class="table-wrapper" id="genreTable">
+            <!--//! AJAX DISPLAY CONTENT BELOW  -->
+            <div class="loader-small" id="loader"></div>
+        </div>
     </div>
     
     <script>
-        
+        $(document).ready(function() {
+            $("#loader").hide();
+            showGenreRecs();
+        });
+
+        function showGenreRecs() {
+            var userID = <?=$userID?>;
+
+            $.ajax ({
+                url: "php/showGenreRecs.php",
+                method: "post",
+                data: {
+                    userID:userID
+                },
+                success:function(result) {
+                    $("#genreTable").html(result);
+                }
+            })
+        }
+
+        function toggleGenre() {
+            if ($('#genre').is(':checked')) {
+
+            }
+        }
+
+        function search(area, value) {
+            var userID = <?=$userID?>;
+            var min_length = 0;
+            
+            if (value.length > min_length) {
+                $.ajax({
+                    url: "php/searchHistory.php",
+                    method: "post",
+                    data: {userID:userID,
+                            area:area,
+                            value:value},
+                    success:function(result) {
+                        $("#result").html(result);
+                    }
+                })
+            } else {
+                showGenreRecs();
+            }
+        }
     </script>
 <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
 <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
