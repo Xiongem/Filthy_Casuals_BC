@@ -95,10 +95,9 @@ if (isset($_POST["tag"])) {
 
 if (isset($_POST["diffDate"])) {
     $dateFinished = $_POST["dateFinished"];
-    $dateStarted = $_POST["dateStarted"];
 } else {
-    $dateFinished = $read["finishedDate"];
-    $dateStarted = $read["startedDate"];
+    $time = time();
+    $dateFinished = date("Y-m-d H:i", $time);
 }
 
 if (isset($_POST["ongoing"])) {
@@ -148,7 +147,7 @@ $stmt1 = $_SESSION["conn"] -> prepare("INSERT INTO `readHistory` (`user_id`,
                         $_POST["title"],
                         $_POST["author"],
                         $dateFinished,
-                        $dateStarted,
+                        $_POST["dateStarted"],
                         $pages,
                         $ongoing,
                         $fanfic,

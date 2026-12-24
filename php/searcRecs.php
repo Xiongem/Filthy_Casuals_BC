@@ -15,14 +15,11 @@ if (isset($_SESSION["user_id"])) {
 }
 
 $admin = $_SESSION["admin"];
-// $ID = $_POST["userID"];
+$genreState = $_POST["genre"];
 
+$searchArea = $_POST["area"];
+$searchValue = $_POST["value"];
 
-// foreach ($genre as $value) {
-//     $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE genre = $value ORDER BY `title` DESC");
-//         $row = mysqli_num_rows($fetch_query);
-//         if($row>0) {
-//             while($readHistory = mysqli_fetch_array($fetch_query)) {
+if ($genreState == 1) {
 
-// }
-//         }}
+}

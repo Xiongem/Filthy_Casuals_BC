@@ -86,7 +86,7 @@ $genre = array("fiction", "nonfiction", "short_story", "fanfic", "poetry", "nove
             </div>
         </div>
 
-        <div class="table-wrapper" id="genreTable">
+        <div class="table-wrapper" id="recTable">
             <!--//! AJAX DISPLAY CONTENT BELOW  -->
             <div class="loader-small" id="loader"></div>
         </div>
@@ -95,23 +95,8 @@ $genre = array("fiction", "nonfiction", "short_story", "fanfic", "poetry", "nove
     <script>
         $(document).ready(function() {
             $("#loader").hide();
-            showGenreRecs();
+            showRecs();
         });
-
-        function showGenreRecs() {
-            var userID = <?=$userID?>;
-
-            $.ajax ({
-                url: "php/showGenreRecs.php",
-                method: "post",
-                data: {
-                    userID:userID
-                },
-                success:function(result) {
-                    $("#genreTable").html(result);
-                }
-            })
-        }
 
         function toggleGenre() {
             var userID = <?=$userID?>;
@@ -147,23 +132,128 @@ $genre = array("fiction", "nonfiction", "short_story", "fanfic", "poetry", "nove
             }
         }
 
-        function search(area, value) {
-            var userID = <?=$userID?>;
-            var min_length = 0;
-            
-            if (value.length > min_length) {
-                $.ajax({
-                    url: "php/searchHistory.php",
+        //! ---------------------------
+        //! AJAX DISPLAY DATA FUNCTIONS
+        //! ---------------------------
+        if ($('#genre').is(':checked')) {
+            // IF USER HAS GENRE SORT TOGGLED ON
+            function showRecs() {
+                var userID = <?=$userID?>;
+                var genre = 1;
+
+                $.ajax ({
+                    url: "php/showRecs.php",
                     method: "post",
-                    data: {userID:userID,
-                            area:area,
-                            value:value},
+                    data: {
+                        userID:userID,
+                        genre:genre
+                    },
                     success:function(result) {
-                        $("#result").html(result);
+                        $("#recTable").html(result);
                     }
                 })
-            } else {
-                showGenreRecs();
+            }
+
+            function search(area, value) {
+                var userID = <?=$userID?>;
+                var min_length = 0;
+                var genre = 1;
+                
+                if (value.length > min_length) {
+                    $.ajax({
+                        url: "php/searcRecs.php",
+                        method: "post",
+                        data: {
+                            userID:userID,
+                            area:area,
+                            value:value,
+                            genre:genre
+                        },
+                        success:function(result) {
+                            $("#recTable").html(result);
+                        }
+                    })
+                } else {
+                    showRecs();
+                }
+            }
+
+            function selectRecTpye(sort) {
+                var userID = <?=$userID?>;
+                var genre = 1;
+
+                $.ajax ({
+                    url: "php/selectRecType.php",
+                    method: "post",
+                    data: {
+                        userID:userID,
+                        sort:sort,
+                        genre:genre
+                    },
+                    success:function(result) {
+                        $("#recTable").html(result);
+                    }
+                })
+            }
+        } else {
+            // IF USER HAS GENRE SORT TOGGLED OFF
+            function showRecs() {
+                var userID = <?=$userID?>;
+                var genre = 0;
+
+                $.ajax ({
+                    url: "php/showRecs.php",
+                    method: "post",
+                    data: {
+                        userID:userID,
+                        genre:genre
+                    },
+                    success:function(result) {
+                        $("#recTable").html(result);
+                    }
+                })
+            }
+
+            function search(area, value) {
+                var userID = <?=$userID?>;
+                var min_length = 0;
+                var genre = 0;
+                
+                if (value.length > min_length) {
+                    $.ajax({
+                        url: "php/searchRecs.php",
+                        method: "post",
+                        data: {
+                            userID:userID,
+                            area:area,
+                            value:value,
+                            genre:genre
+                        },
+                        success:function(result) {
+                            $("#recTable").html(result);
+                        }
+                    })
+                } else {
+                    showRecs();
+                }
+            }
+
+            function selectRecTpye(sort) {
+                var userID = <?=$userID?>;
+                var genre = 0;
+
+                $.ajax ({
+                    url: "php/selectRecType.php",
+                    method: "post",
+                    data: {
+                        userID:userID,
+                        sort:sort,
+                        genre:genre
+                    },
+                    success:function(result) {
+                        $("#recTable").html(result);
+                    }
+                })
             }
         }
     </script>
