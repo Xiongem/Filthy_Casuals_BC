@@ -26,17 +26,17 @@ if ($genreState == 1) {
     <div class="table-wrapper">
         <div class="table-row-genre table-head">
             <div class="table-header">
-                Title
+                <h2>Title</h2>
                 <ion-icon name="caret-down-outline"></ion-icon>
                 <ion-icon class="hide" name="caret-up-outline"></ion-icon>
             </div>
             <div class="table-header">
-                Author
+                <h2>Author</h2>Author
                 <ion-icon class="hide" name="caret-down-outline"></ion-icon>
                 <ion-icon name="caret-up-outline"></ion-icon>
             </div>
             <div class="table-header">
-                Recommender
+                <h2>Recommender</h2>
                 <ion-icon class="hide" name="caret-down-outline"></ion-icon>
                 <ion-icon name="caret-up-outline"></ion-icon>
             </div>
@@ -115,20 +115,20 @@ if ($genreState == 1) {
     <div class="table-wrapper">
         <div class="table-row table-head">
             <div class="table-column table-header">
-                Title
+                <h2>Title</h2>
                 <ion-icon name="caret-down-outline"></ion-icon>
                 <ion-icon class="hide" name="caret-up-outline"></ion-icon>
             </div>
             <div class="table-column table-header">
-                Author
+                <h2>Author</h2>
                 <ion-icon class="hide" name="caret-down-outline"></ion-icon>
                 <ion-icon name="caret-up-outline"></ion-icon>
             </div>
             <div class="table-column table-header">
-                Genre
+                <h2>Genre</h2>
             </div>
             <div class="table-column table-header">
-                Recommender
+                <h2>Recommender</h2>
                 <ion-icon class="hide" name="caret-down-outline"></ion-icon>
                 <ion-icon name="caret-up-outline"></ion-icon>
             </div>
