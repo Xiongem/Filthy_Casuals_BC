@@ -51,21 +51,21 @@ if ($genreState == 1) {
                 $row = mysqli_num_rows($fetch_query);
                 if($row>0) {
                     while($rec = mysqli_fetch_array($fetch_query)) {
-                        $recID = $row["rec_id"];
-                        $user_ID = $row["user_id"];
-                        $username = $row["username"];
-                        $title = $row["title"];
-                        $author = $row["author"];
-                        $url = $row["url"];
-                        $genre = $row["genre"];
-                        $readNum = $row["read_num"];
-                        $likeNum = $row["like_num"];
-                        $loveNum = $row["love_num"];
-                        $upvoteNum = $row["upvote_num"];
+                        $recID = $rec["rec_id"];
+                        $user_ID = $rec["user_id"];
+                        $username = $rec["username"];
+                        $title = $rec["title"];
+                        $author = $rec["author"];
+                        $url = $rec["url"];
+                        $genre = $rec["genre"];
+                        $readNum = $rec["read_num"];
+                        $likeNum = $rec["like_num"];
+                        $loveNum = $rec["love_num"];
+                        $upvoteNum = $rec["upvote_num"];
                         $upvote_check = false;
-                        if (isset($row["upvoted"])) {
-                            $upvoted = explode(",", $row["upvoted"]);
-                            if (isset($row["upvoted"])) {
+                        if (isset($rec["upvoted"])) {
+                            $upvoted = explode(",", $rec["upvoted"]);
+                            if (isset($rec["upvoted"])) {
                                 foreach ($upvoted as $name) {
                                     if ($userID == $name) {
                                         $upvote_check = true;
@@ -155,20 +155,20 @@ if ($genreState == 1) {
             $row = mysqli_num_rows($fetch_query);
             if($row>0) {
                 while($rec = mysqli_fetch_array($fetch_query)) {
-                    $recID = $row["rec_id"];
-                    $user_ID = $row["user_id"];
-                    $username = $row["username"];
-                    $title = $row["title"];
-                    $author = $row["author"];
-                    $url = $row["url"];
-                    $genre = $row["genre"];
-                    $readNum = $row["read_num"];
-                    $likeNum = $row["like_num"];
-                    $loveNum = $row["love_num"];
-                    $upvoteNum = $row["upvote_num"];
+                    $recID = $rec["rec_id"];
+                    $user_ID = $rec["user_id"];
+                    $username = $rec["username"];
+                    $title = $rec["title"];
+                    $author = $rec["author"];
+                    $url = $rec["url"];
+                    $genre = $rec["genre"];
+                    $readNum = $rec["read_num"];
+                    $likeNum = $rec["like_num"];
+                    $loveNum = $rec["love_num"];
+                    $upvoteNum = $rec["upvote_num"];
                     $upvote_check = false;
-                    $upvoted = explode(",", $row["upvoted"]);
-                        if (isset($row["upvoted"])) {
+                    $upvoted = explode(",", $rec["upvoted"]);
+                        if (isset($rec["upvoted"])) {
                             foreach ($upvoted as $name) {
                                 if ($userID == $name) {
                                     $upvote_check = true;
