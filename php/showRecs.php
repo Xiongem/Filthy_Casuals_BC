@@ -16,6 +16,10 @@ if (isset($_SESSION["user_id"])) {
     $userID = "none";
 }
 
+$sql = "SELECT * FROM `friendRecs`";
+    $result = $_SESSION["conn"]->query($sql);
+    $rec = $result->fetch_assoc();
+
 $admin = $_SESSION["admin"];
 $genreState = $_POST["genre"];
 
@@ -23,51 +27,51 @@ $genre = array("fiction", "nonfiction", "short_story", "fanfic", "poetry", "nove
 
 if ($genreState == 1) {
     ?>
-    <div class="table-wrapper">
-        <div class="table-row-genre table-head">
-            <div class="table-header">
-                <h2>Title</h2>
-                <ion-icon name="caret-down-outline"></ion-icon>
-                <ion-icon class="hide" name="caret-up-outline"></ion-icon>
-            </div>
-            <div class="table-header">
-                <h2>Author</h2>
-                <ion-icon class="hide" name="caret-down-outline"></ion-icon>
-                <ion-icon name="caret-up-outline"></ion-icon>
-            </div>
-            <div class="table-header">
-                <h2>Recommender</h2>
-                <ion-icon class="hide" name="caret-down-outline"></ion-icon>
-                <ion-icon name="caret-up-outline"></ion-icon>
-            </div>
+    <div class="table-row-genre table-head">
+        <div class="table-header">
+            <h2>Title</h2>
+            <ion-icon name="caret-down-outline"></ion-icon>
+            <ion-icon class="hide" name="caret-up-outline"></ion-icon>
         </div>
+        <div class="table-header">
+            <h2>Author</h2>
+            <ion-icon class="hide" name="caret-down-outline"></ion-icon>
+            <ion-icon name="caret-up-outline"></ion-icon>
+        </div>
+        <div class="table-header">
+            <h2>Recommender</h2>
+            <ion-icon class="hide" name="caret-down-outline"></ion-icon>
+            <ion-icon name="caret-up-outline"></ion-icon>
+        </div>
+    </div>
 <?php
-    foreach ($genre as $value) {
-        $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE genre = $value AND `year` = $year ORDER BY `title` DESC");
-            $row = mysqli_num_rows($fetch_query);
-            if($row>0) {
-                while($rec = mysqli_fetch_array($fetch_query)) {
-                    $recID = $row["rec_id"];
-                    $user_ID = $row["user_id"];
-                    $username = $row["username"];
-                    $title = $row["title"];
-                    $author = $row["author"];
-                    $url = $row["url"];
-                    $genre = $row["genre"];
-                    $readNum = $row["read_num"];
-                    $likeNum = $row["like_num"];
-                    $loveNum = $row["love_num"];
-                    $upvoteNum = $row["upvote_num"];
-                    $upvote_check = false;
-                    $upvoted = explode(",", $row["upvoted"]);
-                        if (isset($row["upvoted"])) {
-                            foreach ($upvoted as $name) {
-                                if ($userID == $name) {
-                                    $upvote_check = true;
+    if (isset($rec)) {
+        foreach ($genre as $value) {
+            $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE genre = $value AND `year` = $year ORDER BY `title` DESC");
+                $row = mysqli_num_rows($fetch_query);
+                if($row>0) {
+                    while($rec = mysqli_fetch_array($fetch_query)) {
+                        $recID = $row["rec_id"];
+                        $user_ID = $row["user_id"];
+                        $username = $row["username"];
+                        $title = $row["title"];
+                        $author = $row["author"];
+                        $url = $row["url"];
+                        $genre = $row["genre"];
+                        $readNum = $row["read_num"];
+                        $likeNum = $row["like_num"];
+                        $loveNum = $row["love_num"];
+                        $upvoteNum = $row["upvote_num"];
+                        $upvote_check = false;
+                        $upvoted = explode(",", $row["upvoted"]);
+                            if (isset($row["upvoted"])) {
+                                foreach ($upvoted as $name) {
+                                    if ($userID == $name) {
+                                        $upvote_check = true;
+                                    }
                                 }
                             }
-                        }
-                    ?>
+                        ?>
 
                 <div class="genre-row">
                     <?=$genre?>
@@ -105,59 +109,82 @@ if ($genreState == 1) {
                         </div>
                     </div>
                 </div>
-            </div>
                 <?php
                 }
             }
+        }
+    } else { ?>
+        <div class="table-row-genre table-head">
+            <div class="table-header">
+                <h2>Title</h2>
+                <ion-icon name="caret-down-outline"></ion-icon>
+                <ion-icon class="hide" name="caret-up-outline"></ion-icon>
+            </div>
+            <div class="table-header">
+                <h2>Author</h2>
+                <ion-icon class="hide" name="caret-down-outline"></ion-icon>
+                <ion-icon name="caret-up-outline"></ion-icon>
+            </div>
+            <div class="table-header">
+                <h2>Recommender</h2>
+                <ion-icon class="hide" name="caret-down-outline"></ion-icon>
+                <ion-icon name="caret-up-outline"></ion-icon>
+            </div>
+        </div>
+        <div class="table-row-genre">
+            No recommendations have been set.
+        </div>
+<?php
     }
 } else {
     ?>
-            <div class="table-row table-head">
-                <div class="table-column table-header">
-                    <h2>Title</h2>
-                    <ion-icon size="large" class="icon" name="caret-down-outline"></ion-icon>
-                    <ion-icon size="large" class="hide icon" name="caret-up-outline"></ion-icon>
-                </div>
-                <div class="table-column table-header">
-                    <h2>Author</h2>
-                    <ion-icon size="large" class="hide icon" name="caret-down-outline"></ion-icon>
-                    <ion-icon size="large" class="icon" name="caret-up-outline"></ion-icon>
-                </div>
-                <div class="table-column table-header">
-                    <h2>Genre</h2>
-                </div>
-                <div class="table-column table-header">
-                    <h2>Recommender</h2>
-                    <ion-icon size="large" class="hide icon" name="caret-down-outline"></ion-icon>
-                    <ion-icon size="large" class="icon" name="caret-up-outline"></ion-icon>
-                </div>
+        <div class="table-row table-head">
+            <div class="table-column table-header">
+                <h2>Title</h2>
+                <ion-icon size="large" class="icon" name="caret-down-outline"></ion-icon>
+                <ion-icon size="large" class="hide icon" name="caret-up-outline"></ion-icon>
             </div>
+            <div class="table-column table-header">
+                <h2>Author</h2>
+                <ion-icon size="large" class="hide icon" name="caret-down-outline"></ion-icon>
+                <ion-icon size="large" class="icon" name="caret-up-outline"></ion-icon>
+            </div>
+            <div class="table-column table-header">
+                <h2>Genre</h2>
+            </div>
+            <div class="table-column table-header">
+                <h2>Recommender</h2>
+                <ion-icon size="large" class="hide icon" name="caret-down-outline"></ion-icon>
+                <ion-icon size="large" class="icon" name="caret-up-outline"></ion-icon>
+            </div>
+        </div>
 <?php
-    $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` = $year ORDER BY `title` DESC");
-        $row = mysqli_num_rows($fetch_query);
-        if($row>0) {
-            while($rec = mysqli_fetch_array($fetch_query)) {
-                $recID = $row["rec_id"];
-                $user_ID = $row["user_id"];
-                $username = $row["username"];
-                $title = $row["title"];
-                $author = $row["author"];
-                $url = $row["url"];
-                $genre = $row["genre"];
-                $readNum = $row["read_num"];
-                $likeNum = $row["like_num"];
-                $loveNum = $row["love_num"];
-                $upvoteNum = $row["upvote_num"];
-                $upvote_check = false;
-                $upvoted = explode(",", $row["upvoted"]);
-                    if (isset($row["upvoted"])) {
-                        foreach ($upvoted as $name) {
-                            if ($userID == $name) {
-                                $upvote_check = true;
+    if (isset($rec)) {
+        $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` = $year ORDER BY `title` DESC");
+            $row = mysqli_num_rows($fetch_query);
+            if($row>0) {
+                while($rec = mysqli_fetch_array($fetch_query)) {
+                    $recID = $row["rec_id"];
+                    $user_ID = $row["user_id"];
+                    $username = $row["username"];
+                    $title = $row["title"];
+                    $author = $row["author"];
+                    $url = $row["url"];
+                    $genre = $row["genre"];
+                    $readNum = $row["read_num"];
+                    $likeNum = $row["like_num"];
+                    $loveNum = $row["love_num"];
+                    $upvoteNum = $row["upvote_num"];
+                    $upvote_check = false;
+                    $upvoted = explode(",", $row["upvoted"]);
+                        if (isset($row["upvoted"])) {
+                            foreach ($upvoted as $name) {
+                                if ($userID == $name) {
+                                    $upvote_check = true;
+                                }
                             }
                         }
-                    }
-            ?>
+                ?>
             <div class="table-row">
                 <div class="table-column">
                     <?=$title?>
@@ -197,5 +224,32 @@ if ($genreState == 1) {
             <?php
             }
         }
+    } else {
+        ?>
+        <div class="table-row table-head">
+            <div class="table-column table-header">
+                <h2>Title</h2>
+                <ion-icon size="large" class="icon" name="caret-down-outline"></ion-icon>
+                <ion-icon size="large" class="hide icon" name="caret-up-outline"></ion-icon>
+            </div>
+            <div class="table-column table-header">
+                <h2>Author</h2>
+                <ion-icon size="large" class="hide icon" name="caret-down-outline"></ion-icon>
+                <ion-icon size="large" class="icon" name="caret-up-outline"></ion-icon>
+            </div>
+            <div class="table-column table-header">
+                <h2>Genre</h2>
+            </div>
+            <div class="table-column table-header">
+                <h2>Recommender</h2>
+                <ion-icon size="large" class="hide icon" name="caret-down-outline"></ion-icon>
+                <ion-icon size="large" class="icon" name="caret-up-outline"></ion-icon>
+            </div>
+        </div>
+        <div class="table-row">
+            No recommendations have been set.
+        </div>
+<?php
+    }
 }
 
