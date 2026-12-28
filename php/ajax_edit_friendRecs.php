@@ -306,7 +306,7 @@ $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` =
         var userID = <?=$userID?>;
 
         $.ajax ({
-            url: "php/process-setFriendRecs.php"
+            url: "php/process-setFriendRecs.php",
             method: "post",
             data: {
                 userID:userID,
