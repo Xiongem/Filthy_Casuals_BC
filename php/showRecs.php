@@ -63,7 +63,8 @@ if ($genreState == 1) {
                         $loveNum = $row["love_num"];
                         $upvoteNum = $row["upvote_num"];
                         $upvote_check = false;
-                        $upvoted = explode(",", $row["upvoted"]);
+                        if (isset($row["upvoted"])) {
+                            $upvoted = explode(",", $row["upvoted"]);
                             if (isset($row["upvoted"])) {
                                 foreach ($upvoted as $name) {
                                     if ($userID == $name) {
@@ -71,6 +72,7 @@ if ($genreState == 1) {
                                     }
                                 }
                             }
+                        }
                         ?>
 
                 <div class="genre-row">
