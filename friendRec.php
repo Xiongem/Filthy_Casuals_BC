@@ -35,23 +35,12 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 </head>
 <body id="body">
-    <div class="popup-wrapper hide" id="editPopup">
-        <div class="popup-container-recs">
-            <div class="close-wrapper">
-                <ion-icon name="close" onclick="closeSetRecs()"></ion-icon>
-            </div>
-            <!--//! AJAX DISPLAYED CONTENT -->
-            <div class="popup-content" id="editResults">
-                <div class="loader" id="loader"></div>
-            </div>
-        </div>
-    </div>
     <header>
         <?= makeNav() ?>
     </header>
     <div class="wrapper">
         <div class="button-wrapper">
-            <div class="buttons" onclick="openSetRecs()">Set Recs</div>
+            <a href="editFriendRecs.php" class="buttons">Set Recs</a>
         </div>
 
         <div class="key-wrapper">
@@ -139,32 +128,6 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                     }
                 })
             }
-        }
-
-        function openSetRecs() {
-            $("#editPopup").css({"display": "flex"});
-            var editPopup = document.getElementById("editPopup");
-            editPopup.scrollIntoView();
-            setTimeout(hideBackground, 500);
-
-            var userID = <?=$userID?>;
-            $.ajax ({
-                url: "php/ajax_edit_friendRecs.php",
-                method: "post",
-                data: {
-                    userID:userID
-                },
-                success: function(result) {
-                    $("loader").hide();
-                    $("#editResults").html(result);
-                }
-            })
-        }
-        function closeSetRecs() {
-            $("#editPopup").hide();
-            $("#body").css({"height": "unset", "overflow": "unset"});
-            // location.reload(true);
-            // refreshData();
         }
 
         //! ---------------------------
