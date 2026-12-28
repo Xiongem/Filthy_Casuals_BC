@@ -188,7 +188,7 @@
 
 
     .rec-form {
-        width: 90%;
+        width: 100%;
     }
     .rec-form-title {
         margin: 1em 0;
@@ -229,10 +229,6 @@
         grid-column: span 1 / span 1;
         grid-row-start: 1;
     }
-
-    .rec-form {
-        width: 70%;
-    }
 }
 /** ####################### *//** ####################### *//** ####################### */
 /** ####################### *//** ####################### *//** ####################### */
@@ -240,10 +236,6 @@
 
 @media only screen and (min-width: 1024px) {
     .popup-container-recs {
-        width: 50%;
-    }
-
-    .rec-form {
         width: 50%;
     }
 }
