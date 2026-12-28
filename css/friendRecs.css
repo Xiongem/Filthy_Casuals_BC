@@ -201,6 +201,11 @@
         border-left: none;
     }
     .table-link {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: nowrap;
+        text-align: center;
         width: 100%;
         text-decoration: none;
     }
