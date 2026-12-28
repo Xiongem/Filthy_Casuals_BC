@@ -10,18 +10,25 @@ dbConnect();
 
 $userID = $_POST['userID'];
 
+$timezone = $_SESSION["timezone"];
+date_default_timezone_set("$timezone");
+
 $year = date('y');
 ?>
 
 <div class="rec-form-title">
     <h2>Update Friend Recommendations</h2>
 </div>
-<form class="rec-form" action="">
 
 <?php
 $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` = $year AND `user_id` = $userID");
         $row = mysqli_num_rows($fetch_query);
         if($row>0) {
+            ?>
+
+            <form class="rec-form" action="php/process-updateFriendRecs.php" method="post">
+
+    <?php
             $i == 0;
             while($rec = mysqli_fetch_array($fetch_query)) {
                 $recID = $row["rec_id"];
@@ -65,6 +72,7 @@ $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` =
             }
         } else {
             ?>
+            <form class="rec-form" action="php/process-setFriendRecs.php" method="post">
             <div class="rec-wrapper">
                 <h3>Recommendation 1:</h3>
                 <div class="rec-item">
