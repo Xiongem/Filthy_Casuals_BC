@@ -50,6 +50,9 @@ if ($genreState == 1) {
             $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `genre` = '$value' AND `year` = '$year' ORDER BY `title` DESC");
                 $row = mysqli_num_rows($fetch_query);
                 if($row>0) {
+                    if ($value == "short_story") {
+                        $value = "short story";
+                    }
                     ?>
                     <div class="genre-row">
                         <h2><?=$value?></h2>
