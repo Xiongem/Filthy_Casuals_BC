@@ -47,14 +47,14 @@ if ($genreState == 1) {
 <?php
     if (isset($rec)) {
         foreach ($genre as $value) {
-            ?>
-            <div class="genre-row">
-                <h2><?=$value?></h2>
-            </div>
-            <?php
             $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `genre` = '$value' AND `year` = '$year' ORDER BY `title` DESC");
                 $row = mysqli_num_rows($fetch_query);
                 if($row>0) {
+                    ?>
+                    <div class="genre-row">
+                        <h2><?=$value?></h2>
+                    </div>
+                    <?php
                     while($rec = mysqli_fetch_array($fetch_query)) {
                         $recID = $rec["rec_id"];
                         $user_ID = $rec["user_id"];
