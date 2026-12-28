@@ -268,8 +268,8 @@ $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` =
                         genre_1:genre_1,
                         genre_2:genre_2,
                         genre_3:genre_3,
-                        genre_4:genre_4
-                        genre_5:genre_5
+                        genre_4:genre_4,
+                        genre_5:genre_5,
                             url_1:url_1,
                             url_2:url_2,
                             url_3:url_3,
@@ -321,8 +321,8 @@ $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` =
                         genre_1:genre_1,
                         genre_2:genre_2,
                         genre_3:genre_3,
-                        genre_4:genre_4
-                        genre_5:genre_5
+                        genre_4:genre_4,
+                        genre_5:genre_5,
                             url_1:url_1,
                             url_2:url_2,
                             url_3:url_3,
