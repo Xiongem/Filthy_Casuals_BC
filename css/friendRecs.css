@@ -153,6 +153,10 @@
         /* grid-template-columns: 30% 30% 20% 20%; */
         grid-template-columns: 1fr 1fr 1fr 1fr;
     }
+    .table-row-genre-none, .table-row-none {
+        width: 100%;
+        min-height: 0.5em;
+    }
     .table-column, .table-header {
         display: flex;
         justify-content: center;

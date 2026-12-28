@@ -114,7 +114,7 @@ if ($genreState == 1) {
             }
         }
     } else { ?>
-        <div class="table-row-genre">
+        <div class="table-row-genre-none">
             No recommendations have been set.
         </div>
 <?php
@@ -209,7 +209,7 @@ if ($genreState == 1) {
         }
     } else {
         ?>
-        <div class="table-row">
+        <div class="table-row-none">
             No recommendations have been set.
         </div>
 <?php
