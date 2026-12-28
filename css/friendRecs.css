@@ -200,6 +200,9 @@
     .table-column:first-child, .table-header:first-child {
         border-left: none;
     }
+    .table-column a {
+        width: fit-content;
+    }
     .table-header {
         background-color: var(--secondary-dark);
         color: var(--text-light);
