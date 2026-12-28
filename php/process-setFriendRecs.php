@@ -41,10 +41,10 @@ if (isset($_POST["title_1"]) || isset($_POST["author_1"]) || isset($_POST["url_1
                             $_POST["url_1"],
                             $_POST["genre_1"]);
 
-    if ($stmt -> execute() && $stmt -> affected_rows > 0) {
+    if ($stmt1 -> execute() && $stmt1 -> affected_rows > 0) {
         
     } else {
-        echo "failed to update 1st recommendation" . $stmt -> error;
+        echo "failed to update 1st recommendation" . $stmt1 -> error;
     }
 }
 
