@@ -79,7 +79,8 @@ if ($stmt -> execute() && $stmt -> affected_rows >0) {
                             $loveNum = $rec["love_num"];
                             $upvoteNum = $rec["upvote_num"];
                             $upvote_check = false;
-                            $upvoted = explode(",", $rec["upvoted"]);
+                            if (isset($rec["upvoted"])) {
+                                $upvoted = explode(",", $rec["upvoted"]);
                                 if (isset($rec["upvoted"])) {
                                     foreach ($upvoted as $name) {
                                         if ($userID == $name) {
@@ -87,6 +88,7 @@ if ($stmt -> execute() && $stmt -> affected_rows >0) {
                                         }
                                     }
                                 }
+                            }
                             ?>
 
                     <div class="table-row-genre">
@@ -178,7 +180,8 @@ if ($stmt -> execute() && $stmt -> affected_rows >0) {
                         $loveNum = $rec["love_num"];
                         $upvoteNum = $rec["upvote_num"];
                         $upvote_check = false;
-                        $upvoted = explode(",", $rec["upvoted"]);
+                        if (isset($rec["upvoted"])) {
+                            $upvoted = explode(",", $rec["upvoted"]);
                             if (isset($rec["upvoted"])) {
                                 foreach ($upvoted as $name) {
                                     if ($userID == $name) {
@@ -186,6 +189,7 @@ if ($stmt -> execute() && $stmt -> affected_rows >0) {
                                     }
                                 }
                             }
+                        }
                     ?>
                 <div class="table-row">
                     <div class="table-column">
