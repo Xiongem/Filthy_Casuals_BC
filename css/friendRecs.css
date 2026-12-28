@@ -138,12 +138,14 @@
     }
     .table-row-genre {
         display: grid;
-        grid-template-columns: 40% 40% 20%;
+        /* grid-template-columns: 40% 40% 20%; */
+        grid-template-columns: 1fr 1fr 1fr;
         width: 100%;
     }
     .table-row {
         display: grid;
-        grid-template-columns: 30% 30% 20% 20%;
+        /* grid-template-columns: 30% 30% 20% 20%; */
+        grid-template-columns: 1fr 1fr 1fr 1fr;
         width: 100%;
     }
     .table-column, .table-header {
