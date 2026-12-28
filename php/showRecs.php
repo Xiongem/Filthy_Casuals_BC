@@ -49,7 +49,7 @@ if ($genreState == 1) {
         foreach ($genre as $value) {
             ?>
             <div class="genre-row">
-                <h2><?=$genre?></h2>
+                <h2><?=$value?></h2>
             </div>
             <?php
             $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `genre` = '$value' AND `year` = '$year' ORDER BY `title` DESC");
