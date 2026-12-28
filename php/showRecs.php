@@ -31,7 +31,7 @@ if ($genreState == 1) {
                 <ion-icon class="hide" name="caret-up-outline"></ion-icon>
             </div>
             <div class="table-header">
-                <h2>Author</h2>Author
+                <h2>Author</h2>
                 <ion-icon class="hide" name="caret-down-outline"></ion-icon>
                 <ion-icon name="caret-up-outline"></ion-icon>
             </div>
