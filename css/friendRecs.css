@@ -7,7 +7,7 @@
         align-items: center;
         width: 95%;
         min-height: 10em;
-        height: fit-content;
+        max-height: 30em;
 
         background-color: var(--background);
         border-radius: 12px;
