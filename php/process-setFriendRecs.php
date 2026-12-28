@@ -39,7 +39,11 @@ if (isset($_POST["title_1"]) || isset($_POST["author_1"]) || isset($_POST["url_1
                             $_POST["url_1"],
                             $_POST["genre_1"]);
 
-    $stmt -> execute();
+    if ($stmt -> execute() && $stmt -> affected_rows > 0) {
+        
+    } else {
+        echo "failed to update 1st recommendation" . $stmt -> error;
+    }
 }
 
 if (isset($_POST["title_2"]) || isset($_POST["author_2"]) || isset($_POST["url_2"])) {
@@ -61,7 +65,11 @@ if (isset($_POST["title_2"]) || isset($_POST["author_2"]) || isset($_POST["url_2
                             $_POST["url_2"],
                             $_POST["genre_2"]);
 
-    $stmt2 -> execute();
+    if ($stmt2 -> execute() && $stmt2 -> affected_rows > 0) {
+        
+    } else {
+        echo "failed to update 2nd recommendation" . $stmt2 -> error;
+    }
 }
 
 if (isset($_POST["title_3"]) || isset($_POST["author_3"]) || isset($_POST["url_3"])) {
@@ -83,7 +91,11 @@ if (isset($_POST["title_3"]) || isset($_POST["author_3"]) || isset($_POST["url_3
                             $_POST["url_3"],
                             $_POST["genre_3"]);
 
-    $stmt3 -> execute();
+    if ($stmt3 -> execute() && $stmt3 -> affected_rows > 0) {
+        
+    } else {
+        echo "failed to update 3rd recommendation" . $stmt3 -> error;
+    }
 }
 
 if (isset($_POST["title_4"]) || isset($_POST["author_4"]) || isset($_POST["url_4"])) {
@@ -105,7 +117,11 @@ if (isset($_POST["title_4"]) || isset($_POST["author_4"]) || isset($_POST["url_4
                             $_POST["url_4"],
                             $_POST["genre_4"]);
 
-    $stmt4 -> execute();
+    if ($stmt4 -> execute() && $stmt4 -> affected_rows > 0) {
+        
+    } else {
+        echo "failed to update 4th recommendation" . $stmt4 -> error;
+    }
 }
 
 if (isset($_POST["title_5"])  || isset($_POST["author_5"]) || isset($_POST["url_5"])) {
@@ -127,10 +143,9 @@ if (isset($_POST["title_5"])  || isset($_POST["author_5"]) || isset($_POST["url_
                             $_POST["url_5"],
                             $_POST["genre_5"]);
 
-    $stmt5 -> execute();
+    if ($stmt5 -> execute() && $stmt5 -> affected_rows > 0) {
+        
+    } else {
+        echo "failed to update 5th recommendation" . $stmt5 -> error;
+    }
 }
-
-
-    header("Location: /friendRec.php");
-    exit;
-
