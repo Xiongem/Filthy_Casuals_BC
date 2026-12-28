@@ -218,4 +218,7 @@ $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` =
 <?php
         }
 ?>
+<div class="button-wrapper">
+    <div class="buttons" type="submit" value="Submit">Set Recs</div>
+</div>
 </form>
