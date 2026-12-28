@@ -89,7 +89,7 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
             <div class="search-content" id="genreToggle">
                 <h3>Sort by Genre:</h3>
                 <label class="switch">
-                    <input type="checkbox" id="genre" onchange="showRecs()" <?php if ($genreState == 1) { ?> checked="checked" <?php } ?>>
+                    <input type="checkbox" id="genre" onchange="toggleGenre()" <?php if ($genreState == 1) { ?> checked="checked" <?php } ?>>
                     <span class="slider round"></span>
                 </label>
             </div>
@@ -121,7 +121,7 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                         toggle:toggle
                     },
                     success:function(result) {
-                        console.log(result);
+                        $("#recTable").html(result);
                     }
                 })
             } else {
@@ -135,7 +135,7 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                         toggle:toggle
                     },
                     success:function(result) {
-                        console.log(result);
+                        $("#recTable").html(result);
                     }
                 })
             }
