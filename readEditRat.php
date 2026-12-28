@@ -271,7 +271,6 @@ if ($fanfic ==1) {
                             <option value="4" <?php if($mod1Out==4){ ?>selected="selected"<?php } ?>>Challenge: Manga/Comics</option>
                             <option value="5" <?php if($mod1Out==5){ ?>selected="selected"<?php } ?>>Buddy Read</option>
                             <option value="6" <?php if($mod1Out==6){ ?>selected="selected"<?php } ?>>Friend Recommendation</option>
-                            <option value="7" <?php if($mod1Out==7){ ?>selected="selected"<?php } ?>>Seasonal</option>
                             <option value="9" <?php if($mod1Out==9){ ?>selected="selected"<?php } ?>>Educational</option>
                             <option value="10" <?php if($mod1Out==10){ ?>selected="selected"<?php } ?>>Educational: Manga/Comics</option>
                         </select>
@@ -285,7 +284,6 @@ if ($fanfic ==1) {
                             <option value="2" <?php if($mod2Out==2){ ?>selected="selected"<?php } ?>>Challenge</option>
                             <option value="3" <?php if($mod2Out==3){ ?>selected="selected"<?php } ?>>Buddy Read</option>
                             <option value="4" <?php if($mod2Out==4){ ?>selected="selected"<?php } ?>>Friend Recommendation</option>
-                            <option value="5" <?php if($mod2Out==5){ ?>selected="selected"<?php } ?>>Seasonal</option>
                             <option value="7" <?php if($mod2Out==7){ ?>selected="selected"<?php } ?>>Educational</option>
                             <option value="8" <?php if($mod2Out==8){ ?>selected="selected"<?php } ?>>Educational: Manga/Comics</option>
                         </select>
@@ -335,7 +333,6 @@ if ($fanfic ==1) {
                             <option value="2" <?php if($mod2In==2){ ?>selected="selected"<?php } ?>>Challenge</option>
                             <option value="3" <?php if($mod2In==3){ ?>selected="selected"<?php } ?>>Buddy Read</option>
                             <option value="4" <?php if($mod2In==4){ ?>selected="selected"<?php } ?>>Friend Recommendation</option>
-                            <option value="5" <?php if($mod2In==5){ ?>selected="selected"<?php } ?>>Seasonal</option>
                             <option value="7" <?php if($mod2In==7){ ?>selected="selected"<?php } ?>>Educational</option>
                             <option value="8" <?php if($mod2In==8){ ?>selected="selected"<?php } ?>>Educational: Manga/Comics</option>
                         </select>

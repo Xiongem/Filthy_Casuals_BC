@@ -73,8 +73,6 @@ $today = date("Y-m-d");
                     <div class="grid-item descript">Read something together with another participant and discussed</div>
                     <div class="grid-item modName">Friend Recommendation:</div>
                     <div class="grid-item descript">Read something recommended in <a href="https://filthycasualsbc.com/friendRec.php">Friend Recs</a></div>
-                    <div class="grid-item modName">Seasonal:</div>
-                    <div class="grid-item descript">Read something that fits the current season. See <a href="https://filthycasualsbc.com/challenges.php">challenge</a> for more info</div>
                     <div class="grid-item modName">Read-a-thon:</div>
                     <div class="grid-item descript">Something read while the monthly read-a-thon is ongoing</div>
                     <div class="grid-item modName">Educational:</div>
@@ -236,7 +234,6 @@ $today = date("Y-m-d");
                                 <option value="4">Challenge: Manga/Comics</option>
                                 <option value="5">Buddy Read</option>
                                 <option value="6">Friend Recommendation</option>
-                                <option value="7">Seasonal</option>
                                 <option value="9">Educational</option>
                                 <option value="10">Educational: Manga/Comics</option>
                             </select>
@@ -249,7 +246,6 @@ $today = date("Y-m-d");
                                 <option value="2">Challenge</option>
                                 <option value="3">Buddy Read</option>
                                 <option value="4">Friend Recommendation</option>
-                                <option value="5">Seasonal</option>
                                 <option value="7">Educational</option>
                                 <option value="8">Educational: Manga/Comics</option>
                             </select>
@@ -297,7 +293,6 @@ $today = date("Y-m-d");
                                 <option value="2">Challenge</option>
                                 <option value="3">Buddy Read</option>
                                 <option value="4">Friend Recommendation</option>
-                                <option value="5">Seasonal</option>
                                 <option value="7">Educational</option>
                                 <option value="8">Educational: Manga/Comics</option>
                             </select>
