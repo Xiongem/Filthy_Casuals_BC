@@ -146,6 +146,19 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
             var editPopup = document.getElementById("editPopup");
             editPopup.scrollIntoView();
             setTimeout(hideBackground, 500);
+
+            var userID = <?=$userID?>;
+            $.ajax ({
+                url: "php/ajax_edit_friendRecs.php",
+                method: "post",
+                data: {
+                    userID:userID
+                },
+                success: function(result) {
+                    $("loader").hide();
+                    $("#editResults").html(result);
+                }
+            })
         }
         function closeSetRecs() {
             $("#editPopup").hide();
