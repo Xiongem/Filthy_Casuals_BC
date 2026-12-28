@@ -53,71 +53,30 @@ if ($genreState == 1) {
                     while($rec = mysqli_fetch_array($fetch_query)) {
                         $recID = $row["rec_id"];
                         print_r($recID);
-                        $user_ID = $row["user_id"];
-                        $username = $row["username"];
-                        $title = $row["title"];
-                        $author = $row["author"];
-                        $url = $row["url"];
-                        $genre = $row["genre"];
-                        $readNum = $row["read_num"];
-                        $likeNum = $row["like_num"];
-                        $loveNum = $row["love_num"];
-                        $upvoteNum = $row["upvote_num"];
-                        $upvote_check = false;
-                        if (isset($row["upvoted"])) {
-                            $upvoted = explode(",", $row["upvoted"]);
-                            if (isset($row["upvoted"])) {
-                                foreach ($upvoted as $name) {
-                                    if ($userID == $name) {
-                                        $upvote_check = true;
-                                    }
-                                }
-                            }
-                        }
+                        // $user_ID = $row["user_id"];
+                        // $username = $row["username"];
+                        // $title = $row["title"];
+                        // $author = $row["author"];
+                        // $url = $row["url"];
+                        // $genre = $row["genre"];
+                        // $readNum = $row["read_num"];
+                        // $likeNum = $row["like_num"];
+                        // $loveNum = $row["love_num"];
+                        // $upvoteNum = $row["upvote_num"];
+                        // $upvote_check = false;
+                        // if (isset($row["upvoted"])) {
+                        //     $upvoted = explode(",", $row["upvoted"]);
+                        //     if (isset($row["upvoted"])) {
+                        //         foreach ($upvoted as $name) {
+                        //             if ($userID == $name) {
+                        //                 $upvote_check = true;
+                        //             }
+                        //         }
+                        //     }
+                        // }
                         ?>
 
-                <div class="genre-row">
-                    <?=$genre?>
-                </div>
-                <div class="table-row-genre">
-                    <div class="table-column">
-                        <?php if (isset($url)) { ?>
-                        <a href="<?=$url?>">
-                            <?=$title?>
-                        </a>
-                        <?php } else {
-                            $title;
-                        } ?>
-                    </div>
-                    <div class="table-column">
-                        <?=$author?>
-                    </div>
-                    <div class="table-column">
-                        <?=$username?>
-                    </div>
-                </div>
-                <div class="ranking-row">
-                    <div class="counters-wrapper">
-                        <div class="counter">
-                            <ion-icon class="star" name="star"></ion-icon>
-                            <?=$readNum?>
-                        </div>
-                        <div class="counter">
-                            <ion-icon class="thumb" name="thumbs-up"></ion-icon>
-                            <?=$likeNum?>
-                        </div>
-                        <div class="counter">
-                            <ion-icon class="heart" name="thumbs-up"></ion-icon>
-                            <?=$loveNum?>
-                        </div>
-                    </div>
-                    <div class="upvote-wrapper">
-                        <div class="counter">
-                            <ion-icon <?php if ($upvote_check === true) { ?> class="upvote" <?php } ?> name="arrow-up-circle"></ion-icon>
-                            <?=$upvoteNum?>
-                        </div>
-                    </div>
-                </div>
+                
                 <?php
                 }
             }
