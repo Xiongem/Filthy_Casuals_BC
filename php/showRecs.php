@@ -80,7 +80,7 @@ if ($genreState == 1) {
                 </div>
                 <div class="table-row-genre">
                     <div class="table-column">
-                        <?php if (isset($url)) { ?>
+                        <?php if ($url !== "") { ?>
                         <a href="<?=$url?>">
                             <?=$title?>
                         </a>
@@ -178,7 +178,7 @@ if ($genreState == 1) {
                 ?>
             <div class="table-row">
                 <div class="table-column">
-                    <?php if (isset($url)) { ?>
+                    <?php if ($url !== "") { ?>
                     <a href="<?=$url?>">
                         <?=$title?>
                     </a>
