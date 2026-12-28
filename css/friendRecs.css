@@ -196,11 +196,18 @@
     .rec-wrapper {
         display: flex;
         flex-direction: column;
+        margin: 0.5em 0;
     }
     .rec-item {
         display: flex;
         align-items: center;
         margin: 0.5em 0;
+    }
+    .rec-item label {
+        margin-right: 0.5em;
+    }
+    .rec-item input {
+        width: 100%;
     }
     .url-wrapper {
         display: flex;
