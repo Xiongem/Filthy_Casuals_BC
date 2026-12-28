@@ -197,9 +197,9 @@ if ($stmt -> execute() && $stmt -> affected_rows >0) {
                 <div class="table-row">
                     <div class="table-column">
                         <?php if ($url !== "") { ?>
-                        <a href="<?=$url?>">
-                            <?=$title?>
-                        </a>
+                            <a class="table-link" href="<?=$url?>">
+                                <u><?=$title?></u>
+                            </a>
                         <?php } else {?>
                             <?=$title?>
                         <?php } ?>
