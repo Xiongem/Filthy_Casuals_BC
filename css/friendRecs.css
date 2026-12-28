@@ -116,7 +116,7 @@
         overflow-x: auto;
         background-color: var(--alt-rows);
         border: 2px solid var(--secondary-dark);
-        margin-bottom: 2em;
+        margin: 1em 0 2em 0;
     }
     .table-row-genre {
         display: grid;
