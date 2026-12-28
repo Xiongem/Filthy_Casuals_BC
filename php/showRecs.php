@@ -90,7 +90,9 @@ if ($genreState == 1) {
                                 <u><?=$title?></u>
                             </a>
                         <?php } else {?>
-                            <?=$title?>
+                            <p>
+                                <?=$title?>
+                            </p>
                         <?php } ?>
                     </div>
                     <div class="table-column">
@@ -193,7 +195,9 @@ if ($genreState == 1) {
                             <u><?=$title?></u>
                         </a>
                     <?php } else {?>
-                        <?=$title?>
+                        <p>
+                            <?=$title?>
+                        </p>
                     <?php } ?>
                 </div>
                 <div class="table-column">
