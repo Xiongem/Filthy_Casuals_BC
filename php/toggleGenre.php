@@ -125,7 +125,10 @@ if ($stmt -> execute() && $stmt -> affected_rows >0) {
                         </div>
                         <div class="upvote-wrapper">
                             <div class="counter">
-                                <ion-icon size="medium" class="<?php if ($upvote_check === true) { ?> upvote <?php } ?> rec-icon icon"  name="arrow-up-circle"></ion-icon>
+                                <ion-icon size="medium" 
+                                            class="<?php if ($upvote_check === true) { ?> upvote <?php } ?> rec-icon icon"  
+                                            name="arrow-up-circle">
+                                </ion-icon>
                                 <?=$upvoteNum?>
                             </div>
                         </div>
@@ -228,7 +231,10 @@ if ($stmt -> execute() && $stmt -> affected_rows >0) {
                     </div>
                     <div class="upvote-wrapper">
                         <div class="counter">
-                            <ion-icon <?php if ($upvote_check === true) { ?> class="upvote" <?php } ?> name="arrow-up-circle"></ion-icon>
+                            <ion-icon size="medium" 
+                                            class="<?php if ($upvote_check === true) { ?> upvote <?php } ?> rec-icon icon"  
+                                            name="arrow-up-circle">
+                                </ion-icon>
                             <?=$upvoteNum?>
                         </div>
                     </div>
