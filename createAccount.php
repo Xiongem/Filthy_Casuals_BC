@@ -176,6 +176,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <h1>Account Creation</h1>
             </div>
             <form id="signup" action="#" method="post" autocomplete="off" enctype="multipart/form-data">
+                <p>All fields are required</p>
                 <div class="timezone-wrapper">
                     <label class="labels" for="imezone">Choose Your Timezone:</label>
                     <select id="timezone" name="timezone" class="form-select inputs" required>
