@@ -200,7 +200,7 @@
     .table-column:first-child, .table-header:first-child {
         border-left: none;
     }
-    .table-link {
+    .table-item {
         display: flex;
         justify-content: center;
         align-items: center;

@@ -86,11 +86,11 @@ if ($genreState == 1) {
                 <div class="table-row-genre">
                     <div class="table-column">
                         <?php if ($url !== "") { ?>
-                            <a class="table-link" href="<?=$url?>">
+                            <a class="table-item" href="<?=$url?>">
                                 <u><?=$title?></u>
                             </a>
                         <?php } else {?>
-                            <p>
+                            <p class="table-item">
                                 <?=$title?>
                             </p>
                         <?php } ?>
@@ -191,11 +191,11 @@ if ($genreState == 1) {
             <div class="table-row">
                 <div class="table-column">
                     <?php if ($url !== "") { ?>
-                        <a class="table-link" href="<?=$url?>">
+                        <a class="table-item" href="<?=$url?>">
                             <u><?=$title?></u>
                         </a>
                     <?php } else {?>
-                        <p>
+                        <p class="table-item">
                             <?=$title?>
                         </p>
                     <?php } ?>
