@@ -99,6 +99,7 @@
         row-gap: 8px;
         align-items: center;
         width: 90%;
+        max-width: 30em;
         margin: 1em;
     }
     .key-content {
