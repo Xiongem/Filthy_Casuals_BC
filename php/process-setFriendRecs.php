@@ -20,8 +20,6 @@ date_default_timezone_set("$timezone");
 
 $year = date('y');
 
-// echo "hello";
-
 if ($_POST["title_1"] !== "") {
     $stmt1 = $_SESSION['conn'] -> prepare("INSERT INTO `friendRecs` (`user_id`,
                                                                     `username`,

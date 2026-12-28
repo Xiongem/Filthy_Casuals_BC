@@ -8,7 +8,12 @@ ob_start();
 require($_SERVER['DOCUMENT_ROOT'] . '/php/utilities.php');
 dbConnect();
 
-$userID = $_POST['userID'];
+$userID = $_SESSION["user_id"];
+
+$timezone = $_SESSION["timezone"];
+date_default_timezone_set("$timezone");
+
+$year = date('y');
 
 $stmt = $_SESSION['conn'] -> prepare("UPDATE `friendRecs` SET `rec1_title` = ?, 
                                                                 `rec1_author` = ?, 
