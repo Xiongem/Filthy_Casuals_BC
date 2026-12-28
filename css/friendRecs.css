@@ -208,7 +208,7 @@
         text-align: center;
         /* width: 100%; */
         width: fit-content;
-        text-decoration: none;
+        /* text-decoration: none; */
     }
     .table-header {
         background-color: var(--secondary-dark);
