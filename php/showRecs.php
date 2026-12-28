@@ -114,7 +114,6 @@ if ($genreState == 1) {
     }
 } else {
     ?>
-    <div class="overflow-wrapper">
         <div class="table-wrapper">
             <div class="table-row table-head">
                 <div class="table-column table-header">
@@ -199,7 +198,6 @@ if ($genreState == 1) {
                 </div>
             </div>
         </div>
-    </div>
             <?php
             }
         }
