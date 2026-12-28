@@ -114,7 +114,7 @@
     .table-wrapper {
         display: flex;
         flex-direction: column;
-        width: 1000px;
+        width: 2000px;
         overflow-x: auto;
         background-color: var(--alt-rows);
         border: 2px solid var(--secondary-dark);
