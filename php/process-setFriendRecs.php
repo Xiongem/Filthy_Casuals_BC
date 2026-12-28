@@ -22,7 +22,7 @@ $year = date('y');
 
 // echo "hello";
 
-if (isset($_POST["title_1"]) || isset($_POST["author_1"]) || isset($_POST["url_1"])) {
+if ($_POST["title_1"] !== "") {
     $stmt1 = $_SESSION['conn'] -> prepare("INSERT INTO `friendRecs` (`user_id`,
                                                                     `username`,
                                                                     `year`,
@@ -48,7 +48,7 @@ if (isset($_POST["title_1"]) || isset($_POST["author_1"]) || isset($_POST["url_1
     }
 }
 
-if (isset($_POST["title_2"]) || isset($_POST["author_2"]) || isset($_POST["url_2"])) {
+if ($_POST["title_2"] !== "") {
     $stmt2 = $_SESSION['conn'] -> prepare("INSERT INTO `friendRecs` (`user_id`,
                                                                     `username`,
                                                                     `year`,
@@ -74,7 +74,7 @@ if (isset($_POST["title_2"]) || isset($_POST["author_2"]) || isset($_POST["url_2
     }
 }
 
-if (isset($_POST["title_3"]) || isset($_POST["author_3"]) || isset($_POST["url_3"])) {
+if ($_POST["title_3"] !== "") {
     $stmt3 = $_SESSION['conn'] -> prepare("INSERT INTO `friendRecs` (`user_id`,
                                                                     `username`,
                                                                     `year`,
@@ -100,7 +100,7 @@ if (isset($_POST["title_3"]) || isset($_POST["author_3"]) || isset($_POST["url_3
     }
 }
 
-if (isset($_POST["title_4"]) || isset($_POST["author_4"]) || isset($_POST["url_4"])) {
+if ($_POST["title_4"] !== "") {
     $stmt4 = $_SESSION['conn'] -> prepare("INSERT INTO `friendRecs` (`user_id`,
                                                                     `username`,
                                                                     `year`,
@@ -126,7 +126,7 @@ if (isset($_POST["title_4"]) || isset($_POST["author_4"]) || isset($_POST["url_4
     }
 }
 
-if (isset($_POST["title_5"])  || isset($_POST["author_5"]) || isset($_POST["url_5"])) {
+if ($_POST["title_5"] !== "") {
     $stmt5 = $_SESSION['conn'] -> prepare("INSERT INTO `friendRecs` (`user_id`,
                                                                     `username`,
                                                                     `year`,
