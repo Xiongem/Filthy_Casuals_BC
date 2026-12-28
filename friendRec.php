@@ -35,12 +35,23 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 </head>
 <body id="body">
+    <div class="popup-wrapper hide" id="editPopup">
+        <div class="popup-container">
+            <div class="close-wrapper">
+                <ion-icon name="close" onclick="closeSetRecs()"></ion-icon>
+            </div>
+            <!--//! AJAX DISPLAYED CONTENT -->
+            <div class="popup-content" id="editResults">
+                <div class="loader" id="loader"></div>
+            </div>
+        </div>
+    </div>
     <header>
         <?= makeNav() ?>
     </header>
     <div class="wrapper">
         <div class="button-wrapper">
-            <div class="buttons">Set Recs</div>
+            <div class="buttons" onclick="openSetRecs()">Set Recs</div>
         </div>
 
         <div class="key-wrapper">
@@ -128,6 +139,19 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                     }
                 })
             }
+        }
+
+        function openSetRecs() {
+            $("#editPopup").css({"display": "flex"});
+            var editPopup = document.getElementById("editPopup");
+            editPopup.scrollIntoView();
+            setTimeout(hideBackground, 500);
+        }
+        function closeSetRecs() {
+            $("#editPopup").hide();
+            $("#body").css({"height": "unset", "overflow": "unset"});
+            // location.reload(true);
+            // refreshData();
         }
 
         //! ---------------------------
