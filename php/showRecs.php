@@ -51,7 +51,8 @@ if ($genreState == 1) {
                 $row = mysqli_num_rows($fetch_query);
                 if($row>0) {
                     while($rec = mysqli_fetch_array($fetch_query)) {
-                        print_r($row["rec_id"]);
+                        // print_r($row["rec_id"]);
+                        echo $row["rec_id"];
                         // $recID = $row["rec_id"];
                         // $user_ID = $row["user_id"];
                         // $username = $row["username"];
