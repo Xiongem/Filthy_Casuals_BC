@@ -129,6 +129,7 @@
     .wrapper {
         overflow-x: auto;
         margin: 1em 0 2em 0;
+        background-color: var(--background);
     }
     .table-wrapper {
         display: flex;
