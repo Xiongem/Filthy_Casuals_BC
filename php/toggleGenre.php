@@ -38,18 +38,18 @@ if ($stmt -> execute() && $stmt -> affected_rows >0) {
         <div class="table-row-genre table-head">
             <div class="table-header">
                 <h2>Title</h2>
-                <ion-icon name="caret-down-outline"></ion-icon>
-                <ion-icon class="hide" name="caret-up-outline"></ion-icon>
+                <ion-icon size="large" name="caret-down-outline"></ion-icon>
+                <ion-icon size="large" class="hide" name="caret-up-outline"></ion-icon>
             </div>
             <div class="table-header">
                 <h2>Author</h2>
-                <ion-icon class="hide" name="caret-down-outline"></ion-icon>
-                <ion-icon name="caret-up-outline"></ion-icon>
+                <ion-icon size="large" class="hide" name="caret-down-outline"></ion-icon>
+                <ion-icon size="large" name="caret-up-outline"></ion-icon>
             </div>
             <div class="table-header">
                 <h2>Recommender</h2>
-                <ion-icon class="hide" name="caret-down-outline"></ion-icon>
-                <ion-icon name="caret-up-outline"></ion-icon>
+                <ion-icon size="large" class="hide" name="caret-down-outline"></ion-icon>
+                <ion-icon size="large" name="caret-up-outline"></ion-icon>
             </div>
         </div>
     <?php
