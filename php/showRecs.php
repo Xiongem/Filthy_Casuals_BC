@@ -84,7 +84,7 @@ if ($genreState == 1) {
                     <div class="table-column">
                         <?php if ($url !== "") { ?>
                         <a href="<?=$url?>">
-                            <?=$title?>
+                            <p><?=$title?></p>
                         </a>
                         <?php } else {?>
                             <?=$title?>
