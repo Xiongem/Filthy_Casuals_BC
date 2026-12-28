@@ -129,7 +129,6 @@
     .overflow-wrapper {
         overflow-x: auto;
         margin: 1em 0 2em 0;
-        background-color: var(--background);
     }
     .table-wrapper {
         display: flex;
@@ -140,17 +139,19 @@
         background-color: var(--alt-rows);
         border: 2px solid var(--secondary-dark);
     }
-    .table-row-genre {
+    .table-row-genre, .table-row {
         display: grid;
+        width: 100%;
+        min-height: 0.5em;
+    }
+    .table-row-genre {
+        
         /* grid-template-columns: 40% 40% 20%; */
         grid-template-columns: 1fr 1fr 1fr;
-        width: 100%;
     }
     .table-row {
-        display: grid;
         /* grid-template-columns: 30% 30% 20% 20%; */
         grid-template-columns: 1fr 1fr 1fr 1fr;
-        width: 100%;
     }
     .table-column, .table-header {
         display: flex;
