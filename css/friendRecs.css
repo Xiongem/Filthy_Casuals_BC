@@ -193,9 +193,9 @@
 /** ####################### *//** ####################### *//** ####################### */
 
 @media only screen and (min-width: 1024px) {
-    /* .popup-container-recs {
-
-    } */
+    .popup-container-recs {
+        width: 50%;
+    }
 }
 .star {
     color: var(--star);
