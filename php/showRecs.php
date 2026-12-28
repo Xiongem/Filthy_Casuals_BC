@@ -84,9 +84,9 @@ if ($genreState == 1) {
                         <a href="<?=$url?>">
                             <?=$title?>
                         </a>
-                        <?php } else {
-                            $title;
-                        } ?>
+                        <?php } else {?>
+                            <?=$title?>
+                        <?php } ?>
                     </div>
                     <div class="table-column">
                         <?=$author?>
@@ -182,9 +182,9 @@ if ($genreState == 1) {
                     <a href="<?=$url?>">
                         <?=$title?>
                     </a>
-                    <?php } else {
-                        $title;
-                    } ?>
+                    <?php } else {?>
+                        <?=$title?>
+                    <?php } ?>
                 </div>
                 <div class="table-column">
                     <?=$author?>
