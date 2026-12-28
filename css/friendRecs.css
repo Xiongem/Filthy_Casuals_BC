@@ -198,6 +198,7 @@
     }
     .genre-row {
         background-color: var(--accent);
+        padding: 4px 8px;
     }
     .ranking-row {
         display: flex;
@@ -209,6 +210,7 @@
     }
     .counter {
         display: flex;
+        margin: 0 0.5em;
     }
 
 
