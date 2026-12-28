@@ -148,6 +148,9 @@
         background-color: var(--secondary-dark);
         color: var(--text-light);
     }
+    .table-header h2 {
+        margin: 0 0.5em;
+    }
     .table-column {
         background-color: var(--background);
     }
