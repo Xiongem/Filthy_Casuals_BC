@@ -108,7 +108,7 @@ if ($genreState == 1) {
                             <?=$likeNum?>
                         </div>
                         <div class="counter">
-                            <ion-icon size="medium" class="heart rec-icon" name="thumbs-up"></ion-icon>
+                            <ion-icon size="medium" class="heart rec-icon" name="heart"></ion-icon>
                             <?=$loveNum?>
                         </div>
                     </div>
