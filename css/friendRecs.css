@@ -203,6 +203,10 @@
     /* .table-column a {
         width: fit-content;
     } */
+    .item {
+        display: flex;
+        width: fit-content;
+    }
     .table-header {
         background-color: var(--secondary-dark);
         color: var(--text-light);
