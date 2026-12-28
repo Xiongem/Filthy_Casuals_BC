@@ -151,3 +151,6 @@ if (isset($_POST["title_5"])  || isset($_POST["author_5"]) || isset($_POST["url_
         echo "failed to update 5th recommendation" . $stmt5 -> error;
     }
 }
+
+header("Location: /friendRec.php");
+    exit;
