@@ -129,7 +129,6 @@
     }
     .rat-title {
         width: 100%;
-        background-color: var(--secondary-light);
         color: var(--text-light);
         text-align: center;
         padding: 0.5em;
@@ -137,7 +136,6 @@
     .rat-date {
         width: 100%;
         background-color: var(--background);
-        color: var(--secondary-dark);
         text-align: center;
         padding: 0.5em;
     }
