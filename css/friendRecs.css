@@ -200,12 +200,9 @@
     .table-column:first-child, .table-header:first-child {
         border-left: none;
     }
-    /* .table-column a {
-        width: fit-content;
-    } */
-    .item {
-        display: flex;
-        width: fit-content;
+    .table-link {
+        width: 100%;
+        text-decoration: none;
     }
     .table-header {
         background-color: var(--secondary-dark);
