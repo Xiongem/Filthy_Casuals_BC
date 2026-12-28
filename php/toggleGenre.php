@@ -55,7 +55,7 @@ if ($stmt -> execute() && $stmt -> affected_rows >0) {
     <?php
         if (isset($rec)) {
             foreach ($genre as $value) {
-                $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE genre = $value AND `year` = $year ORDER BY `title` DESC");
+                $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE genre = $value AND `year` = '$year' ORDER BY `title` DESC");
                     $row = mysqli_num_rows($fetch_query);
                     if($row>0) {
                         if ($value == "short_story") {
@@ -162,7 +162,7 @@ if ($stmt -> execute() && $stmt -> affected_rows >0) {
         </div>
     <?php
         if (isset($rec)) {
-            $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` = $year ORDER BY `title` DESC");
+            $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` = '$year' ORDER BY `title` DESC");
                 $row = mysqli_num_rows($fetch_query);
                 if($row>0) {
                     while($rec = mysqli_fetch_array($fetch_query)) {
