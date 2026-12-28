@@ -50,7 +50,7 @@ $year = date('y');
             <p>
                 <br>
                 This website currently does not generator bingo boards. 
-                You will need to use the link below to generator one or make one yourself.
+                You can use the link below to generator one or make one yourself.
                 <br><br>
                 When you complete a square on your bingo board, make sure to give that entry its challenge points,
                 AND click the checkbox that appears asking if that entry counts towards bingo. 
