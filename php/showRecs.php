@@ -100,21 +100,21 @@ if ($genreState == 1) {
                 <div class="ranking-row">
                     <div class="counters-wrapper">
                         <div class="counter">
-                            <ion-icon size="medium" class="star" name="star"></ion-icon>
+                            <ion-icon size="medium" class="star rec-icon" name="star"></ion-icon>
                             <?=$readNum?>
                         </div>
                         <div class="counter">
-                            <ion-icon size="medium" class="thumb" name="thumbs-up"></ion-icon>
+                            <ion-icon size="medium" class="thumb rec-icon" name="thumbs-up"></ion-icon>
                             <?=$likeNum?>
                         </div>
                         <div class="counter">
-                            <ion-icon size="medium" class="heart" name="thumbs-up"></ion-icon>
+                            <ion-icon size="medium" class="heart rec-icon" name="thumbs-up"></ion-icon>
                             <?=$loveNum?>
                         </div>
                     </div>
                     <div class="upvote-wrapper">
                         <div class="counter">
-                            <ion-icon size="medium" <?php if ($upvote_check === true) { ?> class="upvote" <?php } ?> name="arrow-up-circle"></ion-icon>
+                            <ion-icon size="medium" class="<?php if ($upvote_check === true) { ?> upvote <?php } ?> rec-icon"  name="arrow-up-circle"></ion-icon>
                             <?=$upvoteNum?>
                         </div>
                     </div>
