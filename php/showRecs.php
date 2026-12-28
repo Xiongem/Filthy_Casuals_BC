@@ -19,6 +19,8 @@ if (isset($_SESSION["user_id"])) {
 $admin = $_SESSION["admin"];
 $genreState = $_POST["genre"];
 
+$genre = array("fiction", "nonfiction", "short_story", "fanfic", "poetry", "novella", "academic", "young_adult", "comic", "other");
+
 if ($genreState == 1) {
     ?>
     <div class="table-wrapper">

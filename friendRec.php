@@ -16,8 +16,6 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
     $user = $result->fetch_assoc();
         $admin = $user["admin"];
         $genreState = $user["genre"];
-
-$genre = array("fiction", "nonfiction", "short_story", "fanfic", "poetry", "novella", "academic", "young_adult", "comic", "other");
 ?>
 
 <!DOCTYPE html>
