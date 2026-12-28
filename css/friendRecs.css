@@ -129,6 +129,7 @@
     .table-wrapper {
         display: flex;
         flex-direction: column;
+        align-items: center;
         width: 1500px;
         overflow-x: auto;
         background-color: var(--alt-rows);
@@ -138,12 +139,12 @@
     .table-row-genre {
         display: grid;
         grid-template-columns: 40% 40% 20%;
-        width: 100%;
+        width: 99%;
     }
     .table-row {
         display: grid;
         grid-template-columns: 30% 30% 20% 20%;
-        width: 100%;
+        width: 99%;
     }
     .table-column, .table-header {
         display: flex;
