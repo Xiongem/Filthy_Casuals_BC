@@ -23,7 +23,7 @@ $genre = array("fiction", "nonfiction", "short_story", "fanfic", "poetry", "nove
 
 if ($genreState == 1) {
     ?>
-    <div class="wrapper">
+    <div class="overflow-wrapper">
         <div class="table-wrapper">
             <div class="table-row-genre table-head">
                 <div class="table-header">
@@ -114,7 +114,7 @@ if ($genreState == 1) {
     }
 } else {
     ?>
-    <div class="wrapper">
+    <div class="overflow-wrapper">
         <div class="table-wrapper">
             <div class="table-row table-head">
                 <div class="table-column table-header">

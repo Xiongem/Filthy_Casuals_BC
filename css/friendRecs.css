@@ -126,7 +126,7 @@
         margin-left: 8px;
     }
 
-    .wrapper {
+    .overflow-wrapper {
         overflow-x: auto;
         margin: 1em 0 2em 0;
         background-color: var(--background);
