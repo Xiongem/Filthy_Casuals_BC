@@ -126,6 +126,10 @@
         margin-left: 8px;
     }
 
+    .wrapper {
+        overflow-x: auto;
+        margin: 1em 0 2em 0;
+    }
     .table-wrapper {
         display: flex;
         flex-direction: column;
@@ -134,7 +138,6 @@
         /* overflow-x: auto; */
         background-color: var(--alt-rows);
         border: 2px solid var(--secondary-dark);
-        margin: 1em 0 2em 0;
     }
     .table-row-genre {
         display: grid;
