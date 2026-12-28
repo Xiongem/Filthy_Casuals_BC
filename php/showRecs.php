@@ -114,23 +114,6 @@ if ($genreState == 1) {
             }
         }
     } else { ?>
-        <div class="table-row-genre table-head">
-            <div class="table-header">
-                <h2>Title</h2>
-                <ion-icon name="caret-down-outline"></ion-icon>
-                <ion-icon class="hide" name="caret-up-outline"></ion-icon>
-            </div>
-            <div class="table-header">
-                <h2>Author</h2>
-                <ion-icon class="hide" name="caret-down-outline"></ion-icon>
-                <ion-icon name="caret-up-outline"></ion-icon>
-            </div>
-            <div class="table-header">
-                <h2>Recommender</h2>
-                <ion-icon class="hide" name="caret-down-outline"></ion-icon>
-                <ion-icon name="caret-up-outline"></ion-icon>
-            </div>
-        </div>
         <div class="table-row-genre">
             No recommendations have been set.
         </div>
@@ -226,26 +209,6 @@ if ($genreState == 1) {
         }
     } else {
         ?>
-        <div class="table-row table-head">
-            <div class="table-column table-header">
-                <h2>Title</h2>
-                <ion-icon size="large" class="icon" name="caret-down-outline"></ion-icon>
-                <ion-icon size="large" class="hide icon" name="caret-up-outline"></ion-icon>
-            </div>
-            <div class="table-column table-header">
-                <h2>Author</h2>
-                <ion-icon size="large" class="hide icon" name="caret-down-outline"></ion-icon>
-                <ion-icon size="large" class="icon" name="caret-up-outline"></ion-icon>
-            </div>
-            <div class="table-column table-header">
-                <h2>Genre</h2>
-            </div>
-            <div class="table-column table-header">
-                <h2>Recommender</h2>
-                <ion-icon size="large" class="hide icon" name="caret-down-outline"></ion-icon>
-                <ion-icon size="large" class="icon" name="caret-up-outline"></ion-icon>
-            </div>
-        </div>
         <div class="table-row">
             No recommendations have been set.
         </div>
