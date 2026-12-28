@@ -94,6 +94,10 @@ $year = date('y');
                             <input type="text" class="inputs" name="url_<?=$i?>" maxlength="300" value="<?=$url?>">
                         </div>
                     </div>
+                    <div class="button-wrapper">
+                        <div class="buttons" type="submit" value="Submit">Set Recs</div>
+                    </div>
+                    </form>
         <?php
                     }
                 } else {
@@ -249,13 +253,13 @@ $year = date('y');
                             <input type="text" class="inputs" name="url_5" maxlength="300">
                         </div>
                     </div>
+                    <div class="button-wrapper">
+                        <div class="buttons" type="submit" value="Submit">Set Recs</div>
+                    </div>
+                    </form>
         <?php
                 }
         ?>
-        <div class="button-wrapper">
-            <div class="buttons" type="submit" value="Submit">Set Recs</div>
-        </div>
-        </form>
     </div>
 <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
 <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
