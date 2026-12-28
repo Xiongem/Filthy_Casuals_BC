@@ -185,9 +185,23 @@
     .table-header h2 {
         margin: 0 0.5em;
     }
-    /* .table-column {
-        background-color: var(--background);
-    } */
+
+    .rec-form-title {
+        margin: 1em 0;
+    }
+    .rec-wrapper {
+        display: flex;
+        flex-direction: column;
+    }
+    .rec-item {
+        display: flex;
+        align-items: center;
+        margin: 0.5em 0;
+    }
+    .url-wrapper {
+        display: flex;
+        flex-direction: column;
+    }
 }
 /** ####################### *//** ####################### *//** ####################### */
 /** ####################### *//** ####################### *//** ####################### */
