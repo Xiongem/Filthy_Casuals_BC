@@ -102,7 +102,7 @@ $year = date('y');
                     }
                 } else {
                     ?>
-                <form class="rec-form" action="php/process-setFriendRec.php" method="post">
+                <form class="rec-form" action="php/process-setFriendRecs.php" method="post">
                     <div class="rec-wrapper">
                         <h3>Recommendation 1:</h3>
                         <div class="rec-item">
