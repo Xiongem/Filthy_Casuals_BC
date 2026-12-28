@@ -155,7 +155,7 @@
     }
     .table-row-genre-none, .table-row-none {
         width: 100%;
-        min-height: 0.5em;
+        min-height: 1em;
         padding: 4px 8px;
     }
     .table-column, .table-header {
