@@ -201,7 +201,7 @@ if ($stmt -> execute() && $stmt -> affected_rows >0) {
                                 <u><?=$title?></u>
                             </a>
                         <?php } else {?>
-                            <?=$title?>
+                            <p><?=$title?></p>
                         <?php } ?>
                     </div>
                     <div class="table-column">
