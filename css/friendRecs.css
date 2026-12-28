@@ -186,6 +186,9 @@
         white-space: -o-pre-wrap;   /* Opera 7 */     
         word-wrap: break-word;      /* IE */ 
     }
+    .table-column:first-child, .table-header:first-child {
+        border-left: none;
+    }
     .table-header {
         background-color: var(--secondary-dark);
         color: var(--text-light);
@@ -199,6 +202,7 @@
     .ranking-row {
         display: flex;
         justify-content: space-between;
+        padding: 4px 8px;
     }
     .counters-wrapper {
         display: flex;
