@@ -168,7 +168,8 @@ a {
         align-items: center;
         width: 95%;
         min-height: 10em;
-        height: fit-content;
+        overflow-y: auto;
+        max-height: 90vh;
 
         background-color: var(--background);
         border-radius: 12px;

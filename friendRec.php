@@ -36,7 +36,7 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
 </head>
 <body id="body">
     <div class="popup-wrapper hide" id="editPopup">
-        <div class="popup-container-recs" style="overflow-y:auto;">
+        <div class="popup-container-recs">
             <div class="close-wrapper">
                 <ion-icon name="close" onclick="closeSetRecs()"></ion-icon>
             </div>
