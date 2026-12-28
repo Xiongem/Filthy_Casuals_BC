@@ -129,22 +129,21 @@
     .table-wrapper {
         display: flex;
         flex-direction: column;
-        align-items: center;
         width: 1500px;
         overflow-x: auto;
         background-color: var(--alt-rows);
-        border: 2px solid var(--secondary-dark);
+        /* border: 2px solid var(--secondary-dark); */
         /* margin: 1em 0 2em 0; */
     }
     .table-row-genre {
         display: grid;
         grid-template-columns: 40% 40% 20%;
-        width: 99%;
+        width: 100%;
     }
     .table-row {
         display: grid;
         grid-template-columns: 30% 30% 20% 20%;
-        width: 99%;
+        width: 100%;
     }
     .table-column, .table-header {
         display: flex;
