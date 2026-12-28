@@ -118,6 +118,12 @@
         width: 90%;
         margin-bottom: 2em;
     }
+    .search-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
     #genreToggle {
         display: flex;
         justify-content: center;

@@ -19,6 +19,27 @@ $genreState = $_POST["genre"];
 
 $sort = $_POST["sort"];
 
+$genre = array("fiction", "nonfiction", "short_story", "fanfic", "poetry", "novella", "academic", "young_adult", "comic", "other");
+
 if ($genreState == 1) {
+
+
+    if ($sort == "title") {
+        $searchQuery = $_SESSION["conn"]->query("SELECT * 
+                                                FROM `friendRecs`
+                                                WHERE `title` LIKE '%$searchValue%' 
+                                                ORDER BY `genre` DESC");
+    } elseif ($sort == "author") {
+        $searchQuery = $_SESSION["conn"]->query("SELECT * 
+                                                FROM `friendRecs` 
+                                                WHERE `author` LIKE '%$searchValue%' 
+                                                ORDER BY `genre` DESC");
+    } elseif ($sort == "username") {
+        $searchQuery = $_SESSION["conn"]->query("SELECT * 
+                                                FROM `friendRecs` 
+                                                WHERE `username` LIKE '%$searchValue%' 
+                                                ORDER BY `genre` DESC");
+    }
+} else {
 
 }
