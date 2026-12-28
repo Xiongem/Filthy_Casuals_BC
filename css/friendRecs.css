@@ -159,9 +159,9 @@
         flex-wrap: nowrap;
         text-align: center;
         border-left: 1px solid var(--accent);
-        min-width: 8em;
+        min-width: 10em;
         width: 100%;
-        padding: 4px;
+        padding: 4px 8px;
 
         white-space: pre-wrap;      /* Webkit */    
         white-space: -moz-pre-wrap; /* Firefox */     
