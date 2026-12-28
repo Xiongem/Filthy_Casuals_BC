@@ -9,21 +9,213 @@ require($_SERVER['DOCUMENT_ROOT'] . '/php/utilities.php');
 dbConnect();
 
 $userID = $_POST['userID'];
+
+$year = date('y');
 ?>
 
+<div class="rec-form-title">
+    <h2>Update Friend Recommendations</h2>
+</div>
 <form action="">
-    
-</form>
 
 <?php
 $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` = $year AND `user_id` = $userID");
         $row = mysqli_num_rows($fetch_query);
         if($row>0) {
+            $i == 0;
             while($rec = mysqli_fetch_array($fetch_query)) {
-
-
-
+                $recID = $row["rec_id"];
+                $title = $row["title"];
+                $author = $row["author"];
+                $url = $row["url"];
+                $genre = $row["genre"];
+                $i++;
+                ?>
+            <div class="rec-wrapper">
+                <h3>Recommendation <?=$i?>:</h3>
+                <div class="rec-item">
+                    <label>Title:</label>
+                    <input type="text" class="inputs" name="title_<?=$i?>" maxlength="200" value="<?=$title?>">
+                </div>
+                <div class="rec-item">
+                    <label>Author:</label>
+                    <input type="text" class="inputs" name="author_<?=$i?>" maxlength="200" value="<?=$author?>">
+                </div>
+                <div class="rec-item">
+                    <label>Genre:</label>
+                    <select class="inputs" name="genre_<?=$i?>">
+                        <option <?php if ($genre == "fiction") { ?> selected="selected" <?php } ?> value="fiction">fiction</option>
+                        <option <?php if ($genre == "nonfiction") { ?> selected="selected" <?php } ?> value="nonfiction">nonfiction</option>
+                        <option <?php if ($genre == "short_story") { ?> selected="selected" <?php } ?> value="short_story">short story</option>
+                        <option <?php if ($genre == "fanfic") { ?> selected="selected" <?php } ?> value="fanfic">fanfic</option>
+                        <option <?php if ($genre == "poetry") { ?> selected="selected" <?php } ?> value="poetry">poetry</option>
+                        <option <?php if ($genre == "novella") { ?> selected="selected" <?php } ?> value="novella">novella</option>
+                        <option <?php if ($genre == "academic") { ?> selected="selected" <?php } ?> value="academic">academic</option>
+                        <option <?php if ($genre == "young_adult") { ?> selected="selected" <?php } ?> value="young_adult">young adult</option>
+                        <option <?php if ($genre == "comic") { ?> selected="selected" <?php } ?> value="comic">comic</option>
+                        <option <?php if ($genre == "other") { ?> selected="selected" <?php } ?> value="other">other</option>
+                    </select>
+                </div>
+                <div class="url-wrapper">
+                    <label>"URL to website or review (optional)"</label>
+                    <input type="text" class="inputs" name="url_<?=$i?>" maxlength="300" value="<?=$url?>">
+                </div>
+            </div>
+<?php
             }
         } else {
-
+            ?>
+            <div class="rec-wrapper">
+                <h3>Recommendation 1:</h3>
+                <div class="rec-item">
+                    <label>Title:</label>
+                    <input type="text" class="inputs" name="title_1" maxlength="200">
+                </div>
+                <div class="rec-item">
+                    <label>Author:</label>
+                    <input type="text" class="inputs" name="author_1>" maxlength="200">
+                </div>
+                <div class="rec-item">
+                    <label>Genre:</label>
+                    <select class="inputs" name="genre_1>">
+                        <option value="fiction">fiction</option>
+                        <option value="nonfiction">nonfiction</option>
+                        <option value="short_story">short story</option>
+                        <option value="fanfic">fanfic</option>
+                        <option value="poetry">poetry</option>
+                        <option value="novella">novella</option>
+                        <option value="academic">academic</option>
+                        <option value="young_adult">young adult</option>
+                        <option value="comic">comic</option>
+                        <option value="other">other</option>
+                    </select>
+                </div>
+                <div class="url-wrapper">
+                    <label>"URL to website or review (optional)"</label>
+                    <input type="text" class="inputs" name="url_1" maxlength="300">
+                </div>
+            </div>
+            <div class="rec-wrapper">
+                <h3>Recommendation 2:</h3>
+                <div class="rec-item">
+                    <label>Title:</label>
+                    <input type="text" class="inputs" name="title_2" maxlength="200">
+                </div>
+                <div class="rec-item">
+                    <label>Author:</label>
+                    <input type="text" class="inputs" name="author_2>" maxlength="200">
+                </div>
+                <div class="rec-item">
+                    <label>Genre:</label>
+                    <select class="inputs" name="genre_2>">
+                        <option value="fiction">fiction</option>
+                        <option value="nonfiction">nonfiction</option>
+                        <option value="short_story">short story</option>
+                        <option value="fanfic">fanfic</option>
+                        <option value="poetry">poetry</option>
+                        <option value="novella">novella</option>
+                        <option value="academic">academic</option>
+                        <option value="young_adult">young adult</option>
+                        <option value="comic">comic</option>
+                        <option value="other">other</option>
+                    </select>
+                </div>
+                <div class="url-wrapper">
+                    <label>"URL to website or review (optional)"</label>
+                    <input type="text" class="inputs" name="url_2" maxlength="300">
+                </div>
+            </div>
+            <div class="rec-wrapper">
+                <h3>Recommendation 3:</h3>
+                <div class="rec-item">
+                    <label>Title:</label>
+                    <input type="text" class="inputs" name="title_3" maxlength="200">
+                </div>
+                <div class="rec-item">
+                    <label>Author:</label>
+                    <input type="text" class="inputs" name="author_3>" maxlength="200">
+                </div>
+                <div class="rec-item">
+                    <label>Genre:</label>
+                    <select class="inputs" name="genre_3>">
+                        <option value="fiction">fiction</option>
+                        <option value="nonfiction">nonfiction</option>
+                        <option value="short_story">short story</option>
+                        <option value="fanfic">fanfic</option>
+                        <option value="poetry">poetry</option>
+                        <option value="novella">novella</option>
+                        <option value="academic">academic</option>
+                        <option value="young_adult">young adult</option>
+                        <option value="comic">comic</option>
+                        <option value="other">other</option>
+                    </select>
+                </div>
+                <div class="url-wrapper">
+                    <label>"URL to website or review (optional)"</label>
+                    <input type="text" class="inputs" name="url_3" maxlength="300">
+                </div>
+            </div>
+            <div class="rec-wrapper">
+                <h3>Recommendation 4:</h3>
+                <div class="rec-item">
+                    <label>Title:</label>
+                    <input type="text" class="inputs" name="title_4" maxlength="200">
+                </div>
+                <div class="rec-item">
+                    <label>Author:</label>
+                    <input type="text" class="inputs" name="author_4>" maxlength="200">
+                </div>
+                <div class="rec-item">
+                    <label>Genre:</label>
+                    <select class="inputs" name="genre_4>">
+                        <option value="fiction">fiction</option>
+                        <option value="nonfiction">nonfiction</option>
+                        <option value="short_story">short story</option>
+                        <option value="fanfic">fanfic</option>
+                        <option value="poetry">poetry</option>
+                        <option value="novella">novella</option>
+                        <option value="academic">academic</option>
+                        <option value="young_adult">young adult</option>
+                        <option value="comic">comic</option>
+                        <option value="other">other</option>
+                    </select>
+                </div>
+                <div class="url-wrapper">
+                    <label>"URL to website or review (optional)"</label>
+                    <input type="text" class="inputs" name="url_4" maxlength="300">
+                </div>
+            </div>
+            <div class="rec-wrapper">
+                <h3>Recommendation 5:</h3>
+                <div class="rec-item">
+                    <label>Title:</label>
+                    <input type="text" class="inputs" name="title_5" maxlength="200">
+                </div>
+                <div class="rec-item">
+                    <label>Author:</label>
+                    <input type="text" class="inputs" name="author_5>" maxlength="200">
+                </div>
+                <div class="rec-item">
+                    <label>Genre:</label>
+                    <select class="inputs" name="genre_5>">
+                        <option value="fiction">fiction</option>
+                        <option value="nonfiction">nonfiction</option>
+                        <option value="short_story">short story</option>
+                        <option value="fanfic">fanfic</option>
+                        <option value="poetry">poetry</option>
+                        <option value="novella">novella</option>
+                        <option value="academic">academic</option>
+                        <option value="young_adult">young adult</option>
+                        <option value="comic">comic</option>
+                        <option value="other">other</option>
+                    </select>
+                </div>
+                <div class="url-wrapper">
+                    <label>"URL to website or review (optional)"</label>
+                    <input type="text" class="inputs" name="url_5" maxlength="300">
+                </div>
+            </div>
+<?php
         }
+?>
+</form>

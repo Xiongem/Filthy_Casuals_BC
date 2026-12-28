@@ -86,7 +86,13 @@ if ($stmt -> execute() && $stmt -> affected_rows >0) {
                     </div>
                     <div class="table-row-genre">
                         <div class="table-column">
-                            <?=$title?>
+                            <?php if (isset($url)) { ?>
+                            <a href="<?=$url?>">
+                                <?=$title?>
+                            </a>
+                            <?php } else {
+                                $title;
+                            } ?>
                         </div>
                         <div class="table-column">
                             <?=$author?>
@@ -178,7 +184,13 @@ if ($stmt -> execute() && $stmt -> affected_rows >0) {
                     ?>
                 <div class="table-row">
                     <div class="table-column">
-                        <?=$title?>
+                        <?php if (isset($url)) { ?>
+                        <a href="<?=$url?>">
+                            <?=$title?>
+                        </a>
+                        <?php } else {
+                            $title;
+                        } ?>
                     </div>
                     <div class="table-column">
                         <?=$author?>

@@ -78,7 +78,13 @@ if ($genreState == 1) {
                 </div>
                 <div class="table-row-genre">
                     <div class="table-column">
-                        <?=$title?>
+                        <?php if (isset($url)) { ?>
+                        <a href="<?=$url?>">
+                            <?=$title?>
+                        </a>
+                        <?php } else {
+                            $title;
+                        } ?>
                     </div>
                     <div class="table-column">
                         <?=$author?>
@@ -170,7 +176,13 @@ if ($genreState == 1) {
                 ?>
             <div class="table-row">
                 <div class="table-column">
-                    <?=$title?>
+                    <?php if (isset($url)) { ?>
+                    <a href="<?=$url?>">
+                        <?=$title?>
+                    </a>
+                    <?php } else {
+                        $title;
+                    } ?>
                 </div>
                 <div class="table-column">
                     <?=$author?>
