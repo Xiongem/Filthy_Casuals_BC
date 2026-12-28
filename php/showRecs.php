@@ -23,24 +23,25 @@ $genre = array("fiction", "nonfiction", "short_story", "fanfic", "poetry", "nove
 
 if ($genreState == 1) {
     ?>
-    <div class="table-wrapper">
-        <div class="table-row-genre table-head">
-            <div class="table-header">
-                <h2>Title</h2>
-                <ion-icon name="caret-down-outline"></ion-icon>
-                <ion-icon class="hide" name="caret-up-outline"></ion-icon>
+    <div style="overflow-x:auto;">
+        <div class="table-wrapper">
+            <div class="table-row-genre table-head">
+                <div class="table-header">
+                    <h2>Title</h2>
+                    <ion-icon name="caret-down-outline"></ion-icon>
+                    <ion-icon class="hide" name="caret-up-outline"></ion-icon>
+                </div>
+                <div class="table-header">
+                    <h2>Author</h2>Author
+                    <ion-icon class="hide" name="caret-down-outline"></ion-icon>
+                    <ion-icon name="caret-up-outline"></ion-icon>
+                </div>
+                <div class="table-header">
+                    <h2>Recommender</h2>
+                    <ion-icon class="hide" name="caret-down-outline"></ion-icon>
+                    <ion-icon name="caret-up-outline"></ion-icon>
+                </div>
             </div>
-            <div class="table-header">
-                <h2>Author</h2>Author
-                <ion-icon class="hide" name="caret-down-outline"></ion-icon>
-                <ion-icon name="caret-up-outline"></ion-icon>
-            </div>
-            <div class="table-header">
-                <h2>Recommender</h2>
-                <ion-icon class="hide" name="caret-down-outline"></ion-icon>
-                <ion-icon name="caret-up-outline"></ion-icon>
-            </div>
-        </div>
 <?php
     foreach ($genre as $value) {
         $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE genre = $value AND `year` = $year ORDER BY `title` DESC");
@@ -106,33 +107,35 @@ if ($genreState == 1) {
                     </div>
                 </div>
             </div>
+        </div>
                 <?php
                 }
             }
     }
 } else {
     ?>
-    <div class="table-wrapper">
-        <div class="table-row table-head">
-            <div class="table-column table-header">
-                <h2>Title</h2>
-                <ion-icon size="large" class="icon" name="caret-down-outline"></ion-icon>
-                <ion-icon size="large" class="hide icon" name="caret-up-outline"></ion-icon>
+    <div style="overflow-x:auto;">
+        <div class="table-wrapper">
+            <div class="table-row table-head">
+                <div class="table-column table-header">
+                    <h2>Title</h2>
+                    <ion-icon size="large" class="icon" name="caret-down-outline"></ion-icon>
+                    <ion-icon size="large" class="hide icon" name="caret-up-outline"></ion-icon>
+                </div>
+                <div class="table-column table-header">
+                    <h2>Author</h2>
+                    <ion-icon size="large" class="hide icon" name="caret-down-outline"></ion-icon>
+                    <ion-icon size="large" class="icon" name="caret-up-outline"></ion-icon>
+                </div>
+                <div class="table-column table-header">
+                    <h2>Genre</h2>
+                </div>
+                <div class="table-column table-header">
+                    <h2>Recommender</h2>
+                    <ion-icon size="large" class="hide icon" name="caret-down-outline"></ion-icon>
+                    <ion-icon size="large" class="icon" name="caret-up-outline"></ion-icon>
+                </div>
             </div>
-            <div class="table-column table-header">
-                <h2>Author</h2>
-                <ion-icon size="large" class="hide icon" name="caret-down-outline"></ion-icon>
-                <ion-icon size="large" class="icon" name="caret-up-outline"></ion-icon>
-            </div>
-            <div class="table-column table-header">
-                <h2>Genre</h2>
-            </div>
-            <div class="table-column table-header">
-                <h2>Recommender</h2>
-                <ion-icon size="large" class="hide icon" name="caret-down-outline"></ion-icon>
-                <ion-icon size="large" class="icon" name="caret-up-outline"></ion-icon>
-            </div>
-        </div>
 <?php
     $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` = $year ORDER BY `title` DESC");
         $row = mysqli_num_rows($fetch_query);
@@ -196,6 +199,7 @@ if ($genreState == 1) {
                 </div>
             </div>
         </div>
+    </div>
             <?php
             }
         }

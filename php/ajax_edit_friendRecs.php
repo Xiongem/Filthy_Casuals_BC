@@ -10,3 +10,21 @@ dbConnect();
 
 $userID = $_POST['userID'];
 
+$sql = "SELECT * FROM `friendRecs` WHERE `user_id` = '$userID'";
+    $result = $_SESSION["conn"]->query($sql);
+    $rec = $result->fetch_assoc();
+        if (isset($rec)) {
+
+        }
+
+$fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` = $year AND `user_id` = $userID");
+        $row = mysqli_num_rows($fetch_query);
+        if($row>0) {
+            while($rec = mysqli_fetch_array($fetch_query)) {
+
+
+
+            }
+        } else {
+            
+        }
