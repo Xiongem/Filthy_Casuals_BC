@@ -76,7 +76,7 @@ if ($genreState == 1) {
                         ?>
 
                 <div class="genre-row">
-                    <?=$genre?>
+                    <h2><?=$genre?></h2>
                 </div>
                 <div class="table-row-genre">
                     <div class="table-column">
