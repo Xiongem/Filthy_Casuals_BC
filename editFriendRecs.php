@@ -22,6 +22,7 @@ date_default_timezone_set("$timezone");
 $year = date('y');
 
 if (isset($_POST["title_1"]) || isset($_POST["author_1"]) || isset($_POST["url_1"])) {
+    echo "hello";
     $stmt1 = $_SESSION['conn'] -> prepare("INSERT INTO `friendRecs` (`user_id`,
                                                                     `username`,
                                                                     `year`,
@@ -41,7 +42,7 @@ if (isset($_POST["title_1"]) || isset($_POST["author_1"]) || isset($_POST["url_1
                             $_POST["genre_1"]);
 
     if ($stmt -> execute() && $stmt -> affected_rows > 0) {
-        
+        echo "success";
     } else {
         echo "failed to update 1st recommendation" . $stmt -> error;
     }
