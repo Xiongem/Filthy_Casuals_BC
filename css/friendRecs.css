@@ -126,6 +126,7 @@
     }
     #genreToggle {
         display: flex;
+        flex-direction: row;
         justify-content: center;
         align-items: center;
         grid-column: span 2 / span 2;
