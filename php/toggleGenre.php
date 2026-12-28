@@ -38,18 +38,18 @@ if ($stmt -> execute() && $stmt -> affected_rows >0) {
         <div class="table-row-genre table-head">
             <div class="table-header">
                 <h2>Title</h2>
-                <ion-icon size="large" name="caret-down-outline"></ion-icon>
-                <ion-icon size="large" class="hide" name="caret-up-outline"></ion-icon>
+                <ion-icon size="large" class="icon" name="caret-down-outline" onclick="selectRecTpye('title')"></ion-icon>
+                <ion-icon size="large" class="icon hide" name="caret-up-outline"></ion-icon>
             </div>
             <div class="table-header">
                 <h2>Author</h2>
-                <ion-icon size="large" class="hide" name="caret-down-outline"></ion-icon>
-                <ion-icon size="large" name="caret-up-outline"></ion-icon>
+                <ion-icon size="large" class="icon hide" name="caret-down-outline"></ion-icon>
+                <ion-icon size="large" class="icon" name="caret-up-outline" onclick="selectRecTpye('author')"></ion-icon>
             </div>
             <div class="table-header">
                 <h2>Recommender</h2>
-                <ion-icon size="large" class="hide" name="caret-down-outline"></ion-icon>
-                <ion-icon size="large" name="caret-up-outline"></ion-icon>
+                <ion-icon size="large" class="icon hide" name="caret-down-outline"></ion-icon>
+                <ion-icon size="large" class="icon" name="caret-up-outline" onclick="selectRecTpye('username')"></ion-icon>
             </div>
         </div>
     <?php
@@ -58,21 +58,29 @@ if ($stmt -> execute() && $stmt -> affected_rows >0) {
                 $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE genre = $value AND `year` = $year ORDER BY `title` DESC");
                     $row = mysqli_num_rows($fetch_query);
                     if($row>0) {
+                        if ($value == "short_story") {
+                            $value = "short story";
+                        }
+                        ?>
+                        <div class="genre-row">
+                            <h2><?=$value?></h2>
+                        </div>
+                        <?php
                         while($rec = mysqli_fetch_array($fetch_query)) {
-                            $recID = $row["rec_id"];
-                            $user_ID = $row["user_id"];
-                            $username = $row["username"];
-                            $title = $row["title"];
-                            $author = $row["author"];
-                            $url = $row["url"];
-                            $genre = $row["genre"];
-                            $readNum = $row["read_num"];
-                            $likeNum = $row["like_num"];
-                            $loveNum = $row["love_num"];
-                            $upvoteNum = $row["upvote_num"];
+                            $recID = $rec["rec_id"];
+                            $user_ID = $rec["user_id"];
+                            $username = $rec["username"];
+                            $title = $rec["title"];
+                            $author = $rec["author"];
+                            $url = $rec["url"];
+                            $genre = $rec["genre"];
+                            $readNum = $rec["read_num"];
+                            $likeNum = $rec["like_num"];
+                            $loveNum = $rec["love_num"];
+                            $upvoteNum = $rec["upvote_num"];
                             $upvote_check = false;
-                            $upvoted = explode(",", $row["upvoted"]);
-                                if (isset($row["upvoted"])) {
+                            $upvoted = explode(",", $rec["upvoted"]);
+                                if (isset($rec["upvoted"])) {
                                     foreach ($upvoted as $name) {
                                         if ($userID == $name) {
                                             $upvote_check = true;
@@ -81,18 +89,15 @@ if ($stmt -> execute() && $stmt -> affected_rows >0) {
                                 }
                             ?>
 
-                    <div class="genre-row">
-                        <?=$genre?>
-                    </div>
                     <div class="table-row-genre">
                         <div class="table-column">
-                            <?php if (isset($url)) { ?>
-                            <a href="<?=$url?>">
+                            <?php if ($url !== "") { ?>
+                                <a class="table-link" href="<?=$url?>">
+                                    <u><?=$title?></u>
+                                </a>
+                            <?php } else {?>
                                 <?=$title?>
-                            </a>
-                            <?php } else {
-                                $title;
-                            } ?>
+                            <?php } ?>
                         </div>
                         <div class="table-column">
                             <?=$author?>
@@ -104,21 +109,21 @@ if ($stmt -> execute() && $stmt -> affected_rows >0) {
                     <div class="ranking-row">
                         <div class="counters-wrapper">
                             <div class="counter">
-                                <ion-icon class="star" name="star"></ion-icon>
+                                <ion-icon size="medium" class="star rec-icon" name="star"></ion-icon>
                                 <?=$readNum?>
                             </div>
                             <div class="counter">
-                                <ion-icon class="thumb" name="thumbs-up"></ion-icon>
+                                <ion-icon size="medium" class="thumb rec-icon" name="thumbs-up"></ion-icon>
                                 <?=$likeNum?>
                             </div>
                             <div class="counter">
-                                <ion-icon class="heart" name="thumbs-up"></ion-icon>
+                                <ion-icon size="medium" class="heart rec-icon" name="heart"></ion-icon>
                                 <?=$loveNum?>
                             </div>
                         </div>
                         <div class="upvote-wrapper">
                             <div class="counter">
-                                <ion-icon <?php if ($upvote_check === true) { ?> class="upvote" <?php } ?> name="arrow-up-circle"></ion-icon>
+                                <ion-icon size="medium" class="<?php if ($upvote_check === true) { ?> upvote <?php } ?> rec-icon icon"  name="arrow-up-circle"></ion-icon>
                                 <?=$upvoteNum?>
                             </div>
                         </div>
@@ -135,46 +140,46 @@ if ($stmt -> execute() && $stmt -> affected_rows >0) {
         }
     } else {
         ?>
-            <div class="table-row table-head">
-                <div class="table-column table-header">
-                    <h2>Title</h2>
-                    <ion-icon size="large" class="icon" name="caret-down-outline"></ion-icon>
-                    <ion-icon size="large" class="hide icon" name="caret-up-outline"></ion-icon>
-                </div>
-                <div class="table-column table-header">
-                    <h2>Author</h2>
-                    <ion-icon size="large" class="hide icon" name="caret-down-outline"></ion-icon>
-                    <ion-icon size="large" class="icon" name="caret-up-outline"></ion-icon>
-                </div>
-                <div class="table-column table-header">
-                    <h2>Genre</h2>
-                </div>
-                <div class="table-column table-header">
-                    <h2>Recommender</h2>
-                    <ion-icon size="large" class="hide icon" name="caret-down-outline"></ion-icon>
-                    <ion-icon size="large" class="icon" name="caret-up-outline"></ion-icon>
-                </div>
+        <div class="table-row table-head">
+            <div class="table-column table-header">
+                <h2>Title</h2>
+                <ion-icon size="large" class="icon" name="caret-down-outline"></ion-icon>
+                <ion-icon size="large" class="hide icon" name="caret-up-outline"></ion-icon>
             </div>
+            <div class="table-column table-header">
+                <h2>Author</h2>
+                <ion-icon size="large" class="hide icon" name="caret-down-outline"></ion-icon>
+                <ion-icon size="large" class="icon" name="caret-up-outline"></ion-icon>
+            </div>
+            <div class="table-column table-header">
+                <h2>Genre</h2>
+            </div>
+            <div class="table-column table-header">
+                <h2>Recommender</h2>
+                <ion-icon size="large" class="hide icon" name="caret-down-outline"></ion-icon>
+                <ion-icon size="large" class="icon" name="caret-up-outline"></ion-icon>
+            </div>
+        </div>
     <?php
         if (isset($rec)) {
             $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` = $year ORDER BY `title` DESC");
                 $row = mysqli_num_rows($fetch_query);
                 if($row>0) {
                     while($rec = mysqli_fetch_array($fetch_query)) {
-                        $recID = $row["rec_id"];
-                        $user_ID = $row["user_id"];
-                        $username = $row["username"];
-                        $title = $row["title"];
-                        $author = $row["author"];
-                        $url = $row["url"];
-                        $genre = $row["genre"];
-                        $readNum = $row["read_num"];
-                        $likeNum = $row["like_num"];
-                        $loveNum = $row["love_num"];
-                        $upvoteNum = $row["upvote_num"];
+                        $recID = $rec["rec_id"];
+                        $user_ID = $rec["user_id"];
+                        $username = $rec["username"];
+                        $title = $rec["title"];
+                        $author = $rec["author"];
+                        $url = $rec["url"];
+                        $genre = $rec["genre"];
+                        $readNum = $rec["read_num"];
+                        $likeNum = $rec["like_num"];
+                        $loveNum = $rec["love_num"];
+                        $upvoteNum = $rec["upvote_num"];
                         $upvote_check = false;
-                        $upvoted = explode(",", $row["upvoted"]);
-                            if (isset($row["upvoted"])) {
+                        $upvoted = explode(",", $rec["upvoted"]);
+                            if (isset($rec["upvoted"])) {
                                 foreach ($upvoted as $name) {
                                     if ($userID == $name) {
                                         $upvote_check = true;
@@ -184,13 +189,13 @@ if ($stmt -> execute() && $stmt -> affected_rows >0) {
                     ?>
                 <div class="table-row">
                     <div class="table-column">
-                        <?php if (isset($url)) { ?>
+                        <?php if ($url !== "") { ?>
                         <a href="<?=$url?>">
                             <?=$title?>
                         </a>
-                        <?php } else {
-                            $title;
-                        } ?>
+                        <?php } else {?>
+                            <?=$title?>
+                        <?php } ?>
                     </div>
                     <div class="table-column">
                         <?=$author?>
@@ -205,15 +210,15 @@ if ($stmt -> execute() && $stmt -> affected_rows >0) {
                 <div class="ranking-row">
                     <div class="counters-wrapper">
                         <div class="counter">
-                            <ion-icon class="star" name="star"></ion-icon>
+                            <ion-icon size="medium" class="star rec-icon" name="star"></ion-icon>
                             <?=$readNum?>
                         </div>
                         <div class="counter">
-                            <ion-icon class="thumb" name="thumbs-up"></ion-icon>
+                            <ion-icon size="medium" class="thumb rec-icon" name="thumbs-up"></ion-icon>
                             <?=$likeNum?>
                         </div>
                         <div class="counter">
-                            <ion-icon class="heart" name="thumbs-up"></ion-icon>
+                            <ion-icon size="medium" class="heart rec-icon" name="heart"></ion-icon>
                             <?=$loveNum?>
                         </div>
                     </div>
