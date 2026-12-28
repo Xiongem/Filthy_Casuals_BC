@@ -193,6 +193,16 @@
     .table-header h2 {
         margin: 0 0.5em;
     }
+    .ranking-row {
+        display: flex;
+        justify-content: space-between;
+    }
+    .counters-wrapper {
+        display: flex;
+    }
+    .counter {
+        display: flex;
+    }
 
 
     .rec-form {
