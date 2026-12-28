@@ -16,7 +16,7 @@ $year = date('y');
 <div class="rec-form-title">
     <h2>Update Friend Recommendations</h2>
 </div>
-<form action="">
+<form class="rec-form" action="">
 
 <?php
 $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` = $year AND `user_id` = $userID");

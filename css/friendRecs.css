@@ -186,6 +186,10 @@
         margin: 0 0.5em;
     }
 
+
+    .rec-form {
+        width: 100%;
+    }
     .rec-form-title {
         margin: 1em 0;
     }
