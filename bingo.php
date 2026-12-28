@@ -54,7 +54,7 @@ $year = date('y');
                 <br><br>
                 When you complete a square on your bingo board, make sure to give that entry its challenge points,
                 AND click the checkbox that appears asking if that entry counts towards bingo. 
-                Only things makered this way will show up when you go to choose squares for your bingos.
+                Only things marked this way will show up when you go to choose squares for your bingo.
                 <br><br>
                 When you get a BINGO!, come back to this page, select the correct size bingo board, 
                 and choose the entries that make up the squares in the bingo. 

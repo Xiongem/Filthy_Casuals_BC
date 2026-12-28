@@ -21,25 +21,24 @@ $genreState = $_POST["genre"];
 
 if ($genreState == 1) {
     ?>
-    <div class="table-wrapper-genre">
-        <div class="table-row table-head">
-            <div class="table-column table-header">
+    <div class="table-wrapper">
+        <div class="table-row-genre table-head">
+            <div class="table-header">
                 Title
                 <ion-icon name="caret-down-outline"></ion-icon>
                 <ion-icon class="hide" name="caret-up-outline"></ion-icon>
             </div>
-            <div class="table-column table-header">
+            <div class="table-header">
                 Author
                 <ion-icon class="hide" name="caret-down-outline"></ion-icon>
                 <ion-icon name="caret-up-outline"></ion-icon>
             </div>
-            <div class="table-column table-header">
+            <div class="table-header">
                 Recommender
                 <ion-icon class="hide" name="caret-down-outline"></ion-icon>
                 <ion-icon name="caret-up-outline"></ion-icon>
             </div>
         </div>
-    </div>
 <?php
     foreach ($genre as $value) {
         $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE genre = $value AND `year` = $year ORDER BY `title` DESC");
@@ -71,7 +70,7 @@ if ($genreState == 1) {
                 <div class="genre-row">
                     <?=$genre?>
                 </div>
-                <div class="table-row">
+                <div class="table-row-genre">
                     <div class="table-column">
                         <?=$title?>
                     </div>
@@ -104,6 +103,7 @@ if ($genreState == 1) {
                         </div>
                     </div>
                 </div>
+            </div>
                 <?php
                 }
             }
@@ -131,7 +131,6 @@ if ($genreState == 1) {
                 <ion-icon name="caret-up-outline"></ion-icon>
             </div>
         </div>
-    </div>
 <?php
     $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` = $year ORDER BY `title` DESC");
         $row = mysqli_num_rows($fetch_query);
@@ -194,6 +193,7 @@ if ($genreState == 1) {
                     </div>
                 </div>
             </div>
+        </div>
             <?php
             }
         }
