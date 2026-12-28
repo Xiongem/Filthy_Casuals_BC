@@ -196,6 +196,7 @@
     .ranking-row {
         display: flex;
         justify-content: space-between;
+        background-color: var(--accent);
     }
     .counters-wrapper {
         display: flex;
