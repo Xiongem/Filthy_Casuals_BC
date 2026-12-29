@@ -112,11 +112,6 @@ if (isset($rec)) {
                     </div>
                     <div class="table-column">
                         <div class="table-item">
-                            <p><?=$genre?></p>
-                        </div>
-                    </div>
-                    <div class="table-column">
-                        <div class="table-item">
                             <p><?=$username?></p>
                         </div>
                     </div>

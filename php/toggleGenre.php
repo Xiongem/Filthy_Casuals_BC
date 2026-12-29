@@ -112,11 +112,6 @@ if ($stmt -> execute() && $stmt -> affected_rows >0) {
                         </div>
                         <div class="table-column">
                             <div class="table-item">
-                                <p><?=$genre?></p>
-                            </div>
-                        </div>
-                        <div class="table-column">
-                            <div class="table-item">
                                 <p><?=$username?></p>
                             </div>
                         </div>
