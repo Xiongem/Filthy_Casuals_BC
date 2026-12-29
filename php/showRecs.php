@@ -201,13 +201,16 @@ if ($genreState == 1) {
                     <?php } ?>
                 </div>
                 <div class="table-column">
-                    <?=$author?>
+                    <div class="table-item">
+                        <p><?=$author?></p>
                 </div>
                 <div class="table-column">
-                    <?=$genre?>
+                    <div class="table-item">
+                        <p><?=$genre?></p>
                 </div>
                 <div class="table-column">
-                    <?=$username?>
+                    <div class="table-item">
+                        <p><?=$username?></p>
                 </div>
             </div>
             <div class="ranking-row">
