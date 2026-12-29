@@ -214,6 +214,24 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                     showRecs();
                 }
             }
+
+            function selectRecType(sort) {
+                var userID = <?=$userID?>;
+                var genre = 1;
+
+                $.ajax ({
+                    url: "php/selectRecType.php",
+                    method: "post",
+                    data: {
+                        userID:userID,
+                        sort:sort,
+                        genre:genre
+                    },
+                    success:function(result) {
+                        $("#recTable").html(result);
+                    }
+                })
+            }
         } else {
             // IF USER HAS GENRE SORT TOGGLED OFF
             function showRecs() {
@@ -256,6 +274,24 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                 } else {
                     showRecs();
                 }
+            }
+
+            function selectRecType(sort) {
+                var userID = <?=$userID?>;
+                var genre = 0;
+
+                $.ajax ({
+                    url: "php/selectRecType.php",
+                    method: "post",
+                    data: {
+                        userID:userID,
+                        sort:sort,
+                        genre:genre
+                    },
+                    success:function(result) {
+                        $("#recTable").html(result);
+                    }
+                })
             }
         }
     </script>
