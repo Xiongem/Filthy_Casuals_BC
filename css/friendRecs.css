@@ -102,7 +102,7 @@
         align-items: center;
         width: 90%;
         max-width: 30em;
-        margin: 1em;
+        margin: 0 1em 2em 1em;
     }
     .key-content {
         display: flex;
