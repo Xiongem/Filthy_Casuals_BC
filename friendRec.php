@@ -174,9 +174,7 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
             // IF USER HAS GENRE SORT TOGGLED ON
             function showRecs() {
                 var userID = <?=$userID?>;
-                var genre = 1;
-                console.log("showing recs - genre");
-                
+                var genre = 1;  
 
                 $.ajax ({
                     url: "php/showRecs.php",
@@ -218,8 +216,6 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
             function selectRecType(sort) {
                 var userID = <?=$userID?>;
                 var genre = 1;
-                console.log("selected rec - genre");
-                
 
                 $.ajax ({
                     url: "php/selectRecType.php",
@@ -239,7 +235,6 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
             function showRecs() {
                 var userID = <?=$userID?>;
                 var genre = 0;
-                console.log("showing recs - none");
 
                 $.ajax ({
                     url: "php/showRecs.php",
@@ -281,7 +276,6 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
             function selectRecType(sort) {
                 var userID = <?=$userID?>;
                 var genre = 0;
-                console.log("selected rec - none");
 
                 $.ajax ({
                     url: "php/selectRecType.php",
