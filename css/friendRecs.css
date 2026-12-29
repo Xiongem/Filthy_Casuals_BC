@@ -109,7 +109,7 @@
         align-items: center;
         justify-content: space-evenly;
         /* width: 100%; */
-        max-width: 5em;
+        max-width: 7em;
     }
     .search-wrapper {
         display: grid;
