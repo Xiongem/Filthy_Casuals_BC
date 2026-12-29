@@ -17,7 +17,7 @@ $year = date('y');
 ?>
 
 <div class="rec-form-title">
-    <h2>Update Friend Recommendations</h2>
+    <h2>Set Friend Recommendations</h2>
 </div>
 
 <?php

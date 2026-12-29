@@ -50,9 +50,16 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
         <?= makeNav() ?>
     </header>
     <div class="wrapper">
+        <?php
+        if (isset($rec)) { ?>
+        <div class="button-wrapper">
+            <div class="buttons" onclick="openSetRecs()">Update Recs</div>
+        </div>
+        <?php } else { ?>
         <div class="button-wrapper">
             <div class="buttons" onclick="openSetRecs()">Set Recs</div>
         </div>
+        <?php } ?>
 
         <div class="key-wrapper">
             <div class="key-content">
