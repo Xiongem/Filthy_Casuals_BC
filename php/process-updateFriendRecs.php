@@ -20,13 +20,14 @@ if ($_POST["title_1"] !== "") {
                                                                 `author` = ?, 
                                                                 `url` = ?,
                                                                 `genre` = ?
-                                                            WHERE `user_id` = ?");
+                                                            WHERE `user_id` = ? AND rec_id = ?");
     $stmt1 -> bind_param("ssssi", 
                         $_POST["title_1"],
                         $_POST["author_1"],
                         $_POST["url_1"],
                         $_POST["genre_1"], 
-                        $userID);
+                        $userID,
+                        $_POST["id_1"]);
 
     if ($stmt1 -> execute() && $stmt1 -> affected_rows > 0) {
         
@@ -40,13 +41,14 @@ if ($_POST["title_2"] !== "") {
                                                                 `author` = ?, 
                                                                 `url` = ?,
                                                                 `genre` = ?
-                                                            WHERE `user_id` = ?");
+                                                            WHERE `user_id` = ? AND rec_id = ?");
     $stmt2 -> bind_param("ssssi", 
                         $_POST["title_2"],
                         $_POST["author_2"],
                         $_POST["url_2"],
                         $_POST["genre_2"], 
-                        $userID);
+                        $userID,
+                        $_POST["id_2"]);
 
     if ($stmt2 -> execute() && $stmt2 -> affected_rows > 0) {
         
@@ -60,13 +62,14 @@ if ($_POST["title_3"] !== "") {
                                                                 `author` = ?, 
                                                                 `url` = ?,
                                                                 `genre` = ?
-                                                            WHERE `user_id` = ?");
+                                                            WHERE `user_id` = ? AND rec_id = ?");
     $stmt3 -> bind_param("ssssi", 
                         $_POST["title_3"],
                         $_POST["author_3"],
                         $_POST["url_3"],
                         $_POST["genre_3"], 
-                        $userID);
+                        $userID,
+                        $_POST["id_3"]);
 
     if ($stmt3 -> execute() && $stmt3 -> affected_rows > 0) {
         
@@ -80,13 +83,14 @@ if ($_POST["title_4"] !== "") {
                                                                 `author` = ?, 
                                                                 `url` = ?,
                                                                 `genre` = ?
-                                                            WHERE `user_id` = ?");
+                                                            WHERE `user_id` = ? AND rec_id = ?");
     $stmt4 -> bind_param("ssssi", 
                         $_POST["title_4"],
                         $_POST["author_4"],
                         $_POST["url_4"],
                         $_POST["genre_4"], 
-                        $userID);
+                        $userID,
+                        $_POST["id_4"]);
 
     if ($stmt4 -> execute() && $stmt4 -> affected_rows > 0) {
         
@@ -100,13 +104,14 @@ if ($_POST["title_5"] !== "") {
                                                                 `author` = ?, 
                                                                 `url` = ?,
                                                                 `genre` = ?
-                                                            WHERE `user_id` = ?");
+                                                            WHERE `user_id` = ? AND rec_id = ?");
     $stmt5 -> bind_param("ssssi", 
                         $_POST["title_5"],
                         $_POST["author_5"],
                         $_POST["url_5"],
                         $_POST["genre_5"], 
-                        $userID);
+                        $userID,
+                        $_POST["id_5"]);
 
     if ($stmt5 -> execute() && $stmt5 -> affected_rows > 0) {
         

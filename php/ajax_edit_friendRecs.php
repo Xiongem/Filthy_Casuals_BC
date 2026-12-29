@@ -72,6 +72,7 @@ $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` =
                 ?>
             <div class="rec-wrapper">
                 <h3>Recommendation <?=$i?>:</h3>
+                <input type="hidden" name="id_<?=$i?>" value="<?=$recID?>">
                 <div class="rec-item">
                     <label>Title:</label>
                     <input type="text" class="inputs" name="title_<?=$i?>" maxlength="200" value="<?=$title?>">
