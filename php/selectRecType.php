@@ -186,20 +186,11 @@ if ($genreState == 1) {
 <?php
     if (isset($rec)) {
         if ($sort == "title") {
-            $searchQuery = $_SESSION["conn"]->query("SELECT * 
-                                                        FROM friendRecs 
-                                                        WHERE `year` = '$year' 
-                                                        ORDER BY `title` DESC");
+            $searchQuery = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` = '$year' ORDER BY `title` DESC");
         } elseif ($sort == "author") {
-            $searchQuery = $_SESSION["conn"]->query("SELECT * 
-                                                        FROM friendRecs 
-                                                        WHERE `year` = '$year' 
-                                                        ORDER BY `author` DESC");
+            $searchQuery = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` = '$year' ORDER BY `author` DESC");
         } elseif ($sort == "username") {
-            $searchQuery = $_SESSION["conn"]->query("SELECT * 
-                                                        FROM friendRecs 
-                                                        WHERE `year` = '$year' 
-                                                        ORDER BY `username` DESC");
+            $searchQuery = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` = '$year' ORDER BY `username` DESC");
         }
         $row = mysqli_num_rows($searchQuery);
         if($row>0) {
