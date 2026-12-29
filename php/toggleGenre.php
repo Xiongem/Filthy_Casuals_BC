@@ -94,20 +94,29 @@ if ($stmt -> execute() && $stmt -> affected_rows >0) {
                     <div class="table-row-genre">
                         <div class="table-column">
                             <?php if ($url !== "") { ?>
-                                <a class="table-link" href="<?=$url?>">
+                                <a class="table-item" href="<?=$url?>">
                                     <u><?=$title?></u>
                                 </a>
                             <?php } else {?>
-                                <p>
-                                    <?=$title?>
-                                </p>
+                                <div class="table-item">
+                                    <p><?=$title?></p>
+                                </div>
                             <?php } ?>
                         </div>
                         <div class="table-column">
-                            <?=$author?>
+                            <div class="table-item">
+                                <p><?=$author?></p>
+                            </div>
                         </div>
                         <div class="table-column">
-                            <?=$username?>
+                            <div class="table-item">
+                                <p><?=$genre?></p>
+                            </div>
+                        </div>
+                        <div class="table-column">
+                            <div class="table-item">
+                                <p><?=$username?></p>
+                            </div>
                         </div>
                     </div>
                     <div class="ranking-row">
@@ -199,23 +208,29 @@ if ($stmt -> execute() && $stmt -> affected_rows >0) {
                 <div class="table-row">
                     <div class="table-column">
                         <?php if ($url !== "") { ?>
-                            <a class="table-link" href="<?=$url?>">
+                            <a class="table-item" href="<?=$url?>">
                                 <u><?=$title?></u>
                             </a>
                         <?php } else {?>
-                            <p>
-                                <?=$title?>
-                            </p>
+                            <div class="table-item">
+                                <p><?=$title?></p>
+                            </div>
                         <?php } ?>
                     </div>
                     <div class="table-column">
-                        <?=$author?>
+                        <div class="table-item">
+                            <p><?=$author?></p>
+                        </div>
                     </div>
                     <div class="table-column">
-                        <?=$genre?>
+                        <div class="table-item">
+                            <p><?=$genre?></p>
+                        </div>
                     </div>
                     <div class="table-column">
-                        <?=$username?>
+                        <div class="table-item">
+                            <p><?=$username?></p>
+                        </div>
                     </div>
                 </div>
                 <div class="ranking-row">
@@ -236,9 +251,9 @@ if ($stmt -> execute() && $stmt -> affected_rows >0) {
                     <div class="upvote-wrapper">
                         <div class="counter">
                             <ion-icon size="medium" 
-                                            class="<?php if ($upvote_check === true) { ?> upvote <?php } ?> rec-icon icon"  
-                                            name="arrow-up-circle">
-                                </ion-icon>
+                                        class="<?php if ($upvote_check === true) { ?> upvote <?php } ?> rec-icon icon"  
+                                        name="arrow-up-circle">
+                            </ion-icon>
                             <?=$upvoteNum?>
                         </div>
                     </div>
