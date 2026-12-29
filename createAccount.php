@@ -274,7 +274,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 </div>
 
                 <div class="check-wrapper spacing">
-                    <label class="labels">Email:</label>
+                    <label class="labels">Email:*</label>
                     <input type="email"
                         name="email"
                         id="email"
@@ -285,7 +285,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 </div>
 
                 <div class="check-wrapper spacing">
-                    <label class="labels">Name/Nickname:</label>
+                    <label class="labels">Name/Nickname:*</label>
                     <input type="text"
                         name="username"
                         id="username"
@@ -299,7 +299,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 </div>
 
                 <div class="check-wrapper spacing">
-                    <label class="labels">Password:</label>
+                    <label class="labels">Password:*</label>
                     <input type="password"
                         name="password"
                         id="password"
@@ -333,7 +333,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                 <div class="upload-wrapper">
                     <div class="pfp-wrapper">
-                        <label class="labels">Upload Profile Picture:</label>
+                        <label class="labels">Upload Profile Picture:*</label>
                         <div class="profile-picture">
                             <h1 class="upload-icon">
                                 <ion-icon size="large" name="add" aria-hidden="true"></ion-icon>
