@@ -264,4 +264,43 @@ if ($genreState == 1) {
 <?php
     }
 }
+?>
+<script>
+    if ($('#genre').is(':checked')) {
+        function selectRecType(sort) {
+            var userID = <?=$userID?>;
+            var genre = 1;
 
+            $.ajax ({
+                url: "php/selectRecType.php",
+                method: "post",
+                data: {
+                    userID:userID,
+                    sort:sort,
+                    genre:genre
+                },
+                success:function(result) {
+                    $("#recTable").html(result);
+                }
+            })
+        }
+    } else {
+        function selectRecType(sort) {
+            var userID = <?=$userID?>;
+            var genre = 0;
+
+            $.ajax ({
+                url: "php/selectRecType.php",
+                method: "post",
+                data: {
+                    userID:userID,
+                    sort:sort,
+                    genre:genre
+                },
+                success:function(result) {
+                    $("#recTable").html(result);
+                }
+            })
+        }
+    }
+</script>
