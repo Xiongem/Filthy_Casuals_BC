@@ -188,17 +188,17 @@ if ($genreState == 1) {
         if ($sort == "title") {
             $searchQuery = $_SESSION["conn"]->query("SELECT * 
                                                         FROM friendRecs 
-                                                        WHERE `genre` = '$value' AND `year` = '$year' 
+                                                        WHERE `year` = '$year' 
                                                         ORDER BY `title` DESC");
         } elseif ($sort == "author") {
             $searchQuery = $_SESSION["conn"]->query("SELECT * 
                                                         FROM friendRecs 
-                                                        WHERE `genre` = '$value' AND `year` = '$year' 
+                                                        WHERE `year` = '$year' 
                                                         ORDER BY `author` DESC");
         } elseif ($sort == "username") {
             $searchQuery = $_SESSION["conn"]->query("SELECT * 
                                                         FROM friendRecs 
-                                                        WHERE `genre` = '$value' AND `year` = '$year' 
+                                                        WHERE `year` = '$year' 
                                                         ORDER BY `username` DESC");
         }
         $row = mysqli_num_rows($searchQuery);
