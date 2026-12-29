@@ -270,6 +270,8 @@ if ($genreState == 1) {
         function selectRecType(sort) {
             var userID = <?=$userID?>;
             var genre = 1;
+            console.log("type selected - genre");
+            
 
             $.ajax ({
                 url: "php/selectRecType.php",
@@ -288,6 +290,7 @@ if ($genreState == 1) {
         function selectRecType(sort) {
             var userID = <?=$userID?>;
             var genre = 0;
+            console.log("type selected - none");
 
             $.ajax ({
                 url: "php/selectRecType.php",
