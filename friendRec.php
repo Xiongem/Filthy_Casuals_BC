@@ -69,22 +69,22 @@ $sql = "SELECT * FROM `friendRecs`";
             <div class="key-content">
                 <ion-icon class="star" name="star" size="large"></ion-icon>
                 <p> = </p>
-                <p># of times read</p>
+                <p>times read</p>
             </div>
             <div class="key-content">
                 <ion-icon class="thumb" name="thumbs-up" size="large"></ion-icon>
                 <p> = </p>
-                <p># of times liked</p>
+                <p>times liked</p>
             </div>
             <div class="key-content">
                 <ion-icon class="heart" name="heart" size="large"></ion-icon>
                 <p> = </p>
-                <p># of times loved</p>
+                <p>times loved</p>
             </div>
             <div class="key-content">
                 <ion-icon class="upvote" name="arrow-up-circle" size="large"></ion-icon>
                 <p> = </p>
-                <p># of times upvoted</p>
+                <p>times upvoted</p>
             </div>
         </div>
 
