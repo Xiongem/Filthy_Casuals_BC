@@ -152,17 +152,20 @@ if ($genreState == 1) {
 } else {
     ?>
         <div class="table-row table-head">
-            <div class="table-header">
+            <div class="table-column table-header">
                 <h2>Title</h2>
                 <ion-icon size="large" class="icon" name="caret-down-outline" onclick="selectRecType('title')"></ion-icon>
                 <ion-icon size="large" class="icon hide" name="caret-up-outline"></ion-icon>
             </div>
-            <div class="table-header">
+            <div class="table-column table-header">
                 <h2>Author</h2>
                 <ion-icon size="large" class="icon hide" name="caret-down-outline"></ion-icon>
                 <ion-icon size="large" class="icon" name="caret-up-outline" onclick="selectRecType('author')"></ion-icon>
             </div>
-            <div class="table-header">
+            <div class="table-column table-header">
+                <h2>Genre</h2>
+            </div>
+            <div class="table-column table-header">
                 <h2>Recommender</h2>
                 <ion-icon size="large" class="icon hide" name="caret-down-outline"></ion-icon>
                 <ion-icon size="large" class="icon" name="caret-up-outline" onclick="selectRecType('username')"></ion-icon>
