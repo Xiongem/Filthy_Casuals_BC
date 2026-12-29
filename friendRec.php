@@ -198,7 +198,7 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                 
                 if (value.length > min_length) {
                     $.ajax({
-                        url: "php/searcRecs.php",
+                        url: "php/searchRecs.php",
                         method: "post",
                         data: {
                             userID:userID,
