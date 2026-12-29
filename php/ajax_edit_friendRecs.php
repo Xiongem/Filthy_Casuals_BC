@@ -29,7 +29,7 @@ $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` =
             <form class="rec-form" action="php/process-updateFriendRecs.php" method="post">
 
     <?php
-            $i == 0;
+            $i = 0;
             while($rec = mysqli_fetch_array($fetch_query)) {
                 $recID = $row["rec_id"];
                 $title = $row["title"];
