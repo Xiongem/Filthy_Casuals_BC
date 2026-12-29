@@ -196,9 +196,7 @@ if ($genreState == 1) {
                         </a>
                     <?php } else {?>
                         <div class="table-item">
-                            <p>
-                                <?=$title?>
-                            </p>
+                            <p><?=$title?></p>
                         </div>
                     <?php } ?>
                 </div>
