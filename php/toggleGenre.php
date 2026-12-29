@@ -12,6 +12,8 @@ $userID = $_POST["userID"];
 $admin = $_SESSION["admin"];
 $toggle = $_POST["toggle"];
 
+$year = date('y');
+
 $sql = "SELECT * FROM `friendRecs`";
     $result = $_SESSION["conn"]->query($sql);
     $rec = $result->fetch_assoc();
