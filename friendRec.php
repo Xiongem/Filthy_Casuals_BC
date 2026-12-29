@@ -16,6 +16,10 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
     $user = $result->fetch_assoc();
         $admin = $user["admin"];
         $genreState = $user["genre"];
+
+$sql = "SELECT * FROM `friendRecs`";
+    $result = $_SESSION["conn"]->query($sql);
+    $rec = $result->fetch_assoc();
 ?>
 
 <!DOCTYPE html>
