@@ -14,6 +14,10 @@ $timezone = $_SESSION["timezone"];
 date_default_timezone_set("$timezone");
 
 $year = date('y');
+
+$sql = "SELECT * FROM `friendRecs`";
+    $result = $_SESSION["conn"]->query($sql);
+    $friendRec = $result->fetch_assoc();
 ?>
 
 <div class="rec-form-title">
@@ -225,8 +229,13 @@ $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` =
             </div>
 <?php
         }
-?>
+if (isset($friendRec)) { ?>
+<div class="button-wrapper">
+    <button class="buttons" type="submit" value="Submit">Update</button>
+</div>
+<?php } else {?>
 <div class="button-wrapper">
     <button class="buttons" type="submit" value="Submit">Set Recs</button>
 </div>
+<?php } ?>
 </form>
