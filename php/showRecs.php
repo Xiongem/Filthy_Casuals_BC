@@ -203,14 +203,17 @@ if ($genreState == 1) {
                 <div class="table-column">
                     <div class="table-item">
                         <p><?=$author?></p>
+                    </div>
                 </div>
                 <div class="table-column">
                     <div class="table-item">
                         <p><?=$genre?></p>
+                    </div>
                 </div>
                 <div class="table-column">
                     <div class="table-item">
                         <p><?=$username?></p>
+                    </div>
                 </div>
             </div>
             <div class="ranking-row">
