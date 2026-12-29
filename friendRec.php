@@ -218,6 +218,8 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
             function selectRecType(sort) {
                 var userID = <?=$userID?>;
                 var genre = 1;
+                console.log("selected rec - genre");
+                
 
                 $.ajax ({
                     url: "php/selectRecType.php",
@@ -279,6 +281,7 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
             function selectRecType(sort) {
                 var userID = <?=$userID?>;
                 var genre = 0;
+                console.log("selected rec - none");
 
                 $.ajax ({
                     url: "php/selectRecType.php",
