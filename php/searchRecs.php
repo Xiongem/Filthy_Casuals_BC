@@ -193,7 +193,7 @@ if (isset($rec)) {
         }
         $row = mysqli_num_rows($searchQuery);
         if($row>0) {
-            while($rec = mysqli_fetch_array($fetch_query)) {
+            while($rec = mysqli_fetch_array($searchQuery)) {
                 $recID = $rec["rec_id"];
                 $user_ID = $rec["user_id"];
                 $username = $rec["username"];
