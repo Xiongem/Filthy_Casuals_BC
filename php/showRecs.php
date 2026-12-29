@@ -90,16 +90,25 @@ if ($genreState == 1) {
                                 <u><?=$title?></u>
                             </a>
                         <?php } else {?>
-                            <p class="table-item">
-                                <?=$title?>
-                            </p>
+                            <div class="table-item">
+                                <p><?=$title?></p>
+                            </div>
                         <?php } ?>
                     </div>
                     <div class="table-column">
-                        <?=$author?>
+                        <div class="table-item">
+                            <p><?=$author?></p>
+                        </div>
                     </div>
                     <div class="table-column">
-                        <?=$username?>
+                        <div class="table-item">
+                            <p><?=$genre?></p>
+                        </div>
+                    </div>
+                    <div class="table-column">
+                        <div class="table-item">
+                            <p><?=$username?></p>
+                        </div>
                     </div>
                 </div>
                 <div class="ranking-row">
