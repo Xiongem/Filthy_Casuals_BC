@@ -276,7 +276,7 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                 }
             }
 
-            function selectRecTpye(sort) {
+            function selectRecType(sort) {
                 var userID = <?=$userID?>;
                 var genre = 0;
 
