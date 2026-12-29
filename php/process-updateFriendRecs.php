@@ -21,7 +21,7 @@ if ($_POST["title_1"] !== "") {
                                                                 `url` = ?,
                                                                 `genre` = ?
                                                             WHERE `user_id` = ? AND rec_id = ?");
-    $stmt1 -> bind_param("ssssi", 
+    $stmt1 -> bind_param("ssssii", 
                         $_POST["title_1"],
                         $_POST["author_1"],
                         $_POST["url_1"],
@@ -42,7 +42,7 @@ if ($_POST["title_2"] !== "") {
                                                                 `url` = ?,
                                                                 `genre` = ?
                                                             WHERE `user_id` = ? AND rec_id = ?");
-    $stmt2 -> bind_param("ssssi", 
+    $stmt2 -> bind_param("ssssii", 
                         $_POST["title_2"],
                         $_POST["author_2"],
                         $_POST["url_2"],
@@ -63,7 +63,7 @@ if ($_POST["title_3"] !== "") {
                                                                 `url` = ?,
                                                                 `genre` = ?
                                                             WHERE `user_id` = ? AND rec_id = ?");
-    $stmt3 -> bind_param("ssssi", 
+    $stmt3 -> bind_param("ssssii", 
                         $_POST["title_3"],
                         $_POST["author_3"],
                         $_POST["url_3"],
@@ -84,7 +84,7 @@ if ($_POST["title_4"] !== "") {
                                                                 `url` = ?,
                                                                 `genre` = ?
                                                             WHERE `user_id` = ? AND rec_id = ?");
-    $stmt4 -> bind_param("ssssi", 
+    $stmt4 -> bind_param("ssssii", 
                         $_POST["title_4"],
                         $_POST["author_4"],
                         $_POST["url_4"],
@@ -105,7 +105,7 @@ if ($_POST["title_5"] !== "") {
                                                                 `url` = ?,
                                                                 `genre` = ?
                                                             WHERE `user_id` = ? AND rec_id = ?");
-    $stmt5 -> bind_param("ssssi", 
+    $stmt5 -> bind_param("ssssii", 
                         $_POST["title_5"],
                         $_POST["author_5"],
                         $_POST["url_5"],
