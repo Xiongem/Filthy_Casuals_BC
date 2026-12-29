@@ -31,11 +31,11 @@ $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` =
     <?php
             $i = 0;
             while($rec = mysqli_fetch_array($fetch_query)) {
-                $recID = $row["rec_id"];
-                $title = $row["title"];
-                $author = $row["author"];
-                $url = $row["url"];
-                $genre = $row["genre"];
+                $recID = $rec["rec_id"];
+                $title = $rec["title"];
+                $author = $rec["author"];
+                $url = $rec["url"];
+                $genre = $rec["genre"];
                 $i++;
                 ?>
             <div class="rec-wrapper">
