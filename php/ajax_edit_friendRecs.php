@@ -33,13 +33,33 @@ $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` =
             <form class="rec-form" action="php/process-updateFriendRecs.php" method="post">
 
     <?php
-            for ($i=0; $i <= 5; $i++) { 
+            for ($i=1; $i < 6; $i++) { 
                 $rec = mysqli_fetch_array($fetch_query);
-                $recID = $rec["rec_id"];
-                $title = $rec["title"];
-                $author = $rec["author"];
-                $url = $rec["url"];
-                $genre = $rec["genre"];
+                if (isset($rec["rec_id"])) {
+                    $recID = $rec["rec_id"];
+                } else {
+                    $recID = "";
+                }
+                if (isset($rec["title"])) {
+                    $title = $rec["title"];
+                } else {
+                    $title = "";
+                }
+                if (isset($rec["author"])) {
+                    $author = $rec["author"];
+                } else {
+                    $author = "";
+                }
+                if (isset($rec["url"])) {
+                    $url = $rec["url"];
+                } else {
+                    $url = "";
+                }
+                if (isset($rec["genre"])) {
+                    $genre = $rec["genre"];
+                } else {
+                    $genre = "";
+                }
 
             // $i = 0;
             // while($rec = mysqli_fetch_array($fetch_query)) {
