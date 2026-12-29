@@ -69,7 +69,7 @@ if (isset($rec)) {
                 <h2><?=$value?></h2>
             </div>
             <?php
-            while($rec = mysqli_fetch_array($fetch_query)) {
+            while($rec = mysqli_fetch_array($searchQuery)) {
                 $recID = $rec["rec_id"];
                 $user_ID = $rec["user_id"];
                 $username = $rec["username"];
