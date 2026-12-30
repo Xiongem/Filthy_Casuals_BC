@@ -307,7 +307,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
                         title="Must contain at least one number and one uppercase and lowercase letter, 
                         and at least 8 or more characters"
-                        maxlength="20"
+                        maxlength="50"
                         required>
                 </div>
 
@@ -320,7 +320,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     name="retypePassword"
                     id="retypePassword"
                     class="inputs spacing"
-                    maxlength="20"
+                    maxlength="50"
                     required>
 
                 <div class="checkbox-wrapper">
