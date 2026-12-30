@@ -36,4 +36,6 @@ if ($type == 'like') {
 
 if ($stmt -> execute() && $stmt -> affected_rows > 0) {
     echo 1;
+} else {
+    echo $stmt -> error;
 }
