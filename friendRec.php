@@ -201,7 +201,7 @@ $sql = "SELECT * FROM `friendRecs`";
 
                             $("#recCheckResult_" + recID).text('This recommendation has already been submitted. Please choose another recommendation.');
                             
-                            setTimeout(function clearCheckRec() => {
+                            setTimeout(function clearCheckRec() {
                                 $("#recCheckResult_" + recID).html("");
                             }, 3000);
                         } else if (result == 0) {
