@@ -463,7 +463,7 @@ $today = date("Y-m-d");
                     success:function(result) {    
                         console.log(result);
                                             
-                        if (result == 1) {
+                        if (result == '1') {
                             $("#like").addClass("thumb");
                         }
                     }
