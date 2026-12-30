@@ -20,6 +20,4 @@ $stmt->execute();
     $result = $stmt->get_result();
     if ($result -> num_rows > 0) {
         echo 1;
-    } else {
-        echo 0;
     }

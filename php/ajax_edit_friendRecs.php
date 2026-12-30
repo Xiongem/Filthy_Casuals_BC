@@ -30,7 +30,7 @@ $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` =
         if($row>0) {
             ?>
 
-            <form class="rec-form" action="php/process-updateFriendRecs.php" method="post">
+            <form id="form" class="rec-form" action="php/process-updateFriendRecs.php" method="post">
 
     <?php
             for ($i=1; $i < 6; $i++) { 
@@ -106,7 +106,7 @@ $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` =
             }
         } else {
             ?>
-            <form class="rec-form" action="php/process-setFriendRecs.php" method="post">
+            <form id="form" class="rec-form" action="php/process-setFriendRecs.php" method="post">
             <div class="rec-wrapper">
                 <h3>Recommendation 1:</h3>
                 <div class="rec-item">
@@ -266,11 +266,11 @@ $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` =
         }
 if (isset($friendRec)) { ?>
 <div class="button-wrapper">
-    <button class="buttons" type="submit" value="Submit">Update</button>
+    <button id="submitButton" class="buttons" type="submit" value="Submit">Update</button>
 </div>
 <?php } else {?>
 <div class="button-wrapper">
-    <button class="buttons" type="submit" value="Submit">Set Recs</button>
+    <button id="submitButton" class="buttons" type="submit" value="Submit">Set Recs</button>
 </div>
 <?php } ?>
 </form>
