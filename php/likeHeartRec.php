@@ -10,7 +10,8 @@ dbConnect();
 
 $type = $_POST["type"];
 
-$recID = $_POST["recID"];      
+$recID = $_POST["recID"];    
+echo $recID;  
 
 $sql = "SELECT * FROM `friendRecs` WHERE `rec_id` = $recID";
     $result = $_SESSION["conn"]->query($sql);
@@ -25,12 +26,12 @@ if ($type == 'like') {
         $stmt -> bind_param("i",
                                 $likeNum_new);
 
-    if ($stmt -> execute() && $stmt -> affected_rows > 0) {
-        echo 1;
-    } else {
-    //    die ($stmt -> error);
-        echo "hello";
-    }
+    // if ($stmt -> execute() && $stmt -> affected_rows > 0) {
+    //     echo 1;
+    // } else {
+    // //    die ($stmt -> error);
+    //     echo "hello";
+    // }
 } elseif ($type == 'heart') {
     $loveNum_new = $loveNum_old++;
 
