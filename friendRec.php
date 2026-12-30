@@ -179,6 +179,8 @@ $sql = "SELECT * FROM `friendRecs`";
         }
 
         function checkRec(recID, search) {
+            console.log("hello");
+            
             var min_length = 0;
 
             if (search.length > min_length) {
