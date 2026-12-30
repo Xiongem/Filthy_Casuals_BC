@@ -189,12 +189,8 @@ $sql = "SELECT * FROM `friendRecs`";
                         recID: recID,
                         search:search
                     },
-                    success:function(result) {
-                        console.log(result);
-                        
+                    success:function(result) {                        
                         if(result == 1) {
-                            console.log("exists");
-
                             // $('input[type=submit]', this).attr('disabled', 'disabled');
                             // $('form').bind('submit',function(e){e.preventDefault();});
 
@@ -208,8 +204,8 @@ $sql = "SELECT * FROM `friendRecs`";
                                 $("#recCheckResult_" + recID).html("");
                             }, 4000);
                         } else {
-                            $('input[type=submit]', this).removeAttr('disabled', 'disabled');
-                            $('form').unbind('submit');
+                            // $('input[type=submit]', this).removeAttr('disabled', 'disabled');
+                            // $('form').unbind('submit');
 
                             $("#form").attr('disabled', false);
                             $("#submitButton").attr('disabled',false);
