@@ -8,9 +8,9 @@ ob_start();
 require($_SERVER['DOCUMENT_ROOT'] . '/php/utilities.php');
 dbConnect();
 
-$userID = $_POST["userID"];
+// $userID = $_POST["userID"];
 
-$type = $_POST["type"];
+// $type = $_POST["type"];
 
 $recID = $_POST["recID"];            
 
@@ -20,22 +20,22 @@ $sql = "SELECT `like_num`, `love_num` FROM `friendRecs` WHERE rec_id = $recID";
         $likeNum_old = $num["like_num"];
         $loveNum_old = $num["love_num"];
 
-if ($type == 'like') {
-    $likeNum_new = $likeNum_old++;
+// if ($type == 'like') {
+//     $likeNum_new = $likeNum_old++;
 
-    $stmt = $_SESSION["conn"]->prepare("UPDATE `friendRecs` SET like_num =? WHERE rec_id = $recID");
-        $stmt -> bind_param("i",
-                                $likeNum_new);
-} elseif ($type == 'heart') {
-    $loveNum_new = $loveNum_old++;
+//     $stmt = $_SESSION["conn"]->prepare("UPDATE `friendRecs` SET like_num =? WHERE rec_id = $recID");
+//         $stmt -> bind_param("i",
+//                                 $likeNum_new);
+// } elseif ($type == 'heart') {
+//     $loveNum_new = $loveNum_old++;
 
-    $stmt = $_SESSION["conn"]->prepare("UPDATE `friendRecs` SET love_num =? WHERE rec_id = $recID");
-        $stmt -> bind_param("i",
-                                $loveNum_new);
-}
+//     $stmt = $_SESSION["conn"]->prepare("UPDATE `friendRecs` SET love_num =? WHERE rec_id = $recID");
+//         $stmt -> bind_param("i",
+//                                 $loveNum_new);
+// }
 
-if ($stmt -> execute() && $stmt -> affected_rows > 0) {
-    echo 1;
-} else {
-    echo $stmt -> error;
-}
+// if ($stmt -> execute() && $stmt -> affected_rows > 0) {
+//     echo 1;
+// } else {
+//     echo $stmt -> error;
+// }
