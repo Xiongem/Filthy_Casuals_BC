@@ -279,6 +279,8 @@ if (isset($friendRec)) { ?>
             var min_length = 0;
 
             if (search.length > min_length) {
+                console.log("hello");
+                
                 $.ajax ({
                     url: "php/checkRecTitle.php",
                     method: "post",
