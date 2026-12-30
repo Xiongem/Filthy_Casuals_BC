@@ -8,8 +8,6 @@ ob_start();
 require($_SERVER['DOCUMENT_ROOT'] . '/php/utilities.php');
 dbConnect();
 
-$recID = $_POST["recID"];
-
 $search = $_POST["search"];
 
 $stmt = $_SESSION["conn"] -> prepare("SELECT `title` `rec_id` FROM friendRecs WHERE `title` = ?");
