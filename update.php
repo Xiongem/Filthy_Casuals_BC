@@ -463,6 +463,8 @@ $today = date("Y-m-d");
                         recID:recID
                     },
                     success:function(result) {
+                        console.log(result);
+                        
                         if (result == 1) {
                             $("#like").addClass("thumb");
                         }
