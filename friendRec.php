@@ -192,22 +192,22 @@ $sql = "SELECT * FROM `friendRecs`";
                     succeed:function(result) {
                         console.log(result);
                         
-                        if(result == 1) {
-                            console.log("exists");
+                        // if(result == 1) {
+                        //     console.log("exists");
 
-                            $('input[type=submit]', this).attr('disabled', 'disabled');
-                            $('form').bind('submit',function(e){e.preventDefault();});
+                        //     $('input[type=submit]', this).attr('disabled', 'disabled');
+                        //     $('form').bind('submit',function(e){e.preventDefault();});
                             
 
-                            $("#recCheckResult_" + recID).text('This recommendation has already been submitted. Please choose another recommendation.');
-                            setTimeout(clearCheckRec, 3000);
-                        } else if (result == 0) {
-                            console.log("does not exist");
+                        //     $("#recCheckResult_" + recID).text('This recommendation has already been submitted. Please choose another recommendation.');
+                        //     setTimeout(clearCheckRec, 3000);
+                        // } else if (result == 0) {
+                        //     console.log("does not exist");
                             
-                        } else {
-                            $('input[type=submit]', this).removeAttr('disabled', 'disabled');
-                            $('form').unbind('submit');
-                        }
+                        // } else {
+                        //     $('input[type=submit]', this).removeAttr('disabled', 'disabled');
+                        //     $('form').unbind('submit');
+                        // }
                         
                     }
                 })
