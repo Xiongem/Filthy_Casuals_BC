@@ -199,7 +199,7 @@ $sql = "SELECT * FROM `friendRecs`";
                             $('form').bind('submit',function(e){e.preventDefault();});
                             
 
-                            $("#recCheckResult_" + recID).text('This recommendation has already been submitted. Please choose another recommendation.');
+                            $("#recCheckResult_" + recID).text('This recommendation has already been submitted. Please choose another.');
                             
                             setTimeout(function clearCheckRec() {
                                 $("#recCheckResult_" + recID).html("");
