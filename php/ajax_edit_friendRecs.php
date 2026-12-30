@@ -274,3 +274,43 @@ if (isset($friendRec)) { ?>
 </div>
 <?php } ?>
 </form>
+<script>
+    function checkRec(recID, search) {            
+            var min_length = 0;
+
+            if (search.length > min_length) {
+                $.ajax ({
+                    url: "php/checkRecTitle.php",
+                    method: "post",
+                    data: {
+                        recID: recID,
+                        search:search
+                    },
+                    succeed:function(result) {
+                        console.log(result);
+                        
+                        // if(result == 1) {
+                        //     console.log("exists");
+
+                        //     $('input[type=submit]', this).attr('disabled', 'disabled');
+                        //     $('form').bind('submit',function(e){e.preventDefault();});
+                            
+
+                        //     $("#recCheckResult_" + recID).text('This recommendation has already been submitted. Please choose another recommendation.');
+                        //     setTimeout(clearCheckRec, 3000);
+                        // } else if (result == 0) {
+                        //     console.log("does not exist");
+                            
+                        // } else {
+                        //     $('input[type=submit]', this).removeAttr('disabled', 'disabled');
+                        //     $('form').unbind('submit');
+                        // }
+                        
+                    }
+                })
+            }
+        }
+        function clearCheckRec() {
+            $("#recCheckResult_" + recID).html("");
+        }
+</script>
