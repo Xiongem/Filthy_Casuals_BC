@@ -33,16 +33,6 @@ $result2 = $_SESSION["conn"]->query($sql2);
         $active = 0;
     }
 
-$sql3 = "SELECT * FROM `friendRecs` WHERE `rec_id` = $recID";
-    $result3 = $_SESSION["conn"]->query($sql3);
-    $rec = $result3->fetch_assoc();
-    if (isset($rec["like_num"])) {
-        $likeNum = $rec["like_num"];
-    }
-    if (isset($rec["love_num"])) {
-        $loveNum = $rec["love_num"];
-    }
-
 $today = date("Y-m-d");
 ?>
 <!DOCTYPE html>
@@ -118,9 +108,9 @@ $today = date("Y-m-d");
                         <h3>Liked or loved this?</h3>
 
                         <div class="liked-wrapper">
-                            <ion-icon size="large" class="icon rec-icon <?php if($likeNum > 0) { ?> thumb <?php } ?>" id="like" name="thumbs-up" <?php if ($likeNum == 0) { ?> onclick="likeHeart('like')" <?php } ?>></ion-icon>
+                            <ion-icon size="large" class="icon rec-icon" id="like" name="thumbs-up" onclick="likeHeart('like')"></ion-icon>
 
-                            <ion-icon size="large" class="icon rec-icon <?php if ($loveNum > 0) { ?> heart <?php } ?>" id="heart" name="heart" <?php if ($loveNum == 0) { ?> onclick="likeHeart('heart')" <?php } ?>></ion-icon>
+                            <ion-icon size="large" class="icon rec-icon" id="heart" name="heart" onclick="likeHeart('heart')"></ion-icon>
                         </div>
                     </div>
 
