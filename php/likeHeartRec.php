@@ -27,7 +27,7 @@ if ($type == 'like') {
                             $recID);
 
     if ($stmt -> execute() && $stmt -> affected_rows > 0) {
-        
+        echo 1;
     } else {
         echo "failed to update like" . $stmt -> error;
     }
