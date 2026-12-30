@@ -28,7 +28,8 @@ if ($type == 'like') {
     if ($stmt -> execute() && $stmt -> affected_rows > 0) {
         echo 1;
     } else {
-       die ($stmt -> error);
+    //    die ($stmt -> error);
+        echo "hello";
     }
 } elseif ($type == 'heart') {
     $loveNum_new = $loveNum_old++;
