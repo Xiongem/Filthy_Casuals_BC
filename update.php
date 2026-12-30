@@ -460,10 +460,9 @@ $today = date("Y-m-d");
                         type:type,
                         recID:recID
                     },
-                    success:function(result) {    
-                        console.log(result);
-                                            
+                    success:function(result) {                                                
                         if (result == '1') {
+                            console.log(result);
                             $("#like").addClass("thumb");
                         }
                     }
