@@ -99,7 +99,18 @@ $today = date("Y-m-d");
                     name="title"
                     id="title"
                     class="inputs"
-                    required>
+                    required
+                    onkeyup="search(this.value)">
+
+                    <div class="hide rec-wrapper" id="recWrapper">
+                        <h3>Liked or loved this?</h3>
+
+                        <div class="liked-wrapper">
+                            <ion-icon size="large" class="icon" id="like" name="thumbs-up" onclick="likeHeart('like')"></ion-icon>
+
+                            <ion-icon size="large" class="icon" id="heart" name="heart" onclick="likeHeart('heart')"></ion-icon>
+                        </div>
+                    </div>
 
                 <div class="label-wrapper">
                     <label for="author" class="labels">Author:</label>
@@ -411,6 +422,49 @@ $today = date("Y-m-d");
             function closeModHelp() {
                 $("#modHelpPopup").hide();
                 $("#body").css({"height": "unset", "overflow": "unset"});
+            }
+
+            function search(search) {
+                var min_length = 0;
+
+                if (search.length > min_length) {
+                    $.ajax ({
+                        url: "php/checkTitle.php",
+                        method: "post",
+                        data: {
+                            search:search
+                        },
+                        success:function(result) {                        
+                            if(result !== 0) {
+                                function returnID() {
+                                    return result;
+                                }
+
+                                $("#recWrapper").removeClass("hide");
+                            }                            
+                        }
+                    })
+                }
+            }
+
+            function likeHeart(type) {
+                var userID = <?=$userID?>;
+                var recID = returnID();
+
+                $.ajax ({
+                    url: "php/likeHeartRec.php",
+                    method: "post",
+                    data: {
+                        userID:userID,
+                        type:type,
+                        recID:recID
+                    },
+                    success:function(result) {
+                        if (result == 1) {
+                            $("#like").addClass("thumb");
+                        }
+                    }
+                })
             }
         </script>
 <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>

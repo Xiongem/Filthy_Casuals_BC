@@ -1,0 +1,39 @@
+<?php
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+ini_set('log_errors', 'On');
+ini_set('error_log', '/path/to/php_errors.log');
+
+ob_start();
+require($_SERVER['DOCUMENT_ROOT'] . '/php/utilities.php');
+dbConnect();
+
+$userID = $_POST["userID"];
+
+$type = $_POST["type"];
+
+$recID = $_POST["recID"];
+
+$sql = "SELECT like_num, love_num FROM friendRecs WHERE rec_id = $recID";
+        $reult = $_SESSION["conn"]->query($sql);
+        $num = $result -> fetch_assoc();
+            $likeNum_old = $num["like_num"];
+            $loveNum_old = $num["love_num"];
+
+if ($type == 'like') {
+    $likeNum_new = $likeNum_old++;
+
+    $stmt = $_SESSION["conn"]->prepare("UPDATE `friendRecs` SET like_num =? WHERE rec_id = $recID");
+        $stmt -> bind_param("i",
+                                $likeNum_new);
+} elseif ($type == 'heart') {
+    $loveNum_new = $loveNum_old++;
+
+    $stmt = $_SESSION["conn"]->prepare("UPDATE `friendRecs` SET love_num =? WHERE rec_id = $recID");
+        $stmt -> bind_param("i",
+                                $loveNum_new);
+}
+
+if ($stmt -> execute() && $stmt -> affected_rows > 0) {
+    echo 1;
+}

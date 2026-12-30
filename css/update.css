@@ -297,6 +297,18 @@
         display: flex;
         flex-direction: column;
     }
+
+    .recWrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+    .liked-wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
 }
 /** ####################### *//** ####################### *//** ####################### */
 /** ####################### *//** ####################### *//** ####################### */
