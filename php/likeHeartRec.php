@@ -18,10 +18,12 @@ $sql = "SELECT * FROM `friendRecs` WHERE `rec_id` = $recID";
         $likeNum_old = $rec["like_num"];
         $loveNum_old = $rec["love_num"];
 
+        echo $likeNum_old;
+
 if ($type == 'like') {
     $likeNum_new = $likeNum_old++;
 
-    echo $likeNum_old;
+    
 
     // $stmt = $_SESSION['conn'] -> prepare("UPDATE `friendRecs` SET `like_num` = ? WHERE rec_id = ?");
     // $stmt -> bind_param("ii", 
