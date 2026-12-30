@@ -452,7 +452,7 @@ $today = date("Y-m-d");
 
             function likeHeart(type) {
                 var userID = <?=$userID?>;
-                var recID = $("#recID").val();;
+                var recID = $("#recID").val();
 
                 $.ajax ({
                     url: "php/likeHeartRec.php",
@@ -462,9 +462,9 @@ $today = date("Y-m-d");
                         type:type,
                         recID:recID
                     },
-                    success:function(result) {
+                    success:function(result) {    
                         console.log(result);
-                        
+                                            
                         if (result == 1) {
                             $("#like").addClass("thumb");
                         }

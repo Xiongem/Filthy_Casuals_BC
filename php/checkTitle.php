@@ -10,7 +10,7 @@ dbConnect();
 
 $search = $_POST["search"];
 
-$stmt = $_SESSION["conn"] -> prepare("SELECT `title` `rec_id` FROM friendRecs WHERE `title` = ?");
+$stmt = $_SESSION["conn"] -> prepare("SELECT * FROM friendRecs WHERE `title` = ?");
     $stmt -> bind_param("s",
                             $search);
 
