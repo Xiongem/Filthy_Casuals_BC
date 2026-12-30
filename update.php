@@ -106,9 +106,9 @@ $today = date("Y-m-d");
                         <h3>Liked or loved this?</h3>
 
                         <div class="liked-wrapper">
-                            <ion-icon size="large" class="icon" id="like" name="thumbs-up" onclick="likeHeart('like')"></ion-icon>
+                            <ion-icon size="large" class="icon rec-icon" id="like" name="thumbs-up" onclick="likeHeart('like')"></ion-icon>
 
-                            <ion-icon size="large" class="icon" id="heart" name="heart" onclick="likeHeart('heart')"></ion-icon>
+                            <ion-icon size="large" class="icon rec-icon" id="heart" name="heart" onclick="likeHeart('heart')"></ion-icon>
                         </div>
                     </div>
 

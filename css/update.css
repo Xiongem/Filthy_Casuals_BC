@@ -303,11 +303,15 @@
         flex-direction: column;
         align-items: center;
         width: 100%;
+        margin-bottom: 1em;
     }
     .liked-wrapper {
         display: flex;
         /* justify-content: space-between; */
         align-items: center;
+    }
+    .rec-icon {
+        margin: 1em;
     }
 }
 /** ####################### *//** ####################### *//** ####################### */
