@@ -177,7 +177,7 @@ a {
         color: var(--alt-rows-text);
     }
     .challenges:nth-child(odd) .name {
-        color: var(--table-header);
+        color: var(--alt-rows-text);
     }
     .month, .info, .name {
         /* min-height: fit-content; */
