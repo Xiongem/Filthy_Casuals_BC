@@ -439,9 +439,8 @@ $today = date("Y-m-d");
                                 function returnID() {
                                     return result;
                                 }
-                                console.log(result);
-                                
-                                // $("#recWrapper").removeClass("hide");
+
+                                $("#recWrapper").removeClass("hide");
                             }                            
                         }
                     })
