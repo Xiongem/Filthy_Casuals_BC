@@ -195,6 +195,7 @@ switch ($month) {
         <?php break;
 }?>
 </select>
+<div id="leaderboardResult"></div>
 <div class="button-wrapper">
     <div class="buttons" onclick="updateLeaderboard()">Submit</div>
 </div>
@@ -216,10 +217,17 @@ switch ($month) {
             },
             success: function(response) {
                 console.log(response);
+
+                $("#leaderboardResult").text(responce);
+
+                setInterval(clearResult, 4000);
             },
             error: function(xhr, status, error) {
                 console.error('Error updating winner:', error);
             }
         })
+    }
+    function clearResult() {
+        $("#leaderboardResult").text("");
     }
 </script>
