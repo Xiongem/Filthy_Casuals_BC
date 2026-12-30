@@ -12,13 +12,15 @@ dbConnect();
 
 // $type = $_POST["type"];
 
-$recID = $_POST["recID"];            
+$recID = $_POST["recID"];      
 
-$sql = "SELECT * FROM `friendRecs` WHERE rec_id = $recID";
-    $result = $_SESSION["conn"]->query($sql);
-    $num = $result->fetch_assoc();
-        $likeNum_old = $num["like_num"];
-        $loveNum_old = $num["love_num"];
+echo $recID;
+
+// $sql = "SELECT * FROM `friendRecs` WHERE `rec_id` = $recID";
+//     $result = $_SESSION["conn"]->query($sql);
+//     $rec = $result->fetch_assoc();
+//         $likeNum_old = $rec["like_num"];
+//         $loveNum_old = $rec["love_num"];
 
 // if ($type == 'like') {
 //     $likeNum_new = $likeNum_old++;
