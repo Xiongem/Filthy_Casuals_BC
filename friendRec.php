@@ -190,6 +190,8 @@ $sql = "SELECT * FROM `friendRecs`";
                         search:search
                     },
                     succeed:function(result) {
+                        console.log(result);
+                        
                         if(result == 1) {
                             console.log("exists");
 
