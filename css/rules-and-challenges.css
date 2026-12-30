@@ -214,6 +214,9 @@ a {
 
         word-break: break-word;
     }
+    .info a {
+        background-color: var(--background);
+    }
     .name {
         display: flex;
         color: var(--secondary-light);
