@@ -203,7 +203,7 @@ $sql = "SELECT * FROM `friendRecs`";
                             
                             setTimeout(function clearCheckRec() {
                                 $("#recCheckResult_" + recID).html("");
-                            }, 3000);
+                            }, 4000);
                         } else if (result == 0) {
                             console.log("does not exist");
                             
