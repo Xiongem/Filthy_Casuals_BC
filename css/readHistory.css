@@ -98,9 +98,9 @@
         display: grid;
         width: 100%;
         /* column-gap: 8px; */
-        /* grid-template-columns: repeat(11, 1fr); */
+        grid-template-columns: repeat(11, 1fr);
         /* border: 1px solid var(--leather); */
-        grid-template-columns: 2.5% 4% 16% 15% 6.2% 10% 5% 12% 12% 5% 10%;
+        /* grid-template-columns: 2.5% 4% 16% 15% 6.2% 10% 5% 12% 12% 5% 10%; */
     }
     .overflow-wrapper {
         overflow-y: auto;
