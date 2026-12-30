@@ -32,6 +32,17 @@ if ($type == 'like') {
     //    die ($stmt -> error);
         echo "hello";
     }
+
+    $stmt1 = $_SESSION['conn'] -> prepare("UPDATE `friendRecs` SET `like_num` = ? WHERE rec_id = ?");
+    $stmt1 -> bind_param("ii", 
+                            $likeNum_new,
+                            $recID);
+
+    if ($stmt1 -> execute() && $stmt1 -> affected_rows > 0) {
+        
+    } else {
+        echo "failed to update like" . $stmt1 -> error;
+    }
 } elseif ($type == 'heart') {
     $loveNum_new = $loveNum_old++;
 
