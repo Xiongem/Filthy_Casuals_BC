@@ -436,7 +436,7 @@ $today = date("Y-m-d");
                         },
                         success:function(result) { 
                             console.log(result);                       
-                            if(result !== 0) {
+                            if(result !== '0') {
                                 function returnID() {
                                     return result;
                                 }
