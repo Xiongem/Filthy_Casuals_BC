@@ -178,9 +178,7 @@ $sql = "SELECT * FROM `friendRecs`";
             // refreshData();
         }
 
-        function checkRec(recID, search) {
-            console.log("hello");
-            
+        function checkRec(recID, search) {            
             var min_length = 0;
 
             if (search.length > min_length) {
@@ -195,6 +193,8 @@ $sql = "SELECT * FROM `friendRecs`";
                         if(result === 1) {
                             $('input[type=submit]', this).attr('disabled', 'disabled');
                             $('form').bind('submit',function(e){e.preventDefault();});
+                            console.log("exists");
+                            
 
                             $("#recCheckResult_" + recID).text('This recommendation has already been submitted. Please choose another recommendation.');
                             setTimeout(clearCheckRec, 3000);
