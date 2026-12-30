@@ -19,23 +19,27 @@ $sql = "SELECT * FROM `friendRecs` WHERE `rec_id` = $recID";
         $loveNum_old = $rec["love_num"];
 
 if ($type == 'like') {
-    echo $type;
-    // $likeNum_new = $likeNum_old++;
+    $likeNum_new = $likeNum_old++;
 
-    // $stmt = $_SESSION["conn"]->prepare("UPDATE `friendRecs` SET like_num =? WHERE rec_id = $recID");
-    //     $stmt -> bind_param("i",
-    //                             $likeNum_new);
+    $stmt = $_SESSION["conn"]->prepare("UPDATE `friendRecs` SET like_num =? WHERE rec_id = $recID");
+        $stmt -> bind_param("i",
+                                $likeNum_new);
+
+    if ($stmt -> execute() && $stmt -> affected_rows > 0) {
+        echo 1;
+    } else {
+        echo $stmt -> error;
+    }
 } elseif ($type == 'heart') {
-    echo $type;
-    // $loveNum_new = $loveNum_old++;
+    $loveNum_new = $loveNum_old++;
 
-    // $stmt = $_SESSION["conn"]->prepare("UPDATE `friendRecs` SET love_num =? WHERE rec_id = $recID");
-    //     $stmt -> bind_param("i",
-    //                             $loveNum_new);
+    $stmt = $_SESSION["conn"]->prepare("UPDATE `friendRecs` SET love_num =? WHERE rec_id = $recID");
+        $stmt -> bind_param("i",
+                                $loveNum_new);
+
+    if ($stmt -> execute() && $stmt -> affected_rows > 0) {
+        echo 1;
+    } else {
+        echo $stmt -> error;
+    }
 }
-
-// if ($stmt -> execute() && $stmt -> affected_rows > 0) {
-//     echo 1;
-// } else {
-//     echo $stmt -> error;
-// }
