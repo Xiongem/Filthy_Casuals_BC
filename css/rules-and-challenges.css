@@ -215,6 +215,7 @@ a {
         word-break: break-word;
     }
     .info a {
+        width: fit-content;
         background-color: var(--background);
     }
     .name {
