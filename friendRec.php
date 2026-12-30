@@ -199,7 +199,7 @@ $sql = "SELECT * FROM `friendRecs`";
 
                             $("#recCheckResult_" + recID).text('This recommendation has already been submitted. Please choose another recommendation.');
                             setTimeout(clearCheckRec, 3000);
-                        }if (result == 0) {
+                        } else if (result == 0) {
                             console.log("does not exist");
                             
                         } else {
