@@ -15,13 +15,13 @@ $recID = $_POST["recID"];
 $sql = "SELECT * FROM `friendRecs` WHERE `rec_id` = $recID";
     $result = $_SESSION["conn"]->query($sql);
     $rec = $result->fetch_assoc();
-        $likeNum_old = $rec["like_num"];
-        $loveNum_old = $rec["love_num"];
+        $likeNum = $rec["like_num"];
+        $loveNum = $rec["love_num"];
 
 if ($type == 'like') {
-    $likeNum_new = $likeNum_old++;
+    $likeNum++;
 
-    echo $likeNum_new;
+    echo $likeNum;
 
     // $stmt = $_SESSION['conn'] -> prepare("UPDATE `friendRecs` SET `like_num` = ? WHERE rec_id = ?");
     // $stmt -> bind_param("ii", 
