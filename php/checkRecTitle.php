@@ -19,7 +19,7 @@ $stmt = $_SESSION["conn"] -> prepare("SELECT `title` FROM friendRecs WHERE `titl
 $stmt->execute();
     $result = $stmt->get_result();
     if ($result -> num_rows > 0) {
-        echo "one";
+        echo "one" . $stmt -> error;
     } else {
-        echo "two";
+        echo "two" . $stmt -> error;
     }
