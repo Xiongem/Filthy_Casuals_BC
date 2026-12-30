@@ -451,14 +451,12 @@ $today = date("Y-m-d");
             }
 
             function likeHeart(type) {
-                var userID = <?=$userID?>;
                 var recID = $("#recID").val();
 
                 $.ajax ({
                     url: "php/likeHeartRec.php",
                     method: "post",
                     data: {
-                        userID:userID,
                         type:type,
                         recID:recID
                     },
