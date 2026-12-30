@@ -10,8 +10,7 @@ dbConnect();
 
 $type = $_POST["type"];
 
-$recID = $_POST["recID"];    
-echo $recID;  
+$recID = $_POST["recID"];      
 
 $sql = "SELECT * FROM `friendRecs` WHERE `rec_id` = $recID";
     $result = $_SESSION["conn"]->query($sql);
