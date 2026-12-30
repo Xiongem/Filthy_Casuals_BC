@@ -21,27 +21,15 @@ $sql = "SELECT * FROM `friendRecs` WHERE `rec_id` = $recID";
 if ($type == 'like') {
     $likeNum_new = $likeNum_old++;
 
-    $stmt = $_SESSION["conn"]->prepare("UPDATE `friendRecs` SET like_num =? WHERE rec_id = ?");
-        $stmt -> bind_param("ii",
-                                $likeNum_new,
-                                $recID);
-
-    if ($stmt -> execute() && $stmt -> affected_rows > 0) {
-        echo 1;
-    } else {
-    //    die ($stmt -> error);
-        echo "hello";
-    }
-
-    $stmt1 = $_SESSION['conn'] -> prepare("UPDATE `friendRecs` SET `like_num` = ? WHERE rec_id = ?");
-    $stmt1 -> bind_param("ii", 
+    $stmt = $_SESSION['conn'] -> prepare("UPDATE `friendRecs` SET `like_num` = ? WHERE rec_id = ?");
+    $stmt -> bind_param("ii", 
                             $likeNum_new,
                             $recID);
 
-    if ($stmt1 -> execute() && $stmt1 -> affected_rows > 0) {
+    if ($stmt -> execute() && $stmt -> affected_rows > 0) {
         
     } else {
-        echo "failed to update like" . $stmt1 -> error;
+        echo "failed to update like" . $stmt -> error;
     }
 } elseif ($type == 'heart') {
     $loveNum_new = $loveNum_old++;
