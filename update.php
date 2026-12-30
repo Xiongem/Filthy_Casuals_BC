@@ -102,6 +102,8 @@ $today = date("Y-m-d");
                     required
                     onkeyup="search(this.value)">
 
+                    <input type="hidden" id="recID">
+
                     <div class="hide rec-wrapper" id="recWrapper">
                         <h3>Liked or loved this?</h3>
 
@@ -437,9 +439,7 @@ $today = date("Y-m-d");
                         success:function(result) { 
                             console.log(result);                       
                             if(result !== '0') {
-                                function returnID() {
-                                    return result;
-                                }
+                                $("#recID").val(result);
                                 
                                 $("#recWrapper").removeClass("hide");
                             } else {
@@ -452,7 +452,7 @@ $today = date("Y-m-d");
 
             function likeHeart(type) {
                 var userID = <?=$userID?>;
-                var recID = returnID();
+                var recID = $("#recID").val();;
 
                 $.ajax ({
                     url: "php/likeHeartRec.php",
