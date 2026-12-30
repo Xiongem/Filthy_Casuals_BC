@@ -434,12 +434,13 @@ $today = date("Y-m-d");
                         data: {
                             search:search
                         },
-                        success:function(result) {                        
+                        success:function(result) { 
+                            console.log(result);                       
                             if(result !== 0) {
                                 function returnID() {
                                     return result;
                                 }
-
+                                
                                 $("#recWrapper").removeClass("hide");
                             }                            
                         }
