@@ -190,7 +190,7 @@ $sql = "SELECT * FROM `friendRecs`";
                         search:search
                     },
                     succeed:function(result) {
-                        if(result === 1)
+                        if(result === 1) {
                             $('input[type=submit]', this).attr('disabled', 'disabled');
                             $('form').bind('submit',function(e){e.preventDefault();});
 
