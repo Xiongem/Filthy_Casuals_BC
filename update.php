@@ -442,7 +442,9 @@ $today = date("Y-m-d");
                                 }
                                 
                                 $("#recWrapper").removeClass("hide");
-                            }                            
+                            } else {
+                                $("#recWrapper").addClass("hide");
+                            }                 
                         }
                     })
                 }
