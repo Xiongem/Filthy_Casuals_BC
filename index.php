@@ -198,7 +198,7 @@ if ($now <= $ratEnd) {
     <?php } else { ?>
     <div class="closed-wrapper">
         <h1>We're getting everything ready for you!</h1>
-        <h2>Please check on January 1st</h2>
+        <h2>Please check back on January 1st</h2>
     </div>
     <?php } ?>
     <script>
