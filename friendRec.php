@@ -192,14 +192,17 @@ $sql = "SELECT * FROM `friendRecs`";
                     succeed:function(result) {
                         if(result == 1) {
                             console.log("exists");
-                            
+
                             $('input[type=submit]', this).attr('disabled', 'disabled');
                             $('form').bind('submit',function(e){e.preventDefault();});
                             
 
                             $("#recCheckResult_" + recID).text('This recommendation has already been submitted. Please choose another recommendation.');
                             setTimeout(clearCheckRec, 3000);
-                        }else{
+                        }if else (result == 0) {
+                            console.log("does not exist");
+                            
+                        } else {
                             $('input[type=submit]', this).removeAttr('disabled', 'disabled');
                             $('form').unbind('submit');
                         }
