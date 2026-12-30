@@ -75,8 +75,9 @@ $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` =
                 <input type="hidden" name="id_<?=$i?>" value="<?=$recID?>">
                 <div class="rec-item">
                     <label>Title:</label>
-                    <input type="text" class="inputs" name="title_<?=$i?>" maxlength="200" value="<?=$title?>">
+                    <input type="text" class="inputs" name="title_<?=$i?>" maxlength="200" value="<?=$title?>" onkeyup="checkRec(<?=$i?>, this.value)">
                 </div>
+                <div id="recCheckResult_<?=$i?>"></div>
                 <div class="rec-item">
                     <label>Author:</label>
                     <input type="text" class="inputs" name="author_<?=$i?>" maxlength="200" value="<?=$author?>">
@@ -110,8 +111,9 @@ $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` =
                 <h3>Recommendation 1:</h3>
                 <div class="rec-item">
                     <label>Title:</label>
-                    <input type="text" class="inputs" name="title_1" maxlength="200">
+                    <input type="text" class="inputs" name="title_1" maxlength="200" onkeyup="checkRec(1, this.value)">
                 </div>
+                <div id="recCheckResult_1"></div>
                 <div class="rec-item">
                     <label>Author:</label>
                     <input type="text" class="inputs" name="author_1" maxlength="200">
@@ -140,8 +142,9 @@ $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` =
                 <h3>Recommendation 2:</h3>
                 <div class="rec-item">
                     <label>Title:</label>
-                    <input type="text" class="inputs" name="title_2" maxlength="200">
+                    <input type="text" class="inputs" name="title_2" maxlength="200" onkeyup="checkRec(2, this.value)">
                 </div>
+                <div id="recCheckResult_2"></div>
                 <div class="rec-item">
                     <label>Author:</label>
                     <input type="text" class="inputs" name="author_2" maxlength="200">
@@ -170,8 +173,9 @@ $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` =
                 <h3>Recommendation 3:</h3>
                 <div class="rec-item">
                     <label>Title:</label>
-                    <input type="text" class="inputs" name="title_3" maxlength="200">
+                    <input type="text" class="inputs" name="title_3" maxlength="200" onkeyup="checkRec(3, this.value)">
                 </div>
+                <div id="recCheckResult_3"></div>
                 <div class="rec-item">
                     <label>Author:</label>
                     <input type="text" class="inputs" name="author_3" maxlength="200">
@@ -200,8 +204,9 @@ $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` =
                 <h3>Recommendation 4:</h3>
                 <div class="rec-item">
                     <label>Title:</label>
-                    <input type="text" class="inputs" name="title_4" maxlength="200">
+                    <input type="text" class="inputs" name="title_4" maxlength="200" onkeyup="checkRec(4, this.value)">
                 </div>
+                <div id="recCheckResult_4"></div>
                 <div class="rec-item">
                     <label>Author:</label>
                     <input type="text" class="inputs" name="author_4" maxlength="200">
@@ -230,8 +235,9 @@ $fetch_query = $_SESSION["conn"]->query("SELECT * FROM friendRecs WHERE `year` =
                 <h3>Recommendation 5:</h3>
                 <div class="rec-item">
                     <label>Title:</label>
-                    <input type="text" class="inputs" name="title_5" maxlength="200">
+                    <input type="text" class="inputs" name="title_5" maxlength="200" onkeyup="checkRec(5, this.value)">
                 </div>
+                <div id="recCheckResult_5"></div>
                 <div class="rec-item">
                     <label>Author:</label>
                     <input type="text" class="inputs" name="author_5" maxlength="200">

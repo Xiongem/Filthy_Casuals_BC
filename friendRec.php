@@ -178,6 +178,37 @@ $sql = "SELECT * FROM `friendRecs`";
             // refreshData();
         }
 
+        function checkRec(recID, search) {
+            var min_length = 0;
+
+            if (value.length > min_length) {
+                $.ajax ({
+                    url: "php/checkRecTitle.php",
+                    method: "post",
+                    data: {
+                        recID: recID,
+                        search:search
+                    },
+                    succeed:function(result) {
+                        if(result === 1)
+                            $('input[type=submit]', this).attr('disabled', 'disabled');
+                            $('form').bind('submit',function(e){e.preventDefault();});
+
+                            $("#recCheckResult_" + recID).text('This recommendation has already been submitted. Please choose another recommendation.');
+                            setTimeout(clearCheckRec, 3000);
+                        }else{
+                            $('input[type=submit]', this).removeAttr('disabled', 'disabled');
+                            $('form').unbind('submit');
+                        }
+                        
+                    }
+                })
+            }
+        }
+        function clearCheckRec() {
+            $("#recCheckResult_" + recID).html("");
+        }
+
         //! ---------------------------
         //! AJAX DISPLAY DATA FUNCTIONS
         //! ---------------------------
