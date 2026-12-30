@@ -181,7 +181,7 @@ $sql = "SELECT * FROM `friendRecs`";
         function checkRec(recID, search) {
             var min_length = 0;
 
-            if (value.length > min_length) {
+            if (search.length > min_length) {
                 $.ajax ({
                     url: "php/checkRecTitle.php",
                     method: "post",
