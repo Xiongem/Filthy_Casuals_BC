@@ -110,31 +110,6 @@ if ($stmt -> execute() && $stmt -> affected_rows >0) {
                             </div>
                         </div>
                     </div>
-                    <div class="ranking-row">
-                        <div class="counters-wrapper">
-                            <div class="counter">
-                                <ion-icon size="medium" class="star rec-icon" name="star"></ion-icon>
-                                <?=$readNum?>
-                            </div>
-                            <div class="counter">
-                                <ion-icon size="medium" class="thumb rec-icon" name="thumbs-up"></ion-icon>
-                                <?=$likeNum?>
-                            </div>
-                            <div class="counter">
-                                <ion-icon size="medium" class="heart rec-icon" name="heart"></ion-icon>
-                                <?=$loveNum?>
-                            </div>
-                        </div>
-                        <div class="upvote-wrapper">
-                            <div class="counter">
-                                <ion-icon size="medium" 
-                                            class="<?php if ($upvote_check === true) { ?> upvote <?php } ?> rec-icon icon"  
-                                            name="arrow-up-circle">
-                                </ion-icon>
-                                <?=$upvoteNum?>
-                            </div>
-                        </div>
-                    </div>
                     <?php
                     }
                 }
@@ -215,31 +190,6 @@ if ($stmt -> execute() && $stmt -> affected_rows >0) {
                     <div class="table-column">
                         <div class="table-item">
                             <p><?=$username?></p>
-                        </div>
-                    </div>
-                </div>
-                <div class="ranking-row">
-                    <div class="counters-wrapper">
-                        <div class="counter">
-                            <ion-icon size="medium" class="star rec-icon" name="star"></ion-icon>
-                            <?=$readNum?>
-                        </div>
-                        <div class="counter">
-                            <ion-icon size="medium" class="thumb rec-icon" name="thumbs-up"></ion-icon>
-                            <?=$likeNum?>
-                        </div>
-                        <div class="counter">
-                            <ion-icon size="medium" class="heart rec-icon" name="heart"></ion-icon>
-                            <?=$loveNum?>
-                        </div>
-                    </div>
-                    <div class="upvote-wrapper">
-                        <div class="counter">
-                            <ion-icon size="medium" 
-                                        class="<?php if ($upvote_check === true) { ?> upvote <?php } ?> rec-icon icon"  
-                                        name="arrow-up-circle">
-                            </ion-icon>
-                            <?=$upvoteNum?>
                         </div>
                     </div>
                 </div>

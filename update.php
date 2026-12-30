@@ -99,10 +99,9 @@ $today = date("Y-m-d");
                     name="title"
                     id="title"
                     class="inputs"
-                    required
-                    onkeyup="search(this.value)">
+                    required>
 
-                    <input type="hidden" id="recID">
+                    <!-- <input type="hidden" id="recID">
 
                     <div class="hide rec-wrapper" id="recWrapper">
                         <h3>Liked or loved this?</h3>
@@ -112,7 +111,7 @@ $today = date("Y-m-d");
 
                             <ion-icon size="large" class="icon rec-icon" id="heart" name="heart" onclick="likeHeart('heart')"></ion-icon>
                         </div>
-                    </div>
+                    </div> -->
 
                 <div class="label-wrapper">
                     <label for="author" class="labels">Author:</label>
@@ -426,49 +425,49 @@ $today = date("Y-m-d");
                 $("#body").css({"height": "unset", "overflow": "unset"});
             }
 
-            function search(search) {
-                var min_length = 0;
+            // function search(search) {
+            //     var min_length = 0;
 
-                if (search.length > min_length) {
-                    $.ajax ({
-                        url: "php/checkTitle.php",
-                        method: "post",
-                        data: {
-                            search:search
-                        },
-                        success:function(result) { 
-                            console.log(result);                       
-                            if(result !== '0') {
-                                $("#recID").val(result);
+            //     if (search.length > min_length) {
+            //         $.ajax ({
+            //             url: "php/checkTitle.php",
+            //             method: "post",
+            //             data: {
+            //                 search:search
+            //             },
+            //             success:function(result) { 
+            //                 console.log(result);                       
+            //                 if(result !== '0') {
+            //                     $("#recID").val(result);
                                 
-                                $("#recWrapper").removeClass("hide");
-                            } else {
-                                $("#recWrapper").addClass("hide");
-                            }                 
-                        }
-                    })
-                }
-            }
+            //                     $("#recWrapper").removeClass("hide");
+            //                 } else {
+            //                     $("#recWrapper").addClass("hide");
+            //                 }                 
+            //             }
+            //         })
+            //     }
+            // }
 
-            function likeHeart(type) {
-                var recID = $("#recID").val();
+            // function likeHeart(type) {
+            //     var recID = $("#recID").val();
 
-                $.ajax ({
-                    url: "php/likeHeartRec.php",
-                    method: "post",
-                    data: {
-                        type:type,
-                        recID:recID
-                    },
-                    success:function(result) {                                                
-                        if (result == '1') {
-                            $("#like").addClass("thumb");
-                        } else if (result == '2') {
-                            $("#love").addClass("heart");
-                        }
-                    }
-                })
-            }
+            //     $.ajax ({
+            //         url: "php/likeHeartRec.php",
+            //         method: "post",
+            //         data: {
+            //             type:type,
+            //             recID:recID
+            //         },
+            //         success:function(result) {                                                
+            //             if (result == '1') {
+            //                 $("#like").addClass("thumb");
+            //             } else if (result == '2') {
+            //                 $("#love").addClass("heart");
+            //             }
+            //         }
+            //     })
+            // }
         </script>
 <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
 <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
