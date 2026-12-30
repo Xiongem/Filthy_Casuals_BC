@@ -190,10 +190,11 @@ $sql = "SELECT * FROM `friendRecs`";
                         search:search
                     },
                     succeed:function(result) {
-                        if(result === 1) {
+                        if(result == 1) {
+                            console.log("exists");
+                            
                             $('input[type=submit]', this).attr('disabled', 'disabled');
                             $('form').bind('submit',function(e){e.preventDefault();});
-                            console.log("exists");
                             
 
                             $("#recCheckResult_" + recID).text('This recommendation has already been submitted. Please choose another recommendation.');
