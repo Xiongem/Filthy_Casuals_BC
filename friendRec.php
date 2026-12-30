@@ -200,7 +200,10 @@ $sql = "SELECT * FROM `friendRecs`";
                             
 
                             $("#recCheckResult_" + recID).text('This recommendation has already been submitted. Please choose another recommendation.');
-                            setTimeout(clearCheckRec, 3000);
+                            
+                            setTimeout(function clearCheckRec() => {
+                                $("#recCheckResult_" + recID).html("");
+                            }, 3000);
                         } else if (result == 0) {
                             console.log("does not exist");
                             
@@ -213,9 +216,7 @@ $sql = "SELECT * FROM `friendRecs`";
                 })
             }
         }
-        function clearCheckRec() {
-            $("#recCheckResult_" + recID).html("");
-        }
+
 
         //! ---------------------------
         //! AJAX DISPLAY DATA FUNCTIONS
