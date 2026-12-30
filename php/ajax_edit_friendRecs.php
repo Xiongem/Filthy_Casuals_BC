@@ -288,7 +288,7 @@ if (isset($friendRec)) { ?>
                         recID: recID,
                         search:search
                     },
-                    succeed:function(result) {
+                    success:function(result) {
                         console.log(result);
                         
                         // if(result == 1) {
