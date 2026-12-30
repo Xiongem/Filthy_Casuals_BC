@@ -64,6 +64,7 @@ if ($now <= $ratEnd) {
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 </head>
 <body id="body">
+    <?php if ($userID == 4 || $userID == 9 || $userID == 6 || $userID == 4 || $userID == 14 || $userID == 19) { ?>
     <div class="popup" id="goose">
         <div class="goose-wrapper gary-walk-right gary-walk">
             <div class="bubble-wrapper">
@@ -194,6 +195,12 @@ if ($now <= $ratEnd) {
             </div>
         </div>
     </div>
+    <?php } else { ?>
+    <div class="closed-wrapper">
+        <h1>We're getting everything ready for you!</h1>
+        <h2>Please check on January 1st</h2>
+    </div>
+    <?php } ?>
     <script>
         // display league and overall ranking data through ajax
          $(document).ready(function() {
@@ -366,7 +373,7 @@ if ($now <= $ratEnd) {
             $("#body").css({"height": "unset", "overflow": "unset"});
             // location.reload(true);
             refreshData();
-        }
+        } 
     </script>
 <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
 <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
