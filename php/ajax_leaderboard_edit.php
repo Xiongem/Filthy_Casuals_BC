@@ -218,7 +218,7 @@ switch ($month) {
             success: function(response) {
                 console.log(response);
 
-                $("#leaderboardResult").text(responce);
+                $("#leaderboardResult").text(response);
 
                 setInterval(clearResult, 4000);
             },
