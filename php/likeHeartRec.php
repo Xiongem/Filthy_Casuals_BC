@@ -21,7 +21,7 @@ $sql = "SELECT * FROM `friendRecs` WHERE `rec_id` = $recID";
 if ($type == 'like') {
     $likeNum_new = $likeNum_old++;
 
-    echo $likeNum_new;
+    echo $likeNum_old;
 
     // $stmt = $_SESSION['conn'] -> prepare("UPDATE `friendRecs` SET `like_num` = ? WHERE rec_id = ?");
     // $stmt -> bind_param("ii", 
