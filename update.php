@@ -462,7 +462,6 @@ $today = date("Y-m-d");
                     },
                     success:function(result) {                                                
                         if (result == '1') {
-                            console.log(result);
                             $("#like").addClass("thumb");
                         }
                     }
