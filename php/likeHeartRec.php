@@ -14,7 +14,7 @@ $type = $_POST["type"];
 
 $recID = $_POST["recID"];            
 
-$sql = "SELECT like_num, love_num FROM `friendRecs` WHERE rec_id = $recID";
+$sql = "SELECT `like_num`, `love_num` FROM `friendRecs` WHERE rec_id = $recID";
     $result = $_SESSION["conn"]->query($sql);
     $num = $result->fetch_assoc();
         $likeNum_old = $num["like_num"];
