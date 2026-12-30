@@ -292,15 +292,3 @@
         width: 50%;
     }
 }
-.star {
-    color: var(--star);
-}
-.thumb {
-    color: var(--thumb);
-}
-.heart {
-    color: var(--heart);
-}
-.upvote {
-    color: var(--upvote);
-}
