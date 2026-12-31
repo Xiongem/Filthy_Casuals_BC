@@ -59,7 +59,7 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                                 name="profilePicture"
                                 class="file-uploader"
                                 type="file"
-                                onchange="upload()"
+                                onchange="uploadPFP()"
                                 
                                 value="">
                         </div>
@@ -72,13 +72,13 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                                 name="profilePicture"
                                 class="file-uploader"
                                 type="file"
-                                onchange="upload()"
+                                onchange="uploadPFP()"
                                 
                                 value="">
                         </div>
                         <?php } ?>
                         <div class="pfp-icon-wrapper">
-                            <ion-icon id="resetIcon" size="large" name="refresh-circle-outline" onclick="resetPFP('data:<?=$imageType?>;base64,<?=base64_encode($user['pfpData'])?>')"></ion-icon>
+                            <ion-icon id="resetIcon" class="hide" size="large" name="refresh-circle-outline" onclick="resetPFP('data:<?=$imageType?>;base64,<?=base64_encode($user['pfpData'])?>')"></ion-icon>
                             <p id="explain">reset</p>
                         </div>
                     </div> 
