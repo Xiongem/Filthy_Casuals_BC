@@ -22,10 +22,13 @@ $sql = "SELECT * FROM users WHERE user_id = $ID";
         $result = $_SESSION["conn"]->query($sql);
         $user = $result->fetch_assoc();
             $username = $user["username"];
-            $imageName = htmlspecialchars($user['pfpName']);
-            $imageType = $user['pfpType'];
-            $imageData = base64_encode($user['pfpData']);
             $pointsYear = $user["pointsYear"];
+
+            if (isset($user['pfpData'])) {
+                $imageName = htmlspecialchars($user['pfpName']);
+                $imageType = $user['pfpType'];
+                $imageData = base64_encode($user['pfpData']);
+            }
 ?>
 
 <!DOCTYPE html>
@@ -61,7 +64,11 @@ $sql = "SELECT * FROM users WHERE user_id = $ID";
     <div class="history-wrapper" id="historyWrapper">
         <!--//? ADD MONTHLY AND YEARLY PAGE COUNT TOTALS-->
         <div class="user-title-wrapper title-wrapper">
-            <img class="pfp" src="data:<?=$imageType?>;base64,<?=$imageData?>" alt="<?=$imageName?>">
+            <?php if (isset($user['pfpData'])) { ?>
+                <img class="pfp" src="data:<?=$imageType?>;base64,<?=$imageData?>" alt="<?=$imageName?>">
+            <?php } else { ?>
+                <img class="pfp" src="images/user_pfp.png" alt="generic user profile picture">
+            <?php } ?>
             <h1 class="username-title"><?= $username ?>'s Reading History</h1>
         </div>
         <!-- <div class="total-wrapper">

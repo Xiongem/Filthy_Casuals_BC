@@ -48,111 +48,149 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 
     if ($image === null) {
-        // return ['error', 'Please choose an image file.', null];
-        echo "Please choose an image file.1";
+        if ($_POST["username"] && $_POST["email"] && $_POST["password"]) {
+            $stmt = $_SESSION["conn"] -> prepare("INSERT INTO users (user_id, 
+                                                                        username, 
+                                                                        email, 
+                                                                        password_hash,  
+                                                                        `color`, 
+                                                                        `text_color`, 
+                                                                        timezone) 
+                                                    VALUES (?, ?, ?, ?, ?, ?, ?)");
+
+                                                    // echo "values assigned";
+            $stmt->bind_param("issssss",
+                                $user_id,
+                                $_POST["username"],
+                                $_POST["email"],
+                                $password_hash,
+                                $_POST["color"],
+                                $_POST["textColor"],
+                                $_POST["timezone"]);
+
+                                // echo "params bound";
+
+
+            if ($stmt -> execute() && $stmt -> affected_rows > 0) {
+                $sql = sprintf("SELECT * FROM users
+                                WHERE username = '%s'",
+                                $_SESSION["conn"]->real_escape_string($_POST["username"]));
+
+                $result = $_SESSION["conn"]->query($sql);
+
+                $user = $result->fetch_assoc();
+
+                    unset($_SESSION['createAccount']);
+                    $_SESSION["user_id"] = $user["user_id"];
+                    $userID = $user["user_id"];
+                    
+                    header("Location: /mailVerification.php?user_id=$userID");
+                    exit;
+            } else {
+                die("failed to create account" . $stmt -> error);
+            }
+        }
+    } else {
+        if (($image['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
+            // return ['error', 'Please choose an image file.', null];
+            echo "Please choose an image file.2";
+        }
+
+        if (($image['size'] ?? 0) > 10_000_000) {
+            // return ['error', 'Image size must be 5 MB or less.', null];
+            echo "Image size must be 10 MB or less.";
+        }
+
+        $tmpName = $image['tmp_name'] ?? '';
+        if ($tmpName === '' || !is_uploaded_file($tmpName)) {
+            // return ['error', 'The uploaded file is not valid.', null];
+            echo "The uploaded file is not valid.";
+        }
+
+        $imageInfo = @getimagesize($tmpName);
+        if ($imageInfo === false || empty($imageInfo['mime'])) {
+            // return ['error', 'Please upload a valid image file.', null];
+            echo "Please upload a valid image file.";
+        }
+
+        $imageName = trim((string) ($image['name'] ?? ''));
+        if ($imageName === '') {
+            $imageName = 'image';
+        }
+
+        $allowedMimeTypes = [
+            'image/jpeg',
+            'image/png',
+            'image/gif',
+            'image/webp',
+        ];
+
+        $mimeType = $imageInfo['mime'];
+        if (!in_array($mimeType, $allowedMimeTypes, true)) {
+            // return ['error', 'Only JPG, PNG, GIF, and WebP files are allowed.', null];
+            echo "Only JPG, PNG, GIF, and WebP files are allowed.";
+        }
+
+        $imageData = file_get_contents($tmpName);
+        if ($imageData === false) {
+            // return ['error', 'Unable to read the uploaded file.', null];
+            echo "Unable to read the uploaded file.";
+        }
+
+        // echo "validations passed";
+
+
+        if ($_POST["username"] && $_POST["email"] && $_POST["password"] && $image) {
+            $stmt = $_SESSION["conn"] -> prepare("INSERT INTO users (user_id, 
+                                                                        username, 
+                                                                        email, 
+                                                                        password_hash, 
+                                                                        pfpName, 
+                                                                        pfpType, 
+                                                                        pfpData, 
+                                                                        `color`, 
+                                                                        `text_color`, 
+                                                                        timezone) 
+                                                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+
+                                                    // echo "values assigned";
+            $stmt->bind_param("isssssssss",
+                                $user_id,
+                                $_POST["username"],
+                                $_POST["email"],
+                                $password_hash,
+                                $imageName,
+                                $mimeType,
+                                $imageData,
+                                $_POST["color"],
+                                $_POST["textColor"],
+                                $_POST["timezone"]);
+
+                                // echo "params bound";
+
+
+            if ($stmt -> execute() && $stmt -> affected_rows > 0) {
+                $sql = sprintf("SELECT * FROM users
+                                WHERE username = '%s'",
+                                $_SESSION["conn"]->real_escape_string($_POST["username"]));
+
+                $result = $_SESSION["conn"]->query($sql);
+
+                $user = $result->fetch_assoc();
+
+                    unset($_SESSION['createAccount']);
+                    $_SESSION["user_id"] = $user["user_id"];
+                    $userID = $user["user_id"];
+                    
+                    header("Location: /mailVerification.php?user_id=$userID");
+                    exit;
+            } else {
+                die("failed to create account" . $stmt -> error);
+            }
+        }
     }
 
-    if (($image['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
-        // return ['error', 'Please choose an image file.', null];
-        echo "Please choose an image file.2";
-    }
-
-    if (($image['size'] ?? 0) > 10_000_000) {
-        // return ['error', 'Image size must be 5 MB or less.', null];
-        echo "Image size must be 10 MB or less.";
-    }
-
-    $tmpName = $image['tmp_name'] ?? '';
-    if ($tmpName === '' || !is_uploaded_file($tmpName)) {
-        // return ['error', 'The uploaded file is not valid.', null];
-        echo "The uploaded file is not valid.";
-    }
-
-    $imageInfo = @getimagesize($tmpName);
-    if ($imageInfo === false || empty($imageInfo['mime'])) {
-        // return ['error', 'Please upload a valid image file.', null];
-        echo "Please upload a valid image file.";
-    }
-
-    $imageName = trim((string) ($image['name'] ?? ''));
-    if ($imageName === '') {
-        $imageName = 'image';
-    }
-
-    $allowedMimeTypes = [
-        'image/jpeg',
-        'image/png',
-        'image/gif',
-        'image/webp',
-    ];
-
-    $mimeType = $imageInfo['mime'];
-    if (!in_array($mimeType, $allowedMimeTypes, true)) {
-        // return ['error', 'Only JPG, PNG, GIF, and WebP files are allowed.', null];
-        echo "Only JPG, PNG, GIF, and WebP files are allowed.";
-    }
-
-    $imageData = file_get_contents($tmpName);
-    if ($imageData === false) {
-        // return ['error', 'Unable to read the uploaded file.', null];
-        echo "Unable to read the uploaded file.";
-    }
-
-    echo "tmpName:" . $tmpName . "<br>";
-
-    echo "imageDate:" . $imageData;
-
-    // echo "validations passed";
-
-
-    // if ($_POST["username"] && $_POST["email"] && $_POST["password"] && $image) {
-    //     $stmt = $_SESSION["conn"] -> prepare("INSERT INTO users (user_id, 
-    //                                                                 username, 
-    //                                                                 email, 
-    //                                                                 password_hash, 
-    //                                                                 pfpName, 
-    //                                                                 pfpType, 
-    //                                                                 pfpData, 
-    //                                                                 `color`, 
-    //                                                                 `text_color`, 
-    //                                                                 timezone) 
-    //                                             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-
-    //                                             // echo "values assigned";
-    //     $stmt->bind_param("isssssssss",
-    //                         $user_id,
-    //                         $_POST["username"],
-    //                         $_POST["email"],
-    //                         $password_hash,
-    //                         $imageName,
-    //                         $mimeType,
-    //                         $imageData,
-    //                         $_POST["color"],
-    //                         $_POST["textColor"],
-    //                         $_POST["timezone"]);
-
-    //                         // echo "params bound";
-
-
-    //     if ($stmt -> execute() && $stmt -> affected_rows > 0) {
-    //         $sql = sprintf("SELECT * FROM users
-    //                         WHERE username = '%s'",
-    //                         $_SESSION["conn"]->real_escape_string($_POST["username"]));
-
-    //         $result = $_SESSION["conn"]->query($sql);
-
-    //         $user = $result->fetch_assoc();
-
-    //             unset($_SESSION['createAccount']);
-    //             $_SESSION["user_id"] = $user["user_id"];
-    //             $userID = $user["user_id"];
-                
-    //             header("Location: /mailVerification.php?user_id=$userID");
-    //             exit;
-    //     } else {
-    //         die("failed to create account" . $stmt -> error);
-    //     }
-    // }
+    
 }
 ?>
 <!DOCTYPE html>

@@ -22,11 +22,62 @@ function makeNav() {
     $sql = "SELECT * FROM users WHERE user_id = $userID";
             $result = $_SESSION["conn"]->query($sql);
             $user = $result->fetch_assoc();
-                $imageName = htmlspecialchars($user['pfpName']);
-                $imageType = $user['pfpType'];
-                $imageData = base64_encode($user['pfpData']);
+                if (isset($user['pfpData'])) {
+                    $imageName = htmlspecialchars($user['pfpName']);
+                    $imageType = $user['pfpType'];
+                    $imageData = base64_encode($user['pfpData']);
+                }
     if ($admin == 1) {
-        $htmlContent = <<<HTML
+        if (isset($user['pfpData'])) {
+            $htmlContent = <<<HTML
+                <div class="nav-wrapper" id="nav-wrapper">
+                        <div class="icon-wrapper" id="icon-wrapper">
+                            <ion-icon name="menu" id="nav-menu-icon"></ion-icon>
+                            <div class="nav-menu-wrapper" id="nav-menu-wrapper">
+                                <div class="nav-menu-content" id="nav-menu-content">
+                                    <a class="nav-item" href="index.php">Home</a>
+                                    <a class="nav-item" href="challenges.php">Challenges</a>
+                                    <a class="nav-item" href="rules.php">Rules</a>
+                                    <a id="update" class="nav-item" href="update.php">
+                                        Update
+                                            <ion-icon name="add" id="icon"></ion-icon>
+                                    </a>
+                                    <a class="nav-item" href="readHistory.php?user_id=$userID">History</a>
+                                    <a class="nav-item" href="leaderboard.php">Leaderbaord</a>
+                                    <a class="nav-item" href="friendRec.php">Friend Recs</a>
+                                    <a href="admin.php" class="nav-item">Admin</a>
+                                    <a class="nav-item" href="settings.php">Settings</a>
+                                    <a class="nav-item" href="php/logout.php">Logout</a>
+                                </div>
+                            </div>
+                        </div>
+                        <img id="profilePic" src="data:$imageType;base64,$imageData" alt="$imageName">
+                    </div>
+                    <div class="desktop-nav-wrapper">
+                        <div class="desktop-logo-wrapper">
+                            <a class="desktop-nav-item" href="index.php">
+                                <img class="logo" id="logo" src="./images/FCBClogo.svg" alt="cat laying on books logo">
+                            </a>
+                        </div>
+                        <div class="desktop-menu-wrapper">
+                            <a class="nav-item" href="challenges.php">Challenges</a>
+                            <a class="nav-item" href="rules.php">Rules</a>
+                            <a class="nav-item" href="readHistory.php?user_id=$userID">History</a>
+                            <a class="nav-item" href="friendRec.php">Friend Recs</a>
+                            <a href="admin.php" class="nav-item">Admin</a>
+                            <a class="nav-item" href="settings.php">Settings</a>
+                            <a class="nav-item" href="php/logout.php">Logout</a>
+                            <a id="update" class="desktop-nav-item" href="update.php">
+                                <ion-icon size="large" name="add-circle-outline"></ion-icon>
+                                <p id="explain">update</p>
+                            </a>
+                        </div>
+                        <img id="profilePic" src="data:$imageType;base64,$imageData" alt="$imageName">
+                    </div>
+                HTML;
+                echo $htmlContent;
+        } else {
+            $htmlContent = <<<HTML
             <div class="nav-wrapper" id="nav-wrapper">
                     <div class="icon-wrapper" id="icon-wrapper">
                         <ion-icon name="menu" id="nav-menu-icon"></ion-icon>
@@ -69,56 +120,105 @@ function makeNav() {
                             <p id="explain">update</p>
                         </a>
                     </div>
+                    <img id="profilePic" src="images/user_pfp.png" alt="general profile picture">
+                </div>
+            HTML;
+            echo $htmlContent;
+        }
+    } else {
+        if (isset($user['pfpData'])) {
+            $htmlContent = <<<HTML
+            <div class="nav-wrapper" id="nav-wrapper">
+                    <div class="icon-wrapper" id="icon-wrapper">
+                        <ion-icon name="menu" id="nav-menu-icon"></ion-icon>
+                        <div class="nav-menu-wrapper" id="nav-menu-wrapper">
+                            <div class="nav-menu-content" id="nav-menu-content">
+                                <a class="nav-item" href="index.php">Home</a>
+                                <a class="nav-item" href="challenges.php">Challenges</a>
+                                <a class="nav-item" href="rules.php">Rules</a>
+                                <a id="update" class="nav-item" href="update.php">
+                                    Update
+                                        <ion-icon name="add" id="icon"></ion-icon>
+                                </a>
+                                <a class="nav-item" href="readHistory.php?user_id=$userID">History</a>
+                                <a class="nav-item" href="leaderboard.php">Leaderbaord</a>
+                                <a class="nav-item" href="friendRec.php">Friend Recs</a>
+                                <a class="nav-item" href="settings.php">Settings</a>
+                                <a class="nav-item" href="php/logout.php">Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                    <img id="profilePic" src="data:$imageType;base64,$imageData" alt="$imageName">
+                </div>
+                <div class="desktop-nav-wrapper">
+                    <div class="desktop-logo-wrapper">
+                        <a class="desktop-nav-item" href="index.php">
+                            <img class="logo" id="logo" src="./images/FCBClogo.svg" alt="cat laying on books logo">
+                        </a>
+                    </div>
+                    <div class="desktop-menu-wrapper">
+                        <a class="nav-item" href="challenges.php">Challenges</a>
+                        <a class="nav-item" href="rules.php">Rules</a>
+                        <a class="nav-item" href="readHistory.php?user_id=$userID">History</a>
+                        <a class="nav-item" href="friendRec.php">Friend Recs</a>
+                        <a class="nav-item" href="settings.php">Settings</a>
+                        <a class="nav-item" href="php/logout.php">Logout</a>
+                        <a id="update" class="desktop-nav-item" href="update.php">
+                            <ion-icon size="large" name="add-circle-outline"></ion-icon>
+                            <p id="explain">update</p>
+                        </a>
+                    </div>
                     <img id="profilePic" src="data:$imageType;base64,$imageData" alt="$imageName">
                 </div>
             HTML;
             echo $htmlContent;
-    } else {
-        $htmlContent = <<<HTML
-        <div class="nav-wrapper" id="nav-wrapper">
-                <div class="icon-wrapper" id="icon-wrapper">
-                    <ion-icon name="menu" id="nav-menu-icon"></ion-icon>
-                    <div class="nav-menu-wrapper" id="nav-menu-wrapper">
-                        <div class="nav-menu-content" id="nav-menu-content">
-                            <a class="nav-item" href="index.php">Home</a>
-                            <a class="nav-item" href="challenges.php">Challenges</a>
-                            <a class="nav-item" href="rules.php">Rules</a>
-                            <a id="update" class="nav-item" href="update.php">
-                                Update
-                                    <ion-icon name="add" id="icon"></ion-icon>
-                            </a>
-                            <a class="nav-item" href="readHistory.php?user_id=$userID">History</a>
-                            <a class="nav-item" href="leaderboard.php">Leaderbaord</a>
-                            <a class="nav-item" href="friendRec.php">Friend Recs</a>
-                            <a class="nav-item" href="settings.php">Settings</a>
-                            <a class="nav-item" href="php/logout.php">Logout</a>
+        } else {
+            $htmlContent = <<<HTML
+            <div class="nav-wrapper" id="nav-wrapper">
+                    <div class="icon-wrapper" id="icon-wrapper">
+                        <ion-icon name="menu" id="nav-menu-icon"></ion-icon>
+                        <div class="nav-menu-wrapper" id="nav-menu-wrapper">
+                            <div class="nav-menu-content" id="nav-menu-content">
+                                <a class="nav-item" href="index.php">Home</a>
+                                <a class="nav-item" href="challenges.php">Challenges</a>
+                                <a class="nav-item" href="rules.php">Rules</a>
+                                <a id="update" class="nav-item" href="update.php">
+                                    Update
+                                        <ion-icon name="add" id="icon"></ion-icon>
+                                </a>
+                                <a class="nav-item" href="readHistory.php?user_id=$userID">History</a>
+                                <a class="nav-item" href="leaderboard.php">Leaderbaord</a>
+                                <a class="nav-item" href="friendRec.php">Friend Recs</a>
+                                <a class="nav-item" href="settings.php">Settings</a>
+                                <a class="nav-item" href="php/logout.php">Logout</a>
+                            </div>
                         </div>
                     </div>
+                    <img id="profilePic" src="data:$imageType;base64,$imageData" alt="$imageName">
                 </div>
-                <img id="profilePic" src="data:$imageType;base64,$imageData" alt="$imageName">
-            </div>
-            <div class="desktop-nav-wrapper">
-                <div class="desktop-logo-wrapper">
-                    <a class="desktop-nav-item" href="index.php">
-                        <img class="logo" id="logo" src="./images/FCBClogo.svg" alt="cat laying on books logo">
-                    </a>
+                <div class="desktop-nav-wrapper">
+                    <div class="desktop-logo-wrapper">
+                        <a class="desktop-nav-item" href="index.php">
+                            <img class="logo" id="logo" src="./images/FCBClogo.svg" alt="cat laying on books logo">
+                        </a>
+                    </div>
+                    <div class="desktop-menu-wrapper">
+                        <a class="nav-item" href="challenges.php">Challenges</a>
+                        <a class="nav-item" href="rules.php">Rules</a>
+                        <a class="nav-item" href="readHistory.php?user_id=$userID">History</a>
+                        <a class="nav-item" href="friendRec.php">Friend Recs</a>
+                        <a class="nav-item" href="settings.php">Settings</a>
+                        <a class="nav-item" href="php/logout.php">Logout</a>
+                        <a id="update" class="desktop-nav-item" href="update.php">
+                            <ion-icon size="large" name="add-circle-outline"></ion-icon>
+                            <p id="explain">update</p>
+                        </a>
+                    </div>
+                    <img id="profilePic" src="images/user_pfp.png" alt="general profile picture">
                 </div>
-                <div class="desktop-menu-wrapper">
-                    <a class="nav-item" href="challenges.php">Challenges</a>
-                    <a class="nav-item" href="rules.php">Rules</a>
-                    <a class="nav-item" href="readHistory.php?user_id=$userID">History</a>
-                    <a class="nav-item" href="friendRec.php">Friend Recs</a>
-                    <a class="nav-item" href="settings.php">Settings</a>
-                    <a class="nav-item" href="php/logout.php">Logout</a>
-                    <a id="update" class="desktop-nav-item" href="update.php">
-                        <ion-icon size="large" name="add-circle-outline"></ion-icon>
-                        <p id="explain">update</p>
-                    </a>
-                </div>
-                <img id="profilePic" src="data:$imageType;base64,$imageData" alt="$imageName">
-            </div>
-        HTML;
-        echo $htmlContent;
+            HTML;
+            echo $htmlContent;
+        }
     }
 }
 
