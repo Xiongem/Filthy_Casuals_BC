@@ -16,9 +16,7 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
         $username = $user["username"];
         $email = $user["email"];
         $timezone = $user["timezone"];
-        $imageName = htmlspecialchars($user['pfpName']);
-        $imageType = $user['pfpType'];
-        $imageData = base64_encode($user['pfpData']); 
+
         if (isset($user["color"]) && $user["color"] !== "" && $user["color"] !== NULL) {
             $color = $user["color"];
         } else {
@@ -35,6 +33,12 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
         } else {
             $textColor = "var(--text)";
         }
+
+        if (isset($user['pfpData'])) {
+            $imageName = htmlspecialchars($user['pfpName']);
+            $imageType = $user['pfpType'];
+            $imageData = base64_encode($user['pfpData']); 
+        }
 ?>
 <div class="settings-account-wrapper">
     <div class="settings-account-content">
@@ -46,7 +50,11 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                 <div class="upload-content">
                     <div class="pfp-wrapper">
                         <label class="upload-label">Upload Profile Picture:</label>
+                        <?php if (isset($user['pfpData'])) { ?>
                         <div class="profile-picture" id="pfpupload" style="background-image:url('data:<?=$imageType?>;base64,<?=base64_encode($user['pfpData'])?>')" alt="<?=$imageName?>">
+                        <?php } else { ?>
+                        <div class="profile-picture" id="pfpupload" style="background-image:url('images/user_pfp.png')" alt="generic profile picture">
+                        <?php } ?>
                             <h1 class="upload-icon">
                                 <ion-icon name="add" aria-hidden="true"></ion-icon>
                             </h1>
