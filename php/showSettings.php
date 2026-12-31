@@ -52,9 +52,6 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                         <label class="upload-label">Upload Profile Picture:</label>
                         <?php if (isset($user['pfpData'])) { ?>
                         <div class="profile-picture" id="pfpupload" style="background-image:url('data:<?=$imageType?>;base64,<?=base64_encode($user['pfpData'])?>')" alt="<?=$imageName?>">
-                        <?php } else { ?>
-                        <div class="profile-picture" id="pfpupload" style="background-image:url('images/user_pfp.png')" alt="generic profile picture">
-                        <?php } ?>
                             <h1 class="upload-icon">
                                 <ion-icon name="add" aria-hidden="true"></ion-icon>
                             </h1>
@@ -66,6 +63,20 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
                                 
                                 value="">
                         </div>
+                        <?php } else { ?>
+                        <div class="profile-picture" id="pfpupload" style="background-image:url('images/user_pfp.png')" alt="generic profile picture">
+                            <h1 class="upload-icon">
+                                <ion-icon name="add" aria-hidden="true"></ion-icon>
+                            </h1>
+                            <input
+                                name="profilePicture"
+                                class="file-uploader"
+                                type="file"
+                                onchange="upload()"
+                                
+                                value="">
+                        </div>
+                        <?php } ?>
                         <div class="pfp-icon-wrapper">
                             <ion-icon id="resetIcon" size="large" name="refresh-circle-outline" onclick="resetPFP('data:<?=$imageType?>;base64,<?=base64_encode($user['pfpData'])?>')"></ion-icon>
                             <p id="explain">reset</p>
