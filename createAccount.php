@@ -98,57 +98,61 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         echo "Unable to read the uploaded file.";
     }
 
+    echo "tmpName:" . $tmpName . "<br>";
+
+    echo "imageDate:" . $imageData;
+
     // echo "validations passed";
 
 
-    if ($_POST["username"] && $_POST["email"] && $_POST["password"] && $image) {
-        $stmt = $_SESSION["conn"] -> prepare("INSERT INTO users (user_id, 
-                                                                    username, 
-                                                                    email, 
-                                                                    password_hash, 
-                                                                    pfpName, 
-                                                                    pfpType, 
-                                                                    pfpData, 
-                                                                    `color`, 
-                                                                    `text_color`, 
-                                                                    timezone) 
-                                                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+    // if ($_POST["username"] && $_POST["email"] && $_POST["password"] && $image) {
+    //     $stmt = $_SESSION["conn"] -> prepare("INSERT INTO users (user_id, 
+    //                                                                 username, 
+    //                                                                 email, 
+    //                                                                 password_hash, 
+    //                                                                 pfpName, 
+    //                                                                 pfpType, 
+    //                                                                 pfpData, 
+    //                                                                 `color`, 
+    //                                                                 `text_color`, 
+    //                                                                 timezone) 
+    //                                             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
 
-                                                // echo "values assigned";
-        $stmt->bind_param("isssssssss",
-                            $user_id,
-                            $_POST["username"],
-                            $_POST["email"],
-                            $password_hash,
-                            $imageName,
-                            $mimeType,
-                            $imageData,
-                            $_POST["color"],
-                            $_POST["textColor"],
-                            $_POST["timezone"]);
+    //                                             // echo "values assigned";
+    //     $stmt->bind_param("isssssssss",
+    //                         $user_id,
+    //                         $_POST["username"],
+    //                         $_POST["email"],
+    //                         $password_hash,
+    //                         $imageName,
+    //                         $mimeType,
+    //                         $imageData,
+    //                         $_POST["color"],
+    //                         $_POST["textColor"],
+    //                         $_POST["timezone"]);
 
-                            // echo "params bound";
+    //                         // echo "params bound";
 
 
-        if ($stmt -> execute() && $stmt -> affected_rows > 0) {
-            $sql = sprintf("SELECT * FROM users
-                            WHERE username = '%s'",
-                            $_SESSION["conn"]->real_escape_string($_POST["username"]));
+    //     if ($stmt -> execute() && $stmt -> affected_rows > 0) {
+    //         $sql = sprintf("SELECT * FROM users
+    //                         WHERE username = '%s'",
+    //                         $_SESSION["conn"]->real_escape_string($_POST["username"]));
 
-            $result = $_SESSION["conn"]->query($sql);
+    //         $result = $_SESSION["conn"]->query($sql);
 
-            $user = $result->fetch_assoc();
+    //         $user = $result->fetch_assoc();
 
-                unset($_SESSION['createAccount']);
-                $_SESSION["user_id"] = $user["user_id"];
-                $userID = $user["user_id"];
+    //             unset($_SESSION['createAccount']);
+    //             $_SESSION["user_id"] = $user["user_id"];
+    //             $userID = $user["user_id"];
                 
-                header("Location: /mailVerification.php?user_id=$userID");
-                exit;
-        } else {
-            die("failed to create account" . $stmt -> error);
-        }
-    }
+    //             header("Location: /mailVerification.php?user_id=$userID");
+    //             exit;
+    //     } else {
+    //         die("failed to create account" . $stmt -> error);
+    //     }
+    // }
 }
 ?>
 <!DOCTYPE html>
