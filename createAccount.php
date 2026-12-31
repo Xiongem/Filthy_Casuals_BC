@@ -46,6 +46,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $image = $_FILES['profilePicture'];
 
+    echo $image;
 
     if ($image === null || $image == "") {
         if ($_POST["username"] && $_POST["email"] && $_POST["password"]) {
