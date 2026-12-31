@@ -461,6 +461,8 @@ $sql3 = "SELECT * FROM `challenges`";
                 event.clipboardData.setData("text/plain", span.textContent);
                 $("#copy").text("copied");
                 console.log(event.clipboardData.getData("text"));
+            }else if (window.clipboardData) {
+                window.clipboardData.setData("text/plain", span.textContent);
             }
         });
 
