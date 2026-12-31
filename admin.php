@@ -399,20 +399,6 @@ $sql3 = "SELECT * FROM `challenges`";
             }
         }
 
-        //copies otp when user clicks the otp span
-        const span = document.querySelector("span");
-        span.onclick = function() {
-            document.execCommand("copy");
-        }
-        span.addEventListener("copy", function(event) {
-        event.preventDefault();
-            if (event.clipboardData) {
-                event.clipboardData.setData("text/plain", span.textContent);
-                $("#copy").text("copied");
-                console.log(event.clipboardData.getData("text"));
-            }
-        });
-
         function setLeaderboard() {
             var month = $("#monthDrop").val();
             var overall = $("#overallDrop").val();
@@ -459,9 +445,24 @@ $sql3 = "SELECT * FROM `challenges`";
                 success:function(response) {
                     $("#OTP").html(response);
                     $("#copyWrapper").css("display", "flex");
+                    $("#copy").text("copy");
                 }
             })
         }
+
+        //copies otp when user clicks the otp span
+        const span = document.querySelector("span");
+        span.onclick = function() {
+            document.execCommand("copy");
+        }
+        span.addEventListener("copy", function(event) {
+        event.preventDefault();
+            if (event.clipboardData) {
+                event.clipboardData.setData("text/plain", span.textContent);
+                $("#copy").text("copied");
+                console.log(event.clipboardData.getData("text"));
+            }
+        });
 
         //
         function adminAutocomplete() {
