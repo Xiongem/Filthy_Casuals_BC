@@ -490,7 +490,8 @@ a {
 
     .divider {
         width: 50%;
-        border-bottom: 5px solid var(--accent);
+        /* border-bottom: 5px solid var(--accent); */
+        border-bottom: 5px solid red;
         margin: 2em 0 2.5em 0;
     }
 
