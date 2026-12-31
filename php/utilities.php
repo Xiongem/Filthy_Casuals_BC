@@ -99,7 +99,7 @@ function makeNav() {
                             </div>
                         </div>
                     </div>
-                    <img id="profilePic" src="data:$imageType;base64,$imageData" alt="$imageName">
+                    <img id="profilePic" src="images/user_pfp.png" alt="general profile picture">
                 </div>
                 <div class="desktop-nav-wrapper">
                     <div class="desktop-logo-wrapper">
@@ -194,7 +194,7 @@ function makeNav() {
                             </div>
                         </div>
                     </div>
-                    <img id="profilePic" src="data:$imageType;base64,$imageData" alt="$imageName">
+                    <img id="profilePic" src="images/user_pfp.png" alt="general profile picture">
                 </div>
                 <div class="desktop-nav-wrapper">
                     <div class="desktop-logo-wrapper">
