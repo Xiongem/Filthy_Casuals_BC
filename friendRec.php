@@ -32,8 +32,10 @@ $sql = "SELECT * FROM `friendRecs`";
     <meta property="og:image" content="https://filthycasualsbc.com/images/FCBClogo.svg"> 
     <meta property="og:url" content="https://filthycasualsbc.com/friendRec.php">
     <title>Friend Recs</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/friendRecs.css">
+    <!-- <link rel="stylesheet" href="css/style.css"> -->
+    <link rel='stylesheet' type='text/css' href='css/style.css?<?php echo filemtime($_SERVER["DOCUMENT_ROOT"] . "/css/style.css"); ?>' />
+    <link rel='stylesheet' type='text/css' href='css/friendRecs.css?<?php echo filemtime($_SERVER["DOCUMENT_ROOT"] . "/css/friendRecs.css"); ?>' />
+    <!-- <link rel="stylesheet" href="css/friendRecs.css"> -->
     <link rel="website icon" type="svg" href="images/FCBClogo.svg">
     <script src="javascript/scripts.js"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>

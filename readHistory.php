@@ -41,8 +41,10 @@ $sql = "SELECT * FROM users WHERE user_id = $ID";
     <meta property="og:image" content="https://filthycasualsbc.com/images/FCBClogo.svg"> 
     <meta property="og:url" content="https://filthycasualsbc.com/readHistory.php">
     <title>Reading History</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/readHistory.css">
+    <!-- <link rel="stylesheet" href="css/style.css"> -->
+    <link rel='stylesheet' type='text/css' href='css/style.css?<?php echo filemtime($_SERVER["DOCUMENT_ROOT"] . "/css/style.css"); ?>' />
+    <link rel='stylesheet' type='text/css' href='css/readHistory.css?<?php echo filemtime($_SERVER["DOCUMENT_ROOT"] . "/css/readHistory.css"); ?>' />
+    <!-- <link rel="stylesheet" href="css/readHistory.css"> -->
     <link rel="website icon" type="svg" href="images/FCBClogo.svg">
     <script src="javascript/scripts.js"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
