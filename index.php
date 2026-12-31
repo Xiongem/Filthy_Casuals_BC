@@ -64,7 +64,7 @@ if ($now <= $ratEnd) {
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 </head>
 <body id="body">
-    <?php if ($userID == 4 || $userID == 9 || $userID == 6 || $userID == 4 || $userID == 14 || $userID == 19) { ?>
+    <?php if ($userID == 4 || $userID == 9 || $userID == 6 || $userID == 4 || $userID == 14 || $userID == 19 || $userID == 23) { ?>
     <div class="popup" id="goose">
         <div class="goose-wrapper gary-walk-right gary-walk">
             <div class="bubble-wrapper">
