@@ -47,7 +47,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $image = $_FILES['profilePicture'];
 
 
-    if ($image === null) {
+    if ($image === null || $image == "") {
         if ($_POST["username"] && $_POST["email"] && $_POST["password"]) {
             $stmt = $_SESSION["conn"] -> prepare("INSERT INTO users (user_id, 
                                                                         username, 
