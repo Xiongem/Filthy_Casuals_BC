@@ -67,7 +67,7 @@ $sql = "SELECT * FROM `friendRecs`";
         </div>
         <?php } ?>
 
-        <div class="key-wrapper">
+        <!-- <div class="key-wrapper">
             <div class="key-content">
                 <ion-icon class="star" name="star" size="large"></ion-icon>
                 <p> = </p>
@@ -88,7 +88,7 @@ $sql = "SELECT * FROM `friendRecs`";
                 <p> = </p>
                 <p>times upvoted</p>
             </div>
-        </div>
+        </div> -->
 
         <div class="search-wrapper">
             <div class="search-content">
