@@ -19,9 +19,9 @@ if ($user === null) {
     die("token not found");
 }
 
-// if (strtotime($user["verification_expires_at"]) <= time()) {
-//     die("token has expired");
-// }
+if (strtotime($user["verification_expires_at"]) <= time()) {
+    die("token has expired");
+}
 
 if ($user["verification_hash"] === $token_hash) {
     $verified = 1;
