@@ -27,7 +27,6 @@ $league = $_POST['leagueName'];
     ?>
         <div class="userList">
             <div class="userInfo">
-                <img class="userList-pfp" src="data:<?=$imageType?>;base64,<?=$imageData?>" alt="<?=$imageName?>">
                 <div class="userList-username"><?=$username?></div>
             </div>
             <div class="userList-league">
