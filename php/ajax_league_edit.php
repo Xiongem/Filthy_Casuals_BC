@@ -21,9 +21,9 @@ $league = $_POST['leagueName'];
         while ($leagueName = mysqli_fetch_array($sql)) {
             $userID = $leagueName["user_id"];
             $username = $leagueName["username"];
-            $imageName = htmlspecialchars($leagueName['pfpName']);
-            $imageType = $leagueName['pfpType'];
-            $imageData = base64_encode($leagueName['pfpData']);
+            // $imageName = htmlspecialchars($leagueName['pfpName']);
+            // $imageType = $leagueName['pfpType'];
+            // $imageData = base64_encode($leagueName['pfpData']);
     ?>
         <div class="userList">
             <div class="userInfo">
