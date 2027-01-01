@@ -17,9 +17,7 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
         $username = $user["username"];
         $email = $user["email"];
         $timezone = $user["timezone"];
-        $imageName = htmlspecialchars($user['pfpName']);
-        $imageType = $user['pfpType'];
-        $imageData = base64_encode($user['pfpData']); 
+        
         if (isset($user["color"]) && $user["color"] !== "" && $user["color"] !== NULL) {
             $color = $user["color"];
         } else {
@@ -35,6 +33,12 @@ $sql = "SELECT * FROM users WHERE user_id = $userID";
             }
         } else {
             $textColor = "var(--text)";
+        }
+
+        if (isset($user['pfpData'])) {
+            $imageName = htmlspecialchars($user['pfpName']);
+            $imageType = $user['pfpType'];
+            $imageData = base64_encode($user['pfpData']); 
         }
 
 if ($tabName === 'account') { ?>
