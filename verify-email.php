@@ -32,7 +32,7 @@ if ($user["verification_hash"] === $token_hash) {
         $stmt->bind_param("ii", 
                                 $verified, 
                                 $userID);
-        $stmt -> execute();
+        
 
     $stmt2 = $_SESSION["conn"]->prepare("DELETE FROM `oneTimePasscodes` WHERE `user_id` = ?");
         $stmt2->bind_param("i",
@@ -67,10 +67,18 @@ if ($user["verification_hash"] === $token_hash) {
     <div class="login-wrapper">
         <div class="login-content">
             <h1 class="title">Account Creation</h1>
-            <p class="spacing">Thank you for creating an account with us! <br>
-                Your email has been verified. <br>
-                You can now log in to your account.
-            </p>
+            <?php if ($stmt -> execute() && $stmt -> affected_rows > 0) {?>
+                <p class="spacing">Thank you for creating an account with us! <br>
+                    Your email has been verified. <br>
+                    You can now log in to your account.
+                </p>
+            <?php } else {?>
+                <p class="spacing">
+                    There was an issue verifying your account. 
+                    <br>
+                    Please try again or contact a site admin on discord.
+                </p>
+            <?php } ?>
         </div>
     </div>
 
