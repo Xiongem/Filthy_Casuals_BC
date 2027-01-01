@@ -6,7 +6,7 @@ ob_start();
 require($_SERVER['DOCUMENT_ROOT'] . '/php/utilities.php');
 dbConnect();
 
-$sql = "SELECT verification_hash, verification_expires_at FROM users WHERE verification_hash = ?";
+$sql = "SELECT verification_hash FROM users WHERE verification_hash = ?";
     $stmt = $_SESSION["conn"] -> prepare($sql);
     $stmt->bind_param("s", 
                         $token_hash);
@@ -19,9 +19,9 @@ if ($user === null) {
     die("token not found");
 }
 
-if (strtotime($user["verification_expires_at"]) <= time()) {
-    die("token has expired");
-}
+// if (strtotime($user["verification_expires_at"]) <= time()) {
+//     die("token has expired");
+// }
 
 if ($user["verification_hash"] === $token_hash) {
     $verified = 1;
