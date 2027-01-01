@@ -75,6 +75,7 @@ if ($user["verification_hash"] === $token_hash) {
             <?php } else {?>
                 <p class="spacing">
                     There was an issue verifying your account. 
+                    (Error -> <?= $stmt -> error?>)
                     <br>
                     Please try again or contact a site admin on discord.
                 </p>
